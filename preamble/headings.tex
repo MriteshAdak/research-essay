@@ -1,0 +1,33 @@
+% preamble/headings.tex
+% Configures language via babel and three heading levels (1., 1.1, 1.1.1) in
+% Arial 12 pt bold, with numbering and TOC depth set to 3.
+% Implements: Language option, heading levels, sizes, numbering depth, TOC depth.
+
+\usepackage[\essaylanguage]{babel}
+\usepackage{titlesec}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% All three heading levels: 12 pt bold. Level 1 prints a trailing dot (1.).
+\titleformat{\section}
+  {\normalfont\fontsize{12pt}{14.4pt}\selectfont\bfseries}
+  {\thesection.}
+  {0.6em}
+  {}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{12pt}{14.4pt}\selectfont\bfseries}
+  {\thesubsection}
+  {0.6em}
+  {}
+
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12pt}{14.4pt}\selectfont\bfseries}
+  {\thesubsubsection}
+  {0.6em}
+  {}
+
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{3pt plus 1pt minus 1pt}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 2pt minus 2pt}{2pt plus 1pt minus 1pt}

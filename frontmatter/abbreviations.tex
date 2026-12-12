@@ -1,0 +1,11 @@
+% frontmatter/abbreviations.tex
+% Conditionally renders the List of abbreviations as an unnumbered section
+% listed in the Table of contents.
+% Implements: Section 4 optional abbreviations section and Section 6 flag.
+
+\ifshowabbreviations
+  \section*{\titleabbreviations}
+  \addcontentsline{toc}{section}{\titleabbreviations}
+  [Placeholder: List abbreviations alphabetically here (e.g., API -- Application Programming Interface; IAM -- Identity and Access Management).]
+  \clearpage
+\fi

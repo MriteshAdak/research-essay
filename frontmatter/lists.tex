@@ -1,0 +1,22 @@
+% frontmatter/lists.tex
+% Conditionally renders the List of figures and List of tables as unnumbered
+% sections listed in the Table of contents.
+% Implements: Section 4 optional front matter lists and Section 6 flags.
+
+\ifshowlistoffigures
+  \section*{\titlelof}
+  \addcontentsline{toc}{section}{\titlelof}
+  \makeatletter
+  \@starttoc{lof}
+  \makeatother
+  \clearpage
+\fi
+
+\ifshowlistoftables
+  \section*{\titlelot}
+  \addcontentsline{toc}{section}{\titlelot}
+  \makeatletter
+  \@starttoc{lot}
+  \makeatother
+  \clearpage
+\fi

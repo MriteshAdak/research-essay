@@ -1,0 +1,47 @@
+% config.tex
+% Central configuration: metadata, optional-component flags, font, language,
+% bibliography path, and component titles. Contains no package-dependent code.
+% Implements: Section 6 configuration and Section 4 title page / component titles.
+
+% --- Language, font, logo, and bibliography resource ---
+\providecommand{\essaylanguage}{american}
+\providecommand{\essayfont}{Arial}
+\providecommand{\essaylogo}{assets/IU logo.png}
+\providecommand{\bibresource}{references.bib}
+
+% --- Component titles (defined once here) ---
+\providecommand{\titletoc}{Table of contents}
+\providecommand{\titlelof}{List of figures}
+\providecommand{\titlelot}{List of tables}
+\providecommand{\titleabbreviations}{List of abbreviations}
+\providecommand{\titlebibliography}{Bibliography}
+\providecommand{\titleloa}{List of appendices}
+
+% --- Title page metadata (replace placeholders with your details) ---
+\providecommand{\essaytitle}{[Title of the essay]}
+\providecommand{\essaytype}{Research Essay}
+\providecommand{\coursename}{[Course name]}
+\providecommand{\coursecode}{[Course code]}
+\providecommand{\courseofstudy}{[Course of study]}
+\providecommand{\authorname}{[Author's name]}
+\providecommand{\matriculationnumber}{[Matriculation number]}
+\providecommand{\tutorname}{[Tutor's name]}
+\providecommand{\submissiondate}{[Date submitted]}
+\providecommand{\extratitlepagefields}{}
+
+% --- Optional component flags ---
+% Switch off optional components by changing *true to *false below.
+\newif\ifshowlistoffigures
+\showlistoffigurestrue
+
+\newif\ifshowlistoftables
+\showlistoftablestrue
+
+\newif\ifshowabbreviations
+\showabbreviationstrue
+
+\newif\ifshowlistofappendices
+\showlistofappendicestrue
+
+\newif\ifshowappendices
+\showappendicestrue

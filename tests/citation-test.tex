@@ -1,0 +1,167 @@
+% tests/citation-test.tex
+% Verification document exercising all required citation forms, quotes, floats,
+% source-line macros, headings, font sizes, spacing, and front/back components.
+% Uses tests/test.bib and loads the real config.tex and preamble/*.tex files.
+
+\documentclass[a4paper,11pt]{article}
+
+\newcommand{\bibresource}{tests/test.bib}
+\newcommand{\essaytitle}{IU Research Essay Template Verification Suite}
+\newcommand{\essaytype}{Verification Document}
+\newcommand{\coursename}{Template Verification Course}
+\newcommand{\coursecode}{TEST-101}
+\newcommand{\courseofstudy}{M.Sc. Computer Science}
+\newcommand{\authorname}{Test Author}
+\newcommand{\matriculationnumber}{IU0000000}
+\newcommand{\tutorname}{Test Tutor}
+\newcommand{\submissiondate}{2026-12-09}
+
+\input{config}
+
+% Ensure all optional components are active for the test run.
+\showlistoffigurestrue
+\showlistoftablestrue
+\showabbreviationstrue
+\showlistofappendicestrue
+\showappendicestrue
+
+\input{preamble/fonts}
+\input{preamble/layout}
+\input{preamble/headings}
+\input{preamble/bibliography}
+\input{preamble/floats}
+\input{preamble/environments}
+
+\makeatletter
+\newcommand{\logfontsize}[1]{\typeout{TEST-FSIZE[#1]: \f@size}}
+\newcommand{\logbaselineskip}[1]{\typeout{TEST-BASELINESKIP[#1]: \the\baselineskip}}
+\makeatother
+
+\begin{document}
+
+% --- Front matter ---
+\input{frontmatter/titlepage}
+\input{frontmatter/toc}
+\input{frontmatter/lists}
+
+\ifshowabbreviations
+  \section*{\titleabbreviations}
+  \addcontentsline{toc}{section}{\titleabbreviations}
+  API -- Application Programming Interface
+
+  IAM -- Identity and Access Management
+  \clearpage
+\fi
+
+% --- Text part (Arabic numbering starting at 1) ---
+\clearpage
+\pagenumbering{arabic}
+
+\section[Citation and Formatting Tests]{Citation and Formatting Tests\logfontsize{H1}}
+
+Body baseline check.\logfontsize{BODY}\logbaselineskip{BODY}
+This sentence also includes a long technical word for hyphenation verification, such as internationalization and compartmentalization, across justified lines.
+
+\subsection[Citation Forms]{Citation Forms\logfontsize{H2}}
+
+\textbf{1a. Numeric single page:} \parencite[14]{testa}.
+
+\textbf{1b. Numeric range (single hyphen):} \parencite[14-16]{testa}.
+
+\textbf{1c. Numeric range (en-dash):} \parencite[14--16]{testa}.
+
+\textbf{2a. Roman numeral locator:} \parencite[iv]{testa}.
+
+\textbf{2b. Appendix single page:} \parencite[p.~A-1]{testa}.
+
+\textbf{2c. Appendix page range:} \parencite[pp.~A-1--A-3]{testa}.
+
+\textbf{3a. Narrative single author:} \textcite[14]{testa}.
+
+\textbf{3b. Parenthetical two authors:} \parencite[50]{twoauth}.
+
+\textbf{3c. Parenthetical three authors:} \parencite[8]{klein2020}.
+
+\textbf{3d. Prefix author (parenthetical):} \parencite[12]{vonprefix}.
+
+\textbf{3e. Prefix author (narrative):} \textcite[12]{vonprefix}.
+
+\textbf{3f. Online source (urldate suppressed):} \parencite{onlinesource}.
+
+\textbf{3g. Edited-book chapter:} \parencite[45]{edchapter}.
+
+\textbf{4a. Secondary parenthetical:} \parencite[Miller, 2018, as cited in][14]{uploaded2023}.
+
+\textbf{4b. Secondary narrative:} Miller \parencite[2018, as cited in][14]{uploaded2023}.
+
+\textbf{4c. Secondary missing locator:} \parencite[Miller, 2018, as cited in][LOCATOR-MISSING]{uploaded2023}.
+
+\textbf{5a. Multi-source unsorted keys:} \parencite{testb,testa}.
+
+\textbf{5b. Multi-source parencites with locators (reverse order):} \parencites[14]{testb}[22]{testa}.
+
+\textbf{5c. Multi-source textcites with locators (reverse order):} \textcites[14]{testb}[22]{testa}.
+
+\textbf{6a. Text locator missing:} \parencite[LOCATOR-MISSING]{testa}.
+
+\textbf{6b. Text locator PDF page:} \parencite[PDF-PAGE-14]{testa}.
+
+\textbf{6c. Text locator paragraph:} \parencite[para.~4]{testa}.
+
+\textbf{7. Bare cite for source lines:} \cite[8]{klein2020}.
+
+\subsubsection[Quotes, Floats, and Footnotes]{Quotes, Floats, and Footnotes\logfontsize{H3}}
+
+\textbf{8a. Inline quote (40 words or fewer):} According to prior work, \enquote{modular templates separate formatting rules from essay prose so authors can revise content safely} \parencite[14]{testa}.
+
+\textbf{8b. Block quote (more than 40 words):}
+\begin{quote}
+When designing a reproducible academic writing workflow for graduate research essays, separating layout configuration from document content ensures consistent typography, reliable citation formatting, accurate pagination, and repeatable verification across multiple compilation passes without manual visual adjustments inside individual chapter files during drafting \parencite[22]{twoauth}.
+\end{quote}
+
+\textbf{10. Footnote check:} The preceding block quote demonstrates the 1.27 cm left-only indentation, and this sentence carries a footnote for size and justification verification.\footnote{Sample footnote text verifying 10 pt Arial sizing, left-and-right justification over a full line of explanatory commentary, and single-spaced footnote typography \parencite[14]{testa}.\logfontsize{FOOTNOTE}}
+
+\begin{figure}[htbp]
+  \caption{Sample conceptual architecture diagram}
+  \centering
+  \fbox{\parbox{0.75\linewidth}{\centering Placeholder figure frame for layout and caption verification.}}
+  \sourceown
+  \sourceadapted[8]{klein2020}
+  \sourceadaptedchanges[10]{twoauth}
+\end{figure}
+
+\begin{table}[htbp]
+  \caption{Summary of test entries and source-line variants}
+  \centering
+  \begin{tabular}{ll}
+    \hline
+    Entry Key & Category \\
+    \hline
+    testa & Single author \\
+    twoauth & Two authors \\
+    klein2020 & Three authors \\
+    \hline
+  \end{tabular}
+  \sourceownbasedon[45]{edchapter}
+  \sourcescreenshot{onlinesource}
+  \sourceai{Generate a test summary table}{Fictive LLM}
+\end{table}
+
+% --- Back matter ---
+\input{backmatter/bibliography}
+
+\ifshowlistofappendices
+  \clearpage
+  \listofappendices
+\fi
+
+\ifshowappendices
+  \clearpage
+  \appendixsection{Verification Parameters}
+  This first appendix verifies that appendix headings render unnumbered in the format \emph{Appendix A: Title}, appear in both the Table of contents and the List of appendices, and preserve Arabic page numbering.
+
+  \appendixsection{Supplementary Sample Matrix}
+  This second appendix verifies sequential alphabetic lettering (\emph{Appendix B: Title}) and multi-entry listing in the List of appendices.
+\fi
+
+\end{document}

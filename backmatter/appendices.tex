@@ -1,0 +1,15 @@
+% backmatter/appendices.tex
+% Conditionally renders the List of appendices and appendix sections as unnumbered
+% sections listed in the TOC, continuing Arabic page numbering.
+% Implements: Section 4 appendices, Section 6 flags, and Section 4 loa mechanism.
+
+\ifshowlistofappendices
+  \clearpage
+  \listofappendices
+\fi
+
+\ifshowappendices
+  \clearpage
+  \appendixsection{[Placeholder: Appendix title]}
+  [Placeholder: Insert appendix material here (e.g., supplementary tables, interview guides, or full figures).]
+\fi

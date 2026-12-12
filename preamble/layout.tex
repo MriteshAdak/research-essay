@@ -1,0 +1,37 @@
+% preamble/layout.tex
+% Configures A4 page geometry, 2 cm margins, 1.5 line spacing, 10 pt footnotes,
+% 6 pt paragraph spacing without first-line indent, and plain bottom page numbers.
+% Implements: Page size, margins, spacing, footnote size, paragraph & page style.
+
+\usepackage[
+  a4paper,
+  top=2cm,
+  bottom=2cm,
+  left=2cm,
+  right=2cm
+]{geometry}
+
+\usepackage{setspace}
+\onehalfspacing
+
+% Set footnote font size to 10 pt (default article 11pt uses 9 pt).
+\makeatletter
+\renewcommand\footnotesize{%
+  \@setfontsize\footnotesize\@xpt{12}%
+  \abovedisplayskip 10\p@ \@plus2\p@ \@minus5\p@
+  \abovedisplayshortskip \z@ \@plus3\p@
+  \belowdisplayshortskip 6\p@ \@plus3\p@ \@minus3\p@
+  \def\@listi{\leftmargin\leftmargini
+              \topsep 6\p@ \@plus2\p@ \@minus2\p@
+              \parsep 3\p@ \@plus2\p@ \@minus\p@
+              \itemsep \parsep}%
+  \belowdisplayskip \abovedisplayskip
+}
+\makeatother
+
+% Paragraph formatting: no first-line indent, 6 pt spacing after paragraphs.
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% Plain page style: centered page number at bottom, no running headers.
+\pagestyle{plain}

@@ -1,0 +1,33 @@
+% preamble/bibliography.tex
+% Configures csquotes and biblatex-apa with biber, prefix-aware sorting,
+% suppressed retrieval dates, 1.27 cm hanging indent, left alignment, and URL breaks.
+% Implements: Section 5 bibliography configuration and Section 4 reference list rules.
+
+\usepackage{csquotes}
+\usepackage[
+  style=apa,
+  backend=biber,
+  useprefix=true,
+  sortcites=true
+]{biblatex}
+
+% Use the main document font (Arial) for URLs rather than a monospace font.
+\urlstyle{same}
+
+% Never print retrieval or access dates.
+\AtEveryBibitem{%
+  \clearfield{urlyear}%
+  \clearfield{urlmonth}%
+  \clearfield{urlday}%
+  \clearfield{urldate}%
+}
+
+% Left-aligned reference list, 1.27 cm hanging indent, 1.5 line spacing, URL wrapping.
+\renewcommand*{\bibfont}{\normalfont\normalsize\raggedright}
+\setlength{\bibhang}{1.27cm}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\setcounter{biburlnumpenalty}{9000}
+\appto{\bibsetup}{\emergencystretch=1.5em}
+
+\addbibresource{\bibresource}

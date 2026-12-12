@@ -1,0 +1,31 @@
+% preamble/environments.tex
+% Customizes the quote environment for long quotes (>40 words, 1.27 cm left indent,
+% no right indent, no quotes) and defines appendix list/section helper macros.
+% Implements: Section 4 long quotes and appendices / list of appendices.
+
+\renewenvironment{quote}{%
+  \list{}{%
+    \setlength{\leftmargin}{1.27cm}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\listparindent}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\parsep}{6pt}%
+  }%
+  \item\relax
+}{\endlist}
+
+\newcounter{appendixnum}
+
+\makeatletter
+\newcommand{\listofappendices}{%
+  \section*{\titleloa}%
+  \addcontentsline{toc}{section}{\titleloa}%
+  \@starttoc{loa}%
+}
+\newcommand{\appendixsection}[1]{%
+  \stepcounter{appendixnum}%
+  \section*{Appendix \Alph{appendixnum}: #1}%
+  \addcontentsline{toc}{section}{Appendix \Alph{appendixnum}: #1}%
+  \addcontentsline{loa}{section}{Appendix \Alph{appendixnum}: #1}%
+}
+\makeatother

@@ -1,0 +1,50 @@
+% preamble/floats.tex
+% Loads graphicx for images/logo, configures figure/table captions (Fig. N / Tab. N
+% above float, matching lists), and defines 10 pt IU source-line macros below floats.
+% Implements: Section 4 figures and tables requirements, plus title page logo support.
+
+\usepackage{graphicx}
+\usepackage{caption}
+
+\DeclareCaptionListFormat{iufig}{Fig.~#1#2}
+\DeclareCaptionListFormat{iutab}{Tab.~#1#2}
+
+\captionsetup{
+  labelsep=space,
+  position=top,
+  font={normalsize},
+  labelfont={bf}
+}
+
+\AtBeginDocument{%
+  \captionsetup[figure]{name=Fig., listformat=iufig}%
+  \captionsetup[table]{name=Tab., listformat=iutab}%
+}
+
+% Widen number column in LOF/LOT to fit "Fig. N" and "Tab. N".
+\makeatletter
+\renewcommand*\l@figure{\@dottedtocline{1}{0em}{4.2em}}
+\renewcommand*\l@table{\@dottedtocline{1}{0em}{4.2em}}
+\makeatother
+
+% Source-line helpers (10 pt via redefined \footnotesize).
+\newcommand{\sourceline}[1]{%
+  \par\vspace{4pt}%
+  {\footnotesize Source: #1\par}%
+}
+
+\makeatletter
+\newcommand{\@sourcecite}[2]{%
+  \if\relax\detokenize{#1}\relax
+    \cite{#2}%
+  \else
+    \cite[#1]{#2}%
+  \fi
+}
+\newcommand{\sourceown}{\sourceline{Own representation.}}
+\newcommand{\sourceadapted}[2][]{\sourceline{Adapted from \@sourcecite{#1}{#2}.}}
+\newcommand{\sourceadaptedchanges}[2][]{\sourceline{Adapted (with changes) from \@sourcecite{#1}{#2}.}}
+\newcommand{\sourceownbasedon}[2][]{\sourceline{Own representation based on \@sourcecite{#1}{#2}.}}
+\newcommand{\sourcescreenshot}[2][]{\sourceline{From \@sourcecite{#1}{#2} (screenshot).}}
+\newcommand{\sourceai}[2]{\sourceline{Generated using the prompt \enquote{#1} by #2.}}
+\makeatother
