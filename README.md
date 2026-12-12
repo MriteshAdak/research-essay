@@ -43,6 +43,14 @@ make check
 make clean
 ```
 
+## Preparing references.bib
+
+The build does not validate the content of user-supplied `references.bib` entries against IU's data rules. Follow these rules when maintaining `references.bib`:
+
+- **DOI or URL:** Give the DOI when one exists. If there is no DOI, give the URL only for publicly accessible sources. For a source that is not publicly accessible (for example, behind a password-protected database or eBook platform) and has no DOI, omit the URL and cite it as a print version.
+- **Dates:** For books, chapters in edited volumes, and journal articles, use the year of publication if different dates are encountered (an IU deviation from APA).
+- **Personal communication:** Interviews, conversation notes, letters, emails, and internal documents not available to the public are cited in the text only and must not have a `.bib` entry or reference-list entry (see IU's citation guidelines, section 2.2.4, for interview transcripts and consent).
+
 ## Project Layout
 
 - `main.tex` — Master document

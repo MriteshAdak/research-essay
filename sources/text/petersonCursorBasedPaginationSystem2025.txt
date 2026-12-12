@@ -1,0 +1,480 @@
+# Source: petersonCursorBasedPaginationSystem2025
+# TOC:
+- [PDF-PAGE-1] RFC 9865
+- [PDF-PAGE-1] Cursor-Based Pagination of System of Cross-domain Identity Management (SCIM) Resources
+  - [PDF-PAGE-1] Abstract
+  - [PDF-PAGE-1] Status of This Memo
+  - [PDF-PAGE-1] Copyright Notice
+  - [PDF-PAGE-2] Table of Contents
+  - [PDF-PAGE-2] 1. Introduction
+    - [PDF-PAGE-3] 1.1. Notational Conventions
+    - [PDF-PAGE-3] 1.2. Definitions
+  - [PDF-PAGE-3] 2. Query Parameters and Response Attributes
+    - [PDF-PAGE-6] 2.1. Pagination Errors
+    - [PDF-PAGE-6] 2.2. Sorting
+    - [PDF-PAGE-6] 2.3. Implementing Cursors as the Only Pagination Method
+    - [PDF-PAGE-7] 2.4. Implementing Both Cursors and Index Pagination
+  - [PDF-PAGE-7] 3. Querying Resources Using HTTP POST
+  - [PDF-PAGE-8] 4. Service Provider Configuration
+  - [PDF-PAGE-10] 5. Security Considerations
+    - [PDF-PAGE-10] 5.1. Threat Model and Security Environment
+    - [PDF-PAGE-11] 5.2. Confidentiality
+    - [PDF-PAGE-11] 5.3. Availability
+    - [PDF-PAGE-12] 5.4. Other Security References
+  - [PDF-PAGE-12] 6. IANA Considerations
+  - [PDF-PAGE-12] 7. References
+    - [PDF-PAGE-12] 7.1. Normative References
+    - [PDF-PAGE-13] 7.2. Informative References
+  - [PDF-PAGE-13] Acknowledgments
+  - [PDF-PAGE-13] Contributors
+  - [PDF-PAGE-13] Authors' Addresses
+
+=== PDF-PAGE-1 | LABEL:NONE ===
+| Stream:    | Internet Engineering Task Force (IETF)   | Internet Engineering Task Force (IETF)   | Internet Engineering Task Force (IETF)   |
+|------------|------------------------------------------|------------------------------------------|------------------------------------------|
+| RFC:       | 9865                                     |                                          |                                          |
+| Updates:   | 7643, 7644                               |                                          |                                          |
+| Category:  | Standards Track                          |                                          |                                          |
+| Published: | October 2025                             |                                          |                                          |
+| ISSN:      | 2070-1721                                |                                          |                                          |
+| Authors:   | M. Peterson, Ed. Entrust                 | D. Zollner Independent                   | A. Sehgal Amazon Web Services            |
+
+## RFC 9865 Cursor-Based Pagination of System of Cross-domain Identity Management (SCIM) Resources
+
+## Abstract
+
+This document updates RFCs 7643 and 7644 by defining additional System for Cross-Domain Identity Management (SCIM) query parameters and result attributes to allow use of cursorbased pagination in SCIM service providers that are implemented with existing codebases, databases, or APIs where cursor-based pagination is already well established.
+
+## Status of This Memo
+
+This is an Internet Standards Track document. This document is a product of the Internet Engineering Task Force (IETF). It represents the consensus of the IETF community. It has received public review and has been approved for publication by the Internet Engineering Steering Group (IESG). Further information on Internet Standards is available in Section 2 of RFC 7841. Information about the current status of this document, any errata, and how to provide feedback
+
+[on it may be obtained at . https://www.rfc-editor.org/info/rfc9865](https://www.rfc-editor.org/info/rfc9865)
+
+## Copyright Notice
+
+Copyright (c) 2025 IETF Trust and the persons identified as the document authors. All rights reserved.
+
+This document is subject to BCP 78 and the IETF Trust's Legal Provisions Relating to IETF Documents ( ) in effect on the date of publication of this document. Please review these documents carefully, as they describe your rights and restrictions with respect to this document. Code Components extracted from this document must include Revised BSD License text as described in Section 4.e of the Trust Legal Provisions and are provided without warranty as described in the Revised BSD License. https://trustee.ietf.org/license-info
+
+Peterson, et al. Standards Track
+
+Page 1
+
+=== PDF-PAGE-2 | LABEL:NONE ===
+RFC 9865
+
+SCIM Cursor Pagination
+
+October 2025
+
+## Table of Contents
+
+| 1. Introduction                                         |   2 |
+|---------------------------------------------------------|-----|
+| 1.1. Notational Conventions                             |   3 |
+| 1.2. Definitions                                        |   3 |
+| 2. Query Parameters and Response Attributes             |   3 |
+| 2.1. Pagination Errors                                  |   6 |
+| 2.2. Sorting                                            |   6 |
+| 2.3. Implementing Cursors as the Only Pagination Method |   6 |
+| 2.4. Implementing Both Cursors and Index Pagination     |   7 |
+| 3. Querying Resources Using HTTP POST                   |   7 |
+| 4. Service Provider Configuration                       |   8 |
+| 5. Security Considerations                              |  10 |
+| 5.1. Threat Model and Security Environment              |  10 |
+| 5.2. Confidentiality                                    |  11 |
+| 5.3. Availability                                       |  11 |
+| 5.4. Other Security References                          |  12 |
+| 6. IANA Considerations                                  |  12 |
+| 7. References                                           |  12 |
+| 7.1. Normative References                               |  12 |
+| 7.2. Informative References                             |  13 |
+| Acknowledgments                                         |  13 |
+| Contributors                                            |  13 |
+| Authors' Addresses                                      |  13 |
+
+## 1. Introduction
+
+The two common patterns for result pagination are index-based pagination and cursor-based pagination. Rather than attempt to compare and contrast the advantages and disadvantages of competing pagination patterns, this document simply recognizes that System for Cross-Domain Identity Management (SCIM) service providers are commonly implemented as an interoperability layer on top of already existing application codebases, databases, and/or APIs that already have a well established pagination pattern. Translating from an underlying cursor-based pagination pattern to the index-based pagination defined in ultimately requires the SCIM service provider to fully iterate the underlying cursor, store the results, and then serve indexed pages from the stored results. This task of "pagination translation" increases complexity and memory requirements for implementing a SCIM service provider, and may be an impediment to SCIM adoption for some applications and identity systems. This document defines a simple addition to the SCIM protocol that allows SCIM service providers to reuse underlying cursors without expensive translation. Support for cursor-based pagination in SCIM encourages broader cross-application identity management interoperability by encouraging SCIM service provider implementations for applications and identity systems where cursor-based pagination is already well established. This document updates RFCs 7643 and 7644 because it adds attributes to existing structures from those documents, as described in Section 2. These changes are invoked when using the "cursor" Section 3.4.2.4 of [RFC7644]
+
+Peterson, et al.
+
+Standards Track
+
+Page 2
+
+=== PDF-PAGE-3 | LABEL:NONE ===
+RFC 9865 SCIM Cursor Pagination October 2025
+
+parameter when making SCIM search requests using GET or POST methods.
+
+## 1.1. Notational Conventions
+
+The key words " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", and " " in this document are to be interpreted as described in BCP 14 when, and only when, they appear in all capitals, as shown here. MUST MUST NOT REQUIRED SHALL SHALL NOT SHOULD SHOULD NOT RECOMMENDED NOT RECOMMENDED MAY OPTIONAL [RFC2119] [RFC8174]
+
+## 1.2. Definitions
+
+This document uses the terms defined in . Section 1.2 of [RFC7643]
+
+## 2. Query Parameters and Response Attributes
+
+The following table describes the URL pagination query parameters for requesting cursor-based pagination:
+
+| Parameter   | Description                                                                                                                                                                                                                                                                            |
+|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| cursor      | The string value of the nextCursor attribute from a previous result page. The cursor value be empty or omitted for the first request of a cursor- paginated query. This value may only contain characters from the unreserved character set defined in . MUST Section 2.3 of [RFC3986] |
+
+Peterson, et al. Standards Track
+
+Page 3
+
+=== PDF-PAGE-4 | LABEL:NONE ===
+RFC 9865
+
+SCIM Cursor Pagination
+
+October 2025
+
+Table 1: Query Parameters
+
+| Parameter   | Description                                                                                                                                                                                                                                                                                                                                                                                           |
+|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| count       | Specifies the desired maximum number of query results per page, e.g., 10. A negative value be interpreted as "0". A value of "0" indicates that no resource results are to be returned except for "totalResults". When specified, the service provider return more, although it return fewer, results. If unspecified, the maximum number returned is set by the service provider. SHALL MUST NOT MAY |
+
+The following table describes cursor-based pagination attributes returned in a paged query response:
+
+Table 2: Response Attributes
+
+| Element        | Description                                                                                                                                                                                                                                                                                                                                        |
+|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| nextCursor     | A cursor value string that be used in a subsequent request to obtain the next page of results. Service providers supporting cursor-based pagination include nextCursor in all paged query responses except when returning the last page. nextCursor be omitted from a response only to indicate that there are no more result pages. MAY MUST MUST |
+| previousCursor | A cursor value string that be used in a subsequent request to obtain the previous page of results. Returning previousCursor is . previousCursor be returned with the first page. MAY OPTIONAL MUST NOT                                                                                                                                             |
+
+Cursor values are URL-safe strings that are opaque to the client. To retrieve another result page for a query, the client query the same service provider endpoint with all query parameters and values being identical to the initial query with the exception of the cursor value, which be set to a nextCursor (or previousCursor) value that was returned by the service provider in a previous response. MUST SHOULD
+
+For example, to retrieve the first 10 users with userName starting with J, use an empty cursor and set the count to 10:
+
+```
+GET /Users?filter=userName%20sw%20J&cursor&count=10 Host: example.com Accept: application/scim+json Authorization: Bearer U8YJcYYRMjbGeepD
+```
+
+The SCIM service provider in response to the query above returns metadata regarding pagination similar to the following example (Resources omitted for brevity):
+
+Peterson, et al.
+
+Standards Track
+
+Page 4
+
+=== PDF-PAGE-5 | LABEL:NONE ===
+RFC 9865
+
+SCIM Cursor Pagination
+
+October 2025
+
+```
+HTTP/1.1 200 OK Content-Type: application/scim+json { "totalResults":100, "itemsPerPage":10, "nextCursor":"VZUTiyhEQJ94IR", "schemas":["urn:ietf:params:scim:api:messages:2.0:ListResponse"], "Resources":[{ ... }] }
+```
+
+Given the example above, to request the next page of results, use the same query parameters and values except set the cursor to the value of nextCursor (VZUTiyhEQJ94IR):
+
+```
+GET /Users?filter=username%20sw%20J&cursor=VZUTiyhEQJ94IR&count=10 Host: example.com Accept: application/scim+json Authorization: Bearer U8YJcYYRMjbGeepD
+```
+
+The service provider responds with:
+
+```
+HTTP/1.1 200 OK Content-Type: application/scim+json { "totalResults": 100, "itemsPerPage": 10, "previousCursor: "ze7L30kMiiLX6x", "nextCursor": "YkU3OF86Pz0rGv", "schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"], "Resources":[{ ... }] }
+```
+
+In the example above, the response includes the optional previousCursor indicating that the service provider supports forward and reverse traversal of result pages.
+
+As described in , service providers should return an accurate value for totalResults, which is the total number of resources for all pages. Service providers implementing cursor pagination that are unable to estimate totalResults choose to omit the totalResults attribute. Section 3.4.1 of [RFC7644] MAY
+
+Peterson, et al.
+
+Standards Track
+
+Page 5
+
+=== PDF-PAGE-6 | LABEL:NONE ===
+RFC 9865
+
+SCIM Cursor Pagination
+
+October 2025
+
+## 2.1. Pagination Errors
+
+If a service provider encounters invalid pagination query parameters (invalid cursor value, count value, etc) or other error conditions, the service provider return the appropriate HTTP response status code and detailed JSON error response as defined in . SHOULD Section 3.12 of [RFC7644]
+
+For HTTP status code 400 (Bad Request) responses, the following detail error types are defined. These error types extend the list defined in Table 9 ("SCIM Detail Error Keyword Values") of Section 3.12 of [RFC7644]
+
+Table 3: Pagination Errors
+
+| scimType      | Description                                                                                                                                               | Applicability                      |
+|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------|
+| invalidCursor | Cursor value is invalid. Cursor value be empty to request the first page and set to the nextCursor or previousCursor value for subsequent queries. SHOULD | GET ( ) Section 3.4.2 of [RFC7644] |
+| expiredCursor | Cursor has expired. Do not wait longer than service provider's cursorTimeout to request additional pages.                                                 | GET ( ) Section 3.4.2 of [RFC7644] |
+| invalidCount  | Count value is invalid. Count value must be between 0 and service provider's maxPageSize and must be equal to the count value of the initial query.       | GET ( ) Section 3.4.2 of [RFC7644] |
+
+## 2.2. Sorting
+
+If sorting is implemented as described , then cursor-paged results should be sorted. Section 3.4.2.3 of [RFC7644]
+
+## 2.3. Implementing Cursors as the Only Pagination Method
+
+A service provider require cursor-based pagination to retrieve all results for a query by including a nextCursor value in the response, even when the query does not include the cursor parameter. MAY
+
+For example:
+
+```
+GET /Users Host: example.com Accept: application/scim+json
+```
+
+Peterson, et al.
+
+Standards Track
+
+Page 6
+
+=== PDF-PAGE-7 | LABEL:NONE ===
+RFC 9865
+
+SCIM Cursor Pagination
+
+October 2025
+
+The service provider may respond to the above query with a page containing defaultPageSize results and a nextCursor value as shown in the below example (Resources omitted for brevity):
+
+```
+HTTP/1.1 200 OK Content-Type: application/scim+json { "totalResults": 5000, "itemsPerPage": 100, "nextCursor": "HPq72Pax3JUaNa", "schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"], "Resources": [{ ... }] }
+```
+
+## 2.4. Implementing Both Cursors and Index Pagination
+
+When a service provider supports both index-based and cursor-based pagination, clients can use the 'startIndex' or 'cursor' query parameters to request a specific method. Additionally, service providers supporting both pagination methods choose a default pagination method to use when responding to requests that have not specified a pagination query parameter. MUST
+
+Implementers of SCIM service providers that previously supported only index-based pagination and are adding support for cursor-based pagination should use index as the default pagination method to avoid incompatibility with clients that expect index-based pagination behaviors when no pagination query parameters are specified.
+
+SCIM clients can query the endpoint to determine if index-based, cursor-based, or both types of pagination are supported and which of these is the default. Service Provider Configuration (Section 4)
+
+## 3. Querying Resources Using HTTP POST
+
+defines how clients may execute queries without passing parameters on the URL by using the POST verb combined with the /.search path extension execute. When posting to /.search, the client would pass the parameters defined in Section 2 in the body of the POST request. For example: Section 3.4.3 of [RFC7644]
+
+Peterson, et al.
+
+Standards Track
+
+Page 7
+
+=== PDF-PAGE-8 | LABEL:NONE ===
+RFC 9865
+
+SCIM Cursor Pagination
+
+October 2025
+
+```
+POST /User/.search Host: example.com Accept: application/scim+json Authorization: Bearer U8YJcYYRMjbGeepD { "schemas": [ "urn:ietf:params:scim:api:messages:2.0:SearchRequest"], "attributes": ["displayName", "userName"], "filter": "displayName sw \"smith\"", "cursor": "", "count": 10 }
+```
+
+Which would return a result containing a nextCursor value that may be used by the client in a subsequent call to return the next page of resources:
+
+```
+HTTP/1.1 200 OK Content-Type: application/scim+json { "totalResults": 100, "itemsPerPage": 10, "nextCursor": "VZUTiyhEQJ94IR", "schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"], "Resources": [{ ... }] }
+```
+
+## 4. Service Provider Configuration
+
+The /ServiceProviderConfig resource defined in facilitates discovery of SCIM service provider features. A SCIM service provider implementing cursor-based pagination include the following additional attribute in a JSON document returned by the / ServiceProviderConfig endpoint: Section 4 of [RFC7644] SHOULD
+
+pagination A complex type that indicates pagination configuration options. . OPTIONAL
+
+The following sub-attributes are defined:
+
+cursor A Boolean value specifying support of cursor-based pagination. . REQUIRED
+
+index A Boolean value specifying support of index-based pagination. . REQUIRED
+
+defaultPaginationMethod A string value specifying the type of pagination that the service provider defaults to when the client has not specified which method it wishes to use. Possible values are "cursor" and "index". . OPTIONAL
+
+Peterson, et al.
+
+Standards Track
+
+Page 8
+
+=== PDF-PAGE-9 | LABEL:NONE ===
+RFC 9865
+
+SCIM Cursor Pagination
+
+October 2025
+
+defaultPageSize maxPageSize cursorTimeout Positive integer value specifying the default number of results returned in a page when a count is not specified in the query. . Positive integer specifying the maximum number of results returned in a page regardless of what is specified for the count in a query. The maximum number of results returned may be further restricted by other criteria. . Positive integer specifying the minimum number of seconds that a cursor is valid between page requests. Clients waiting too long between cursor pagination requests may receive an invalid cursor error response. No value being specified may mean that there is no cursor timeout or that the cursor timeout is not a static duration. . Service providers may choose not to advertise Service Provider Configuration information regarding default pagination method, page size, or cursor validity. Clients interpret the lack of published Service Provider Configuration values to mean that no defaults or limits on page sizes or cursor lifetimes exist, or that there is no default pagination method. Service providers may choose not to publish values for the pagination sub-attributes for many reasons. Examples include: Service providers containing multiple resource types may have different values set for each resource type. Default and maximum page size may be determined by factors besides or in addition to the number of resources returned, such as the size of each resource on the page. Before using cursor-based pagination, a SCIM client fetch the Service Provider Configuration document from the SCIM service provider and verify that cursor-based pagination is supported. OPTIONAL OPTIONAL OPTIONAL MUST NOT · · MAY
+
+For example:
+
+```
+GET /ServiceProviderConfig Host: example.com Accept: application/scim+json
+```
+
+A service provider supporting both cursor-based pagination and index- based pagination would return a document similar to the following (full ServiceProviderConfig schema defined in has been omitted for brevity): Section 5 of [RFC7643]
+
+Peterson, et al. Standards Track
+
+Page 9
+
+=== PDF-PAGE-10 | LABEL:NONE ===
+RFC 9865
+
+SCIM Cursor Pagination
+
+October 2025
+
+```
+HTTP/1.1 200 OK Content-Type: application/scim+json { "schemas": [ "urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig"], ... "pagination": { "cursor": true, "index": true, "defaultPaginationMethod": "cursor", "defaultPageSize": 100, "maxPageSize": 250, "cursorTimeout": 3600 }, ... }
+```
+
+## 5. Security Considerations
+
+This section elaborates on the security considerations associated with the implementation of cursor pagination in SCIM. This document is under the same security and privacy considerations of those described in . It is imperative that implementers additionally consider the following security aspects to safeguard against both deliberate attacks and inadvertent misuse that may compromise the system's security posture. [RFC7644]
+
+## 5.1. Threat Model and Security Environment
+
+The threat landscape is characterized by two primary types of actors:
+
+- Unauthenticated and Authenticated Malicious Actors: These individuals or entities represent a malevolent threat. Their objectives include unauthorized access to data, alteration, or deletion through cursor-enabled queries. They may also seek to deplete service provider resources deliberately, aiming to cause a denial-of-service state, thereby reducing service availability. 1.
+- Authenticated Benign Users: This category includes legitimate users who, due to confusion or a lack of understanding, inadvertently engage in actions that consume service-provider resources excessively. Such actions, while not ill intended, can lead to unintended denial of service by overwhelming the service provider's capacity. 2.
+
+Peterson, et al.
+
+Standards Track
+
+Page 10
+
+=== PDF-PAGE-11 | LABEL:NONE ===
+RFC 9865
+
+SCIM Cursor Pagination
+
+October 2025
+
+## 5.2. Confidentiality
+
+To ensure that confidential data remains appropriately secured:
+
+- Implementers ensure that pagination through results sets is strictly confined to the data that the actor's current identity has been authorized to access. This holds true even in cases where the actor has obtained a cursor pertaining to a result set that was generated by a different actor. · MUST
+- Authorization checks be continuously applied as an actor navigates through the result set associated with a cursor. Under no circumstances should possession of a cursor be interpreted as granting any supplementary access privileges to the actor. · MUST
+- When possible, service providers invalidate all cursors corresponding to an actor immediately following a change in permissions. This ensures that any queries executed postpermission change, utilizing old cursors, will be denied. As an alternative approach, service providers may opt to retain the existing cursors but must ensure that any metadata tied to the result set, such as record counts, is updated to reflect the new permissions accurately. · SHOULD
+- In alignment with Section 2, cursor values are URL-safe strings that are opaque to clients. Service providers should obfuscate cursors values to prevent clients from interpreting cursors or forging new cursors. Service providers should be able to easily detect forged cursor values and immediately return an invalidCursor as described in Section 2.1. ·
+- The service provider handle error scenarios without exposing sensitive data. For instance, if an actor attempts to access a page of results outside their authorized scope, or if a request is made for a non-existent page, the service provider should respond with identical error messages, so as not to disclose any details of the underlying data or the nature of the authorization failure. It is acceptable, however, for the service provider to log different messages to a log accessible by administrators or other authorized personnel. · MUST
+
+## 5.3. Availability
+
+The concern for availability primarily stems from the potential for Denial-of-Service (DoS) attacks. If the service provider elects to retain substantial data or metadata for each cursor, numerous initial queries that allocate cursors could strain and eventually exhaust serviceprovider resources. Such an attack could be orchestrated by an attacker with malicious intent or could occur unintentionally as a result of client testing or bugs.
+
+To mitigate risks, the following strategies are recommended for service providers:
+
+- Clients should authenticate to retrieve large result sets. Anonymous queries yielding numerous results may return an HTTP status code 400 (Bad Request) with the error type "tooMany," as outlined in . · Section 3.12 of [RFC7644]
+- Implement rate limiting to control the volume and cadence of cursor requests. This approach should adhere to established standards for rate limiting; details can be found in . · [RFC6585]
+
+Peterson, et al.
+
+Standards Track
+
+Page 11
+
+=== PDF-PAGE-12 | LABEL:NONE ===
+RFC 9865
+
+SCIM Cursor Pagination
+
+October 2025
+
+- Allow administrator of the service provider to set a ceiling on the number of cursors permissible at any given time or to specify a maxPageSize value. Guidance on configuring such values should be documented in the implementation administrator/installation guide. ·
+- Cursor invalidation mechanisms (including mechanisms triggered by permissions changes) must be designed to be resource-efficient to prevent them from being exploited for DoS attacks. ·
+
+## 5.4. Other Security References
+
+Using URIs to describe and locate resources has its own set of security considerations, as discussed in . Implementations should also refer to and for additional security considerations that are relevant for underlying TLS and HTTP protocols. Section 7 of [RFC3986] [BCP195] [RFC9110]
+
+## 6. IANA Considerations
+
+IANA has amended the "System for Cross-domain Identity Management (SCIM) Schema URIs" registry group established by as described below. [RFC7643]
+
+IANA has updated the "SCIM Schema URIs for Data Resources" registry as follows:
+
+- For the urn:ietf:params:scim:api:messages:2.0:ListResponse, Section 2 of this document has been added to the References column. ·
+- For the urn:ietf:params:scim:api:messages:2.0:SearchRequest, Section 2 of this document has been added to the References column. ·
+
+IANA has updated the "SCIM Server-Related Schema URIs" registry as follows:
+
+- For the urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig, Section 4 of this document has been added to the References column. ·
+
+## 7. References
+
+## 7.1. Normative References
+
+[RFC2119] , , , , , March 1997, . Bradner, S. "Key words for use in RFCs to Indicate Requirement Levels" BCP 14 RFC 2119 DOI 10.17487/RFC2119 <https://www.rfc-editor.org/info/ rfc2119>
+
+[RFC3986] , , and , , , , , January 2005, . Berners-Lee, T. Fielding, R. L. Masinter "Uniform Resource Identifier (URI): Generic Syntax" STD 66 RFC 3986 DOI 10.17487/RFC3986 <https://www.rfc-editor.org/info/rfc3986>
+
+[RFC6585] and , , , , April 2012, . Nottingham, M. R. Fielding "Additional HTTP Status Codes" RFC 6585 DOI 10.17487/RFC6585 <https://www.rfc-editor.org/info/rfc6585>
+
+Peterson, et al.
+
+Standards Track
+
+Page 12
+
+=== PDF-PAGE-13 | LABEL:NONE ===
+RFC 9865 SCIM Cursor Pagination October 2025
+
+[RFC7643] [RFC7644] [RFC8174] , , , and , , , , September 2015, . , , , , and , , , , September 2015, . , , , , , May 2017, Hunt, P., Ed. Grizzle, K. Wahlstroem, E. C. Mortimore "System for Crossdomain Identity Management: Core Schema" RFC 7643 DOI 10.17487/RFC7643 <https://www.rfc-editor.org/info/rfc7643> Hunt, P., Ed. Grizzle, K. Ansari, M. Wahlstroem, E. C. Mortimore "System for Cross-domain Identity Management: Protocol" RFC 7644 DOI 10.17487/ RFC7644 <https://www.rfc-editor.org/info/rfc7644> Leiba, B. "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words" BCP 14 RFC 8174 DOI 10.17487/RFC8174
+
+. <https://www.rfc-editor.org/info/ rfc8174>
+
+## 7.2. Informative References
+
+[BCP195] Best Current Practice 195, . <https://www.rfc-editor.org/info/bcp195> At the time of writing, this BCP comprises the following:
+
+and , , , , , March 2021, . Moriarty, K. S. Farrell "Deprecating TLS 1.0 and TLS 1.1" BCP 195 RFC 8996 DOI 10.17487/RFC8996 <https://www.rfc-editor.org/info/rfc8996>
+
+, , and , , , , , November 2022, . Sheffer, Y. Saint-Andre, P. T. Fossati "Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)" BCP 195 RFC 9325 DOI 10.17487/RFC9325 <https://www.rfceditor.org/info/rfc9325>
+
+[RFC9110] , , and , , , , , June 2022, . Fielding, R., Ed. Nottingham, M., Ed. J. Reschke, Ed. "HTTP Semantics" STD 97 RFC 9110 DOI 10.17487/RFC9110 <https://www.rfc-editor.org/info/ rfc9110>
+
+## Acknowledgments
+
+The authors would also like to acknowledge the following individuals who provided valuable feedback while reviewing the document: , , , and . Aaron Parecki David Brossard Dean H. Saxe Pamela Dingle
+
+## Contributors
+
+The authors would like to acknowledge the contribution of (IDenovate) in leading the writing of the Security Considerations section. Paul Lanzi
+
+## Authors' Addresses
+
+## Matt Peterson ( ) editor
+
+Entrust matt.peterson@entrust.com Email:
+
+Peterson, et al. Standards Track Page 13
+
+=== PDF-PAGE-14 | LABEL:NONE ===
+RFC 9865 SCIM Cursor Pagination October 2025
+
+## Danny Zollner
+
+Independent danny@zollnerd.com Email:
+
+## Anjali Sehgal
+
+Amazon Web Services anjalisg@amazon.com Email:
+
+Peterson, et al. Standards Track Page 14

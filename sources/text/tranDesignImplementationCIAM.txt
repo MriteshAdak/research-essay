@@ -1,0 +1,5942 @@
+# Source: tranDesignImplementationCIAM
+# TOC:
+- [PDF-PAGE-11] INTRODUCTION
+- [PDF-PAGE-13] LITERATURE REVIEW
+  - [PDF-PAGE-13] Introduction to Identity and Access Management (IAM)
+  - [PDF-PAGE-13] CIAM Solutions: An Overview
+  - [PDF-PAGE-15] Key concepts of CIAM
+    - [PDF-PAGE-16] Identity Provider (IdP)
+    - [PDF-PAGE-16] Service Provider (SP)
+    - [PDF-PAGE-16] Access Token
+    - [PDF-PAGE-16] Role-Based Access Control (RBAC)
+    - [PDF-PAGE-16] Machine-to-Machine (M2M) Authentication
+    - [PDF-PAGE-17] API Gateway
+  - [PDF-PAGE-17] Authentication and Authorization in CIAM
+    - [PDF-PAGE-17] Security Assertion Markup Language (SAML)
+    - [PDF-PAGE-20] Single Sign-On (SSO) and Federated Identity Management (FIM)
+    - [PDF-PAGE-22] OAuth 2.0 and OpenID Connect: Modern Standards for Authorization and Authentication
+  - [PDF-PAGE-25] Auth0: A CIAM Solution
+    - [PDF-PAGE-26] Features of Auth0
+      - [PDF-PAGE-26] Authentication protocols
+      - [PDF-PAGE-27] Customizable login page
+      - [PDF-PAGE-27] Single Sign-On (SSO)
+      - [PDF-PAGE-27] Social Login
+      - [PDF-PAGE-27] Enterprise Login
+      - [PDF-PAGE-27] SAML
+      - [PDF-PAGE-28] Universal Login
+      - [PDF-PAGE-28] Multi-Factor Authentication (MFA)
+      - [PDF-PAGE-29] Rules and Hooks
+      - [PDF-PAGE-29] Passwordless
+      - [PDF-PAGE-29] APIs
+      - [PDF-PAGE-30] User Management
+    - [PDF-PAGE-30] Comparison of Auth0 with other CIAM Solutions
+      - [PDF-PAGE-31] Auth0 and Okta
+      - [PDF-PAGE-32] Auth0 and Ping Identity
+      - [PDF-PAGE-32] Auth0 and Azure Active Directory B2C
+- [PDF-PAGE-33] RESEARCH METHODOLOGY
+  - [PDF-PAGE-33] Overview of Inherited Design
+  - [PDF-PAGE-34] Research Process
+    - [PDF-PAGE-34] Phase 1: Problem identification
+    - [PDF-PAGE-35] Phase 2: Solution Design
+    - [PDF-PAGE-35] Phase 3: Implementation
+    - [PDF-PAGE-36] Phase 4: Evaluating the solution
+  - [PDF-PAGE-36] Stakeholder Involvement
+  - [PDF-PAGE-36] Data Collection Methods
+- [PDF-PAGE-37] STUDY CASE: ACCOUNTOR PORTAL PROJECT
+  - [PDF-PAGE-37] Accountor Portal project overview
+    - [PDF-PAGE-37] Unifying means of communication between customers and Accountor
+    - [PDF-PAGE-38] Enabling a secure channel for files and information exchange
+    - [PDF-PAGE-38] Sharing information by Accountor to their customers
+  - [PDF-PAGE-38] CIAM overview
+    - [PDF-PAGE-39] User Types and Permissions
+    - [PDF-PAGE-39] Franchisee Organization Modeling and Management in Accountor Portal
+  - [PDF-PAGE-40] Requirements Gathering and Analysis
+    - [PDF-PAGE-40] Specification Phase: CIAM Situation and Expectations
+    - [PDF-PAGE-41] Functional and Non-functional Requirements
+      - [PDF-PAGE-41] Functional requirements
+      - [PDF-PAGE-43] Non-functional requirements
+    - [PDF-PAGE-45] Security Risk Assessment
+      - [PDF-PAGE-45] Authentication threats
+      - [PDF-PAGE-46] Authorization threats
+      - [PDF-PAGE-46] Input and data validation threats
+      - [PDF-PAGE-46] Configuration management threats
+      - [PDF-PAGE-46] Session management threats
+      - [PDF-PAGE-47] Cryptography threats
+  - [PDF-PAGE-47] Solution Architecture and Design
+    - [PDF-PAGE-47] List of used technologies
+    - [PDF-PAGE-48] Authentication and Authorization Design
+    - [PDF-PAGE-52] Authentication flow
+      - [PDF-PAGE-56] Authorization implementation in backend microservice
+- [PDF-PAGE-61] DEPLOYMENT STRATEGY
+  - [PDF-PAGE-61] Auth0 Integration
+    - [PDF-PAGE-65] Auth0 Integration in Next.js frontend application
+    - [PDF-PAGE-67] Auth0 Integration in backend microservice
+  - [PDF-PAGE-69] Testing Strategy
+    - [PDF-PAGE-69] Unit Testing
+    - [PDF-PAGE-69] UI Testing via Cypress Component Tests
+    - [PDF-PAGE-70] Full End-to-End Testing via Cypress
+    - [PDF-PAGE-70] User Acceptance Testing (UAT)
+- [PDF-PAGE-71] OUTCOME DISCUSSION
+  - [PDF-PAGE-71] Implementation reflection
+  - [PDF-PAGE-72] Evaluation of Auth0 in the Accountor Portal project
+    - [PDF-PAGE-72] Security
+    - [PDF-PAGE-73] User Experience (UX)
+    - [PDF-PAGE-73] Scalability and Flexibility
+    - [PDF-PAGE-73] Maintainability and Developer experience
+  - [PDF-PAGE-73] Testing and Validation Outcomes
+  - [PDF-PAGE-74] Challenges
+  - [PDF-PAGE-74] Stakeholders' Satisfaction and Value Realization
+- [PDF-PAGE-75] CONCLUSION
+- [PDF-PAGE-76] References
+
+=== PDF-PAGE-1 | LABEL:NONE ===
+Thuy Phuong Nhi Tran
+
+DESIGN AND IMPLEMENTATION OF A CIAM
+
+SYSTEM: LEVERAGING AUTH0 FOR SECURE
+
+AUTHENTICATION AND AUTHORIZATION
+
+Master’s thesis
+
+Master’s Programme in Computing Sciences
+
+Examiners: Prof. Kari Systä and Miika Heinonen
+
+May 2025
+
+=== PDF-PAGE-2 | LABEL:i ===
+i
+
+ABSTRACT
+
+Thuy Phuong Nhi Tran: Design and Implementation of a CIAM System: Leveraging Auth0 for
+Secure Authentication and Authorization
+Master’s thesis
+Tampere University
+May 2025
+
+Modern web applications are becoming increasingly complex, distributed, and user-centric,
+resulting in the need for secure identity management and robust access control mechanisms.
+As applications evolve towards distributed, microservices-based, and cloud-native architectures,
+the traditional IAM models often fall short of delivering the necessary agility, fine-grained access
+control, and integration flexibility required by modern systems. Traditional IAM approaches, typi-
+cally designed for static, enterprise-centric environments, are no longer adequate to address the
+evolving needs of contemporary digital ecosystems. These limitations manifest in the form of frag-
+mented authentication logic, inconsistent role-based access control (RBAC) enforcement, lack of
+central visibility into user permissions, and an increased maintenance overhead
+
+This thesis investigates and addresses these challenges by designing and implementing an
+extensible Customer Identity and Access Management (CIAM) architecture. CIAM, in contrast
+to traditional enterprise IAM, is tailored for external-facing applications where user experience,
+data privacy, and adaptive security play a critical role. The thesis investigates the design and
+implementation of a modern Customer CIAM architecture, with a particular focus on leveraging
+Auth0, a cloud-based identity platform, to meet the requirements of secure authentication Through
+the study of existing patterns, standards, and architectural practices, the solution proposes a
+design that emphasizes modularity, security, scalability, and maintainability.
+
+This thesis presents a comprehensive architecture for implementing an extensible CIAM solu-
+tion. The methodology involves an extensive review of existing identity management standards,
+such as OAuth 2.0, OpenID Connect (OIDC), and JSON Web Token (JWT) specifications, along
+with established architectural patterns like API gateways and microservice-aligned security mod-
+els. The implementation phase demonstrates how Auth0 can be integrated. The solution is de-
+signed with extensibility, enabling the seamless onboarding of new user groups, services, and
+third-party integrations without significant refactoring.
+
+The findings and outcomes of this study provide both a conceptual and practical foundation
+for organizations aiming to implement scalable and secure identity management solutions in com-
+plex digital ecosystems. It offers insights into the benefits and trade-offs, and design decisions re-
+quired to develop secure, extensible, and operationally efficient identity management solutions. By
+synthesizing theoretical research and practical implementation, this thesis contributes a reusable
+framework and a decision-support model for software architects, engineers, and security profes-
+sionals involved in the design and deployment of modern CIAM systems.
+
+Keywords: Identity and Access Management, IAM, Customer Identity and Access Management,
+CIAM, Authentication, Authorization, Auth0
+
+The originality of this thesis has been checked using the Turnitin OriginalityCheck service.
+
+=== PDF-PAGE-3 | LABEL:ii ===
+ii
+
+USE OF AI IN THESIS
+
+□✓Yes
+
+□No
+
+The AI tools utilised in my thesis and their purposes are described below:
+
+Names and versions of AI tools: Grammarly(free version), and ChatGPT o3-mini(free
+
+version)
+
+Purpose of using AI tools: Grammarly was used in this thesis to check grammar mistakes
+
+and improve sentence structures and cohesion. ChatGPT was used to help reorganize
+
+the structure within each chapter.
+
+Sections where AI tools were used: In every section of this thesis, for both tools. Primarily,
+
+in chapter 2, ChatGPT was used to get suggestions on what background information
+
+should be provided.
+
+I acknowledge that I am fully responsible for the entire content of my thesis, including the
+
+parts generated by AI, and accept accountability for any violations of ethical standards in
+
+publications.
+
+=== PDF-PAGE-4 | LABEL:iii ===
+iii
+
+PREFACE
+
+First of all, I would like to give a special thank to all Accountor people in the Portal project
+
+for giving an opportunity to write the thesis for this project. And all the Futurice team
+
+member for helping me during the time working on the project. Their guidance has been
+
+so far valuable in conducting the thesis.
+
+I want express my gratitude to my thesis supervisor and examiner Professor Kari Systä for
+
+giving me a lot of advices during the writing time and examining the thesis. Additionally,
+
+a huge thank to Miika Heinonen, who is the supervisor from Futurice, for giving so many
+
+useful tips.
+
+Last but not least, thanks to my family and friends for always supporting and encouraging
+
+me and be around whenever needed.
+
+Tampereella, 30th May 2025
+
+Thuy Phuong Nhi Tran
+
+=== PDF-PAGE-5 | LABEL:iv ===
+iv
+
+CONTENTS
+
+1.
+INTRODUCTION
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+1
+
+2.
+LITERATURE REVIEW .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+3
+
+2.1 Introduction to Identity and Access Management (IAM) .
+.
+.
+.
+.
+.
+.
+.
+.
+3
+
+2.2 CIAM Solutions: An Overview.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+3
+
+2.3 Key concepts of CIAM .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+5
+
+2.3.1 Identity Provider (IdP) .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+6
+
+2.3.2 Service Provider (SP) .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+6
+
+2.3.3 Access Token
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+6
+
+2.3.4 Role-Based Access Control (RBAC)
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+6
+
+2.3.5 Machine-to-Machine (M2M) Authentication .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+6
+
+2.3.6 API Gateway.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+7
+
+2.4 Authentication and Authorization in CIAM .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+7
+
+2.4.1 Security Assertion Markup Language (SAML).
+.
+.
+.
+.
+.
+.
+.
+.
+.
+7
+
+2.4.2 Single Sign-On (SSO) and Federated Identity Management (FIM) .
+. 10
+
+2.4.3 OAuth 2.0 and OpenID Connect: Modern Standards for Authoriza-
+
+tion and Authentication .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 12
+
+2.5 Auth0: A CIAM Solution .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 15
+
+2.5.1 Features of Auth0 .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 16
+
+2.5.1.1
+Authentication protocols
+. . . . . . . . . . . . . . . . . .
+16
+
+2.5.1.2
+Customizable login page . . . . . . . . . . . . . . . . . .
+17
+
+2.5.1.3
+Single Sign-On (SSO)
+. . . . . . . . . . . . . . . . . . .
+17
+
+2.5.1.4
+Social Login . . . . . . . . . . . . . . . . . . . . . . . . .
+17
+
+2.5.1.5
+Enterprise Login
+. . . . . . . . . . . . . . . . . . . . . .
+17
+
+2.5.1.6
+SAML . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17
+
+2.5.1.7
+Universal Login . . . . . . . . . . . . . . . . . . . . . . .
+18
+
+2.5.1.8
+Multi-Factor Authentication (MFA)
+. . . . . . . . . . . . .
+18
+
+2.5.1.9
+Rules and Hooks . . . . . . . . . . . . . . . . . . . . . .
+19
+
+2.5.1.10 Passwordless . . . . . . . . . . . . . . . . . . . . . . . .
+19
+
+2.5.1.11 APIs . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19
+
+2.5.1.12 User Management
+. . . . . . . . . . . . . . . . . . . . .
+20
+
+2.5.2 Comparison of Auth0 with other CIAM Solutions.
+.
+.
+.
+.
+.
+.
+.
+. 20
+
+2.5.2.1
+Auth0 and Okta . . . . . . . . . . . . . . . . . . . . . . .
+21
+
+2.5.2.2
+Auth0 and Ping Identity . . . . . . . . . . . . . . . . . . .
+22
+
+2.5.2.3
+Auth0 and Azure Active Directory B2C . . . . . . . . . . .
+22
+
+=== PDF-PAGE-6 | LABEL:v ===
+v
+
+3.
+RESEARCH METHODOLOGY .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 23
+
+3.1 Overview of Inherited Design .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 23
+
+3.2 Research Process .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 24
+
+3.2.1 Phase 1: Problem identification
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 24
+
+3.2.2 Phase 2: Solution Design.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 25
+
+3.2.3 Phase 3: Implementation .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 25
+
+3.2.4 Phase 4: Evaluating the solution .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 26
+
+3.3 Stakeholder Involvement .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 26
+
+3.4 Data Collection Methods .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 26
+
+4.
+STUDY CASE: ACCOUNTOR PORTAL PROJECT .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 27
+
+4.1 Accountor Portal project overview .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 27
+
+4.1.1 Unifying means of communication between customers and Accoun-
+
+tor .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 27
+
+4.1.2 Enabling a secure channel for files and information exchange
+.
+.
+. 28
+
+4.1.3 Sharing information by Accountor to their customers .
+.
+.
+.
+.
+.
+. 28
+
+4.2 CIAM overview.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 28
+
+4.2.1 User Types and Permissions
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 29
+
+4.2.2 Franchisee Organization Modeling and Management in Accountor
+
+Portal.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 29
+
+4.3 Requirements Gathering and Analysis
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 30
+
+4.3.1 Specification Phase: CIAM Situation and Expectations .
+.
+.
+.
+.
+. 30
+
+4.3.2 Functional and Non-functional Requirements .
+.
+.
+.
+.
+.
+.
+.
+.
+. 31
+
+4.3.2.1
+Functional requirements . . . . . . . . . . . . . . . . . .
+31
+
+4.3.2.2
+Non-functional requirements . . . . . . . . . . . . . . . .
+33
+
+4.3.3 Security Risk Assessment
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 35
+
+4.3.3.1
+Authentication threats
+. . . . . . . . . . . . . . . . . . .
+35
+
+4.3.3.2
+Authorization threats . . . . . . . . . . . . . . . . . . . .
+36
+
+4.3.3.3
+Input and data validation threats . . . . . . . . . . . . . .
+36
+
+4.3.3.4
+Configuration management threats
+. . . . . . . . . . . .
+36
+
+4.3.3.5
+Session management threats
+. . . . . . . . . . . . . . .
+36
+
+4.3.3.6
+Cryptography threats . . . . . . . . . . . . . . . . . . . .
+37
+
+4.4 Solution Architecture and Design
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 37
+
+4.4.1 List of used technologies .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 37
+
+4.4.2 Authentication and Authorization Design .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 38
+
+4.4.3 Authentication flow
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 42
+
+4.4.3.1
+Authorization implementation in backend microservice
+. .
+46
+
+5.
+DEPLOYMENT STRATEGY .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 51
+
+5.1 Auth0 Integration .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 51
+
+5.1.1 Auth0 Integration in Next.js frontend application .
+.
+.
+.
+.
+.
+.
+.
+. 55
+
+5.1.2 Auth0 Integration in backend microservice .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 57
+
+=== PDF-PAGE-7 | LABEL:vi ===
+vi
+
+5.2 Testing Strategy .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 59
+
+5.2.1 Unit Testing .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 59
+
+5.2.2 UI Testing via Cypress Component Tests.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 59
+
+5.2.3 Full End-to-End Testing via Cypress
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 60
+
+5.2.4 User Acceptance Testing (UAT)
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 60
+
+6.
+OUTCOME DISCUSSION .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 61
+
+6.1 Implementation reflection
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 61
+
+6.2 Evaluation of Auth0 in the Accountor Portal project
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 62
+
+6.2.1 Security.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 62
+
+6.2.2 User Experience (UX) .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 63
+
+6.2.3 Scalability and Flexibility .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 63
+
+6.2.4 Maintainability and Developer experience
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 63
+
+6.3 Testing and Validation Outcomes
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 63
+
+6.4 Challenges .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 64
+
+6.5 Stakeholders’ Satisfaction and Value Realization .
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 64
+
+7.
+CONCLUSION
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 65
+
+References.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. 66
+
+=== PDF-PAGE-8 | LABEL:vii ===
+vii
+
+LIST OF FIGURES
+
+2.1
+Authentication and Authorization concept . . . . . . . . . . . . . . . . . .
+7
+
+2.2
+SAML workflow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+
+2.3
+Federated SSO workflow . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+
+2.4
+OAuth 2.0 Protocol Workflow
+. . . . . . . . . . . . . . . . . . . . . . . .
+13
+
+4.1
+Franchisee organization model
+. . . . . . . . . . . . . . . . . . . . . . .
+30
+
+4.2
+System architecture overview
+. . . . . . . . . . . . . . . . . . . . . . . .
+39
+
+4.3
+System architecture overview with M2M client
+. . . . . . . . . . . . . . .
+41
+
+4.4
+Initial login page
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+42
+
+4.5
+Redirected Auth0 login page . . . . . . . . . . . . . . . . . . . . . . . . .
+43
+
+4.6
+Post Login Actions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+44
+
+4.7
+Authorization flow in the backend microservice . . . . . . . . . . . . . . .
+47
+
+4.8
+Shared middlewares . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+48
+
+4.9
+Microservice-Specific Middlewares
+. . . . . . . . . . . . . . . . . . . . .
+49
+
+4.10 Guards and Route-Level Authorization
+. . . . . . . . . . . . . . . . . . .
+50
+
+=== PDF-PAGE-9 | LABEL:viii ===
+viii
+
+LIST OF TABLES
+
+2.1
+Differences between IAM and CIAM . . . . . . . . . . . . . . . . . . . . .
+5
+
+2.2
+Comparison of Auth0 with other CIAM Solutions
+. . . . . . . . . . . . . .
+21
+
+6.1
+Quality criteria for Auth0 evaluation within the Portal project context . . . .
+62
+
+=== PDF-PAGE-10 | LABEL:ix ===
+ix
+
+LISTINGS
+
+4.1
+User metadata structure . . . . . . . . . . . . . . . . . . . . . . . . . . .
+46
+
+5.1
+.env file configuration . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+51
+
+5.2
+Auth0 client configuration with JWT . . . . . . . . . . . . . . . . . . . . .
+52
+
+5.3
+Terraform configuration for Auth0 resource server and custom scopes . . .
+53
+
+5.4
+Auth0 client configuration
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+54
+
+5.5
+Auth0 provider configuration . . . . . . . . . . . . . . . . . . . . . . . . .
+55
+
+5.6
+Profile callback to extract user identity and custom claims from ID token . .
+56
+
+5.7
+JWT session strategy configuration . . . . . . . . . . . . . . . . . . . . .
+56
+
+5.8
+Session callback handler to enrich session object with token data
+. . . . .
+56
+
+5.9
+Organizationa Middleware implementation
+. . . . . . . . . . . . . . . . .
+57
+
+5.10 Type definition of AdminContext indicating user’s administrative scope . . .
+59
+
+=== PDF-PAGE-11 | LABEL:1 ===
+1
+
+1.
+INTRODUCTION
+
+In the rapidly evolving landscape of digital services, customer identity management plays
+
+a vital role in any business to maintain user trust and protect their data. The increase in
+
+web application complexity urges the need for robust, scalable identity management sys-
+
+tems. Traditional identity and access management (ICM) fails to provide both a seamless
+
+user experience and security comprehensively. Customer Identity and Access Manage-
+
+ment (CIAM) has been introduced to enhance the security posture and address these
+
+challenges.
+CIAM systems are designed to handle many user identities and encom-
+
+pass various functionalities such as data security, authentication, authorization, and pro-
+
+file management, improving security significantly and enhancing user experience.
+
+The Accountor company, no exception to this trend, faces challenges in managing users’
+
+identities securely when introducing the Portal project. The Portal is a means of infor-
+
+mation exchange between the company and its customers; therefore, a huge number of
+
+users’ identities are required to be handled reasonably and securely. This thesis presents
+
+a secure CIAM solution using Auth0, a leading SaaS platform for authentication and au-
+
+thorization. The thesis emphasizes four key aspects of Auth0: security, user experience,
+
+scalability, and compliance; it also compliments Auth0 on its flexibility and innovation in the
+
+security landscape. By offering multiple extensive features for identity management, such
+
+as multi-factor authentication, passwordless login, Single Sign-On (SSO), etc., leveraging
+
+Auth0 can improve security posture. Additionally, Auth0 SaaS ensures the whole system
+
+can handle an increasing number of users and a vast authentication requests without
+
+impeding performance. This leading CIAM solution provides an intuitive, seamless, and
+
+customizable authentication process, which significantly reinforces users’ satisfaction and
+
+diminishes troublesome friction during the authentication procedure.
+
+The primary objectives of this research are to design and implement a CIAM solution us-
+
+ing Auth0 and evaluate the effectiveness of Auth0 in addressing the security and user ex-
+
+perience challenges faced by multiple web applications. Furthermore, it provides a com-
+
+prehensive analysis of the implementation’s architecture, methodology, and outcomes
+
+with relevant industry standards and regulations. The thesis’s purposes are not only to
+
+provide a good-to-go solution for the Portal project but also to contribute to the field of
+
+CIAM by implementing a solution with a leading SaaS solution in an actual case study. All
+
+findings in this research document are valuable references for any businesses or projects
+
+=== PDF-PAGE-12 | LABEL:2 ===
+2
+
+facing similar difficulties in handling identity and access management.
+
+The thesis is structured as follows. In chapter 2, existing literature on CIAM solutions,
+
+including Auth0 and its features, is reviewed. The research methodology approach will be
+
+discussed in chapter 3. Chapter 4 identifies and analyzes the requirements of Accountor
+
+Portal users and provides an overview of the system architecture. The chapter 5 pro-
+
+vides a detailed how components are provisioned, deployed, and configured in the live
+
+environment. The thesis introduces an implementation of CIAM architecture integrating
+
+Auth0 SaaS as a solution. Then the thesis discusses the expected benefits of imple-
+
+menting CIAM using Auth0 and identifies potential challenges and risks associated with
+
+the implementation process in chapter 6. Finally, in chapter 7, thesis goals and details
+
+are summarized, emphasizing the importance of the proposed solution for addressing the
+
+identified problem statement.
+
+=== PDF-PAGE-13 | LABEL:3 ===
+3
+
+2.
+LITERATURE REVIEW
+
+This chapter provides an in-depth introduction to IAM and CIAM. It discusses their evo-
+
+lution, key differences, and the importance of CIAM in modern web applications. Addi-
+
+tionally, this chapter introduces Auth0 as a CIAM solution and highlights its features and
+
+significance in managing customer identities securely and efficiently.
+
+2.1
+Introduction to Identity and Access Management (IAM)
+
+IAM is a set of processes, policies, and technologies for managing and verifying users’
+
+identities and controlling their access to the correct resources within an organization.
+
+The systems ensure that the right individuals have appropriate access to technology re-
+
+sources at the right time for the right reasons, safeguarding sensitive information and
+
+keeping unauthorized access at bay [14].
+
+IAM contains two parts for granting secure access to resources: Identity management and
+
+Access management [37]. Identity management checks the login credentials attempts
+
+against the identity management database. The second half, Access management, keeps
+
+track of which resources an authenticated user or thing can access.
+
+IAM plays a crucial role in web applications, which ensures secure access control and
+
+compliance with regulatory standards.
+It also enhances user experience by enabling
+
+seamless and secure authentication mechanisms. While perfect protection unfortunately
+
+does not exist, IAM is an excellent solution to minimize and prevent the impact of sophis-
+
+ticated attacks.
+
+2.2
+CIAM Solutions: An Overview
+
+CIAM extends the concept of traditional IAM by focusing on managing and securing cus-
+
+tomer identities. CIAM is a set of technologies and processes that incorporate advanced
+
+security methods such as Multi-factor Authentication (MFA) to ensure only authorized
+
+users can access sensitive resources [36]. It simplifies the authentication process by
+
+enabling users to use a single set of login credentials to access multiple services or ap-
+
+plications seamlessly. Additionally, CIAM offers a wide range of authentication features
+
+such as Single Sign-On (SSO), MFA, and social login, which significantly enhance the
+
+=== PDF-PAGE-14 | LABEL:4 ===
+4
+
+user experience.
+
+IAM was originally designed for internal enterprise use, which was more focused on work-
+
+force identity management [37]. Since organizations began interacting with external users
+
+such as customers, contractors, or partners, the need for a more user-friendly and scal-
+
+able solution emerged. CIAM was introduced as an innovative solution providing au-
+
+thentication, authorization, and identity management functionalities tailored specifically
+
+for external users.
+
+Both IAM and CIAM share the common goal of securely managing users’ identities and
+
+controlling access to resources. Both contribute to improving authentication and autho-
+
+rization mechanisms and ensure compliance with data protection regulations [36]. Below
+
+are six ways that IAM and CIAM are similar:
+
+• User identity management: Both enable an organization to manage users’ identity
+
+and access across multiple systems.
+
+• Authentication mechanisms: Both ensure secure access to resources with trust-
+
+ful authentication mechanisms.
+
+• Authorization controls: Both define and enforce access policies, which limit users’
+
+access based on their roles and permissions.
+
+• User provisioning and de-provisioning: Both allow administrators to create, re-
+
+move, and modify users’ metadata efficiently.
+
+• Security and compliance: Both prioritize security measures, such as password
+
+policies and encryption.
+
+• Integration capabilities: Both support integration with multiple systems, which
+
+ensures seamless user authentication and access management across the organi-
+
+zation’s ecosystem.
+
+Even though both IAM and CIAM share various similarities, they differ in their scope and
+
+implementation. As mentioned, IAM was initially designed for internal users within an
+
+enterprise, while CIAM focuses on external users and emphasizes user experience and
+
+scalability. CIAM supports social login, progressive profiling, and self-service account
+
+recovery, while IAM enforces strict policies for enterprise governance and role-based ac-
+
+cess control. In addition, CIAM can handle large-scale identity management with seam-
+
+less authentication experiences. Table 2.1 provides their differences in more detail.
+
+=== PDF-PAGE-15 | LABEL:5 ===
+5
+
+IAM
+CIAM
+
+User Profile
+Internal users
+External users
+
+Scale
+and
+Perfor-
+
+mance
+
+Small to medium-size
+Business with a large cus-
+
+tomer base or those ex-
+
+pecting rapid growth.
+
+User Experience
+Focus on providing inter-
+
+nal users a secure and ef-
+
+ficient experience, some-
+
+times leading to a less
+
+user-friendly experience.
+
+Prioritize
+providing
+a
+
+seamless
+and
+person-
+
+alized
+experience
+for
+
+customers.
+
+Data
+Attributes
+and
+
+Customization
+
+Offer limited customization
+
+options and may not sup-
+
+port a wide range of data
+
+attributes.
+
+Support a wide range of
+
+data attributes and offer
+
+robust customization op-
+
+tions.
+
+Table 2.1. Differences between IAM and CIAM
+
+CIAM consists of four key components:
+
+• User Registration: accounts can be created via email, phone, or social login.
+
+• Authentication: verifies users’ identity through passwords, biometrics, or MFA
+
+• Authorization: control user access to resources based on their roles and permis-
+
+sions.
+
+• Profile Management: manages user attributes, consent settings, and preferences.
+
+Modern Web Applications have a high standard of secure, user-friendly authentication
+
+mechanisms to attract and retain customers. With the increasing frequency and complex-
+
+ity of data breaches and cyberthreats [36], customers are increasingly concerned about
+
+their sensitive personal information exposure. Striking the balance between a seamless
+
+user experience and sensitive data protection is tricky. Catching the opportunity, CIAM en-
+
+hances security through robust authentication techniques, reduces obstacles with adap-
+
+tive authentication mechanisms, and allows compliance with data protection regulations.
+
+2.3
+Key concepts of CIAM
+
+This section defines the key concepts and terminology relevant to CIAM systems, ensur-
+
+ing a consistent understanding of the technical terms used throughout the thesis.
+
+=== PDF-PAGE-16 | LABEL:6 ===
+6
+
+2.3.1 Identity Provider (IdP)
+
+An Identity Provider (IdP) is a service that performs authentication and issues identity
+
+information about users through tokens or assertions [35]. An identity may check user
+
+identities through a username-password set and other factors.
+
+An IdP is not only used to verify human users but technically, it can also authenticate
+
+any entity connected to a system, for example, computers or other devices. Examples of
+
+identity providers are Auth0, Azure Active Directory B2C, Okta, etc.
+
+2.3.2 Service Provider (SP)
+
+A Service Provider (SP) is an application or system that relies on an external IdP to au-
+
+thenticate users and obtain identity claims [40]. In a CIAM architecture, the SP delegates
+
+the authentication responsibility to the IdP and consumes issued tokens (such as ID To-
+
+kens or Access Tokens) to grant access to its resources. The SP trusts the IdP to verify
+
+user identities and assert authorization claims correctly.
+
+Examples of service providers include frontend applications and backend services that
+
+validate user sessions based on identity information received from the IdP.
+
+2.3.3 Access Token
+
+An access token is a security credential, commonly formatted as a JSON Web Token
+
+(JWT), that is issued after successful authentication.
+It authorizes a client to access
+
+protected resources without repeatedly re-authenticating the user.
+
+2.3.4 Role-Based Access Control (RBAC)
+
+Role-Based Access Control (RBAC) regulates resource access based on the roles as-
+
+signed to individual users within an organization. In a CIAM context, RBAC simplifies the
+
+management of user permissions across diverse customer organizations.
+
+2.3.5 Machine-to-Machine (M2M) Authentication
+
+Machine-to-Machine (M2M) authentication refers to authentication flows where a client
+
+application authenticates directly with an API or service, without user interaction.
+
+=== PDF-PAGE-17 | LABEL:7 ===
+7
+
+2.3.6 API Gateway
+
+An API Gateway is a server that acts as an intermediary for API requests. It provides
+
+centralized request routing, authentication, rate limiting, and monitoring. In CIAM archi-
+
+tectures, the API Gateway, for example, Azure API Management, serves as a secure
+
+entry point, validating access tokens and enforcing authorization policies before forward-
+
+ing requests for further processing.
+
+2.4
+Authentication and Authorization in CIAM
+
+Authentication and Authorization are the fundamental processes in CIAM that ensure
+
+secure and seamless user interactions. Authentication verifies a user’s identity before
+
+granting access to resources. Common credentials are passwords, biometrics, or MFA.
+
+Authorization, on the other hand, determines which actions an authenticated user is al-
+
+lowed to perform based on predefined policies and access control. This section explores
+
+the discussion of these concepts in greater depth.
+
+Figure 2.1. Authentication and Authorization concept
+
+2.4.1 Security Assertion Markup Language (SAML)
+
+Security Assertion Markup Language, or SAML, is an open standard that allows providers
+
+to exchange authorization and authentication data [40]. There are two primary types of
+
+providers: an Identity Provider (IdP) and a Service Provider(SP). An IdP is a system entity
+
+=== PDF-PAGE-18 | LABEL:8 ===
+8
+
+that performs the authentication for the end user and sends the authentication data along
+
+with the user’s access rights for the service [39]. In comparison, the SP requires authenti-
+
+cation data transferred by the identity provider to make an access control decision, which
+
+can decide whether to grant authorization to the end users. SAML enables Single-Sign
+
+On (SSO), a term that indicates users can log in once with an IdP, and the credentials are
+
+reused to log into multiple SPs without needing re-authentication.
+
+SAML contains three main components: Assertions, Protocols, and Bindings [40]. Asser-
+
+tions are XML-based statements that transport authentication attributes and authorization
+
+decisions. Protocols regulate requests and response messages exchanged between IdPs
+
+and SPs, whereas Bindings define ways these messages are transmitted over a network
+
+using standard protocols such as HTTP(S).
+
+SAML Assertions are the Extensible Markup Language (XML) document for standard-
+
+izing communications [27]. There are three types of SAML Assertions - authentication,
+
+attribution, and authorization decision [39]. Authentication assertions provide a process
+
+for users to prove their identification and pass attributes, including authentication meth-
+
+ods and login time. The attribution assertion transfers SAML attributes, which are specific
+
+pieces of data providing users’ information [39], to the service provider. Lastly, an autho-
+
+rization assertion makes a decision on which access level is granted to the authenticated
+
+user, or the identity provider denies the login request due to a password failure or lack of
+
+rights.
+
+A typical SAML workflow is that a user first attempts to access resources on an SP.
+
+The SP then redirects the user to the IdP for authentication. Once the authentication
+
+succeeds, the SAML assertion is sent back to SP by IdP, which grants access based on
+
+the data included in the assertion.
+
+=== PDF-PAGE-19 | LABEL:9 ===
+9
+
+Figure 2.2. SAML workflow
+
+"SAML 1.0 became the Organization for the Advancement of Structured Information Stan-
+
+dards (OASIS) in 2001, and by the end of 2002." [27] SAML 2.0 is the most current ver-
+
+sion, which introduces many new protocols in comparison to the 1.0 version. Even though
+
+SAML has become a foundation for identity management, it still faces many security vul-
+
+nerabilities, such as XML Signature Wrapping, Replay attacks, etc., due to its XML-based
+
+nature. However, SAML remains popular thanks to its rich features and robust security
+
+mechanisms.
+
+=== PDF-PAGE-20 | LABEL:10 ===
+10
+
+2.4.2 Single Sign-On (SSO) and Federated Identity Management
+
+(FIM)
+
+Single Sign-On (SSO) is an authentication method that allows users to securely prove
+
+their identities to multiple applications or websites with one set of credentials. Once au-
+
+thenticated successfully, users can freely use and move between supported applications
+
+or websites without the need to sign in again for each one. SSO is a functionality that can
+
+be easily integrated with the Access Management system. It provides a solid authentica-
+
+tion mechanism that enables a legal user to enter with a single credential authenticated
+
+by multiple service providers [22].
+
+SSO works based upon a trust relationship set up between applications, known as SP,
+
+and an IdP [13]. When users successfully log in to one application, they are authenticated
+
+by the IdP, and a session token (also known as an Access token) is created. The session
+
+token is an identifier stored in a cookie or URL. It allows the server to recognize the
+
+users for personalized services [28]. When users try to log in to another application,
+
+this application checks with the IdP whether the users have an active session, which is
+
+shared across services within the SSO network. If the session is active and valid, the
+
+users are granted access without requiring proof of identity. As mentioned in subsection
+
+2.4.1, SAML is a standard protocol for the communication between different applications
+
+and the IdP. Other common protocols are OAuth 2.0 and OpenID Connect (OIDC), which
+
+will be introduced later in subsection 2.4.3.
+
+It is essential to distinguish the differences between the concept of SSO and password
+
+vaulting or password managers, which are referred to as Same Sign-On (also SSO).
+
+Password vaulting stores credentials centrally, such as in a shared identity management
+
+system. The same set of credentials can be used to log in to multiple applications, but
+
+each application requires a separate login. The credentials are validated separately, even
+
+though the credentials are all from the same directory.
+
+Two types of SSO are widely used in modern websites or applications: social SSO and
+
+enterprise SSO. Social SSO, also known as social login, enables users to log in utilizing
+
+their existing social network accounts to prove their identities [41]. Google, LinkedIn,
+
+Apple, Twitter, and Facebook offer popular SSO services that enable end users to log in to
+
+third-party applications with their social media authentication credentials [29]. Enterprise
+
+Single Sign-On (eSSO) service allows users to access enterprise applications or services
+
+with a single login credential, typically with a set of usernames and passwords.
+
+SSO improves user experience significantly as users only need to authenticate once and
+
+can access multiple applications seamlessly, reducing the number of credentials they
+
+need to remember. Thus, security can be improved by decreasing the likelihood of weak
+
+or reused passwords. In addition, enhanced security policies (e.g., multi-factor authen-
+
+=== PDF-PAGE-21 | LABEL:11 ===
+11
+
+tication) can be implemented at the SSO level rather than enforced on multiple applica-
+
+tions. Since SSO centralizes authentication, user activity logging and auditing become
+
+less complicated and overhead, which helps organizations with security and privacy reg-
+
+ulations. As users’ identities are at the SSO level, it is less painful when it comes to help
+
+desk workload. If the users need a password reset or their access is revoked, as the
+
+authentication is managed centrally, the action only needs to be performed once, but it
+
+affects all connected systems. Aside from the mentioned advantages, the biggest draw-
+
+back of SSO that requires attention is that if the SSO system or IdP fails, users are unable
+
+to access any applications. Hence, ensuring high availability and redundancy for the SSO
+
+system is critical. On the same page, if an attacker compromises a user’s SSO creden-
+
+tials, they gain access to all connected applications. That is the reason why security
+
+controls are essential to secure the SSO system.
+
+SSO is a part of a larger concept called Federated Identity Management (FIM). FIM allows
+
+cooperation on identity processes, policies, and technologies across company borders
+
+[16]. Both SSO and FIM share similar ideas to streamline user access and authentica-
+
+tion; the main difference between these two concepts is that they operate at different
+
+scales. While SSO operates within a single organization, FIM operates across multiple
+
+organizations. FIM allows users to access resources from multiple organizations (e.g.,
+
+B2B) without needing separate identities for each organization. The underlying idea is to
+
+establish trusting relationships between identity providers and service providers in vari-
+
+ous domains. Therefore, FIM is more complex in implementation and technical aspects,
+
+requiring legal and technical coordination. FIM enables cross-organizational collabora-
+
+tion, which is particularly useful in B2B, governmental, or educational contexts.
+FIM
+
+shares similar drawbacks to those mentioned for SSO. In addition, since the FIM con-
+
+cept is about cross-organizational collaboration, trust, and legal agreement are critically
+
+important. Those may involve technical, legal, and operational processes, which increase
+
+complexity and are time-consuming.
+
+=== PDF-PAGE-22 | LABEL:12 ===
+12
+
+Figure 2.3. Federated SSO workflow
+
+SSO and FIM are two closely related concepts in IAM that are integral to modern IT in-
+
+frastructures, especially as systems scale in size and complexity. They are high-powered
+
+identity management solutions with noteworthy benefits such as user experience, se-
+
+curity, and administrative efficiency. However, they also introduce potential risks, such
+
+as becoming a single point of failure and increasing the complexity of system design.
+
+Therefore, organizations must carefully evaluate their needs and choose the appropriate
+
+solution.
+
+2.4.3 OAuth 2.0 and OpenID Connect: Modern Standards for
+
+Authorization and Authentication
+
+In the traditional client-server authentication model, the credentials are shared among the
+
+resource owners to provide access to the restricted resources for third-party applications
+
+[32]. This, in many ways, causes several limitations and security problems. For example,
+
+third-party applications have to store users’ credentials separately, and when the creden-
+
+tials are revoked, the actions are required in all third parties. Addressing these limitations,
+
+OAuth 1.0 was introduced by a small community of web developers as a solution to en-
+
+able delegated access to restricted resources [31]. However, OAuth 1.0 still faced many
+
+challenging areas that required improvements. For instance, OAuth 1.0 was designed for
+
+inbound and outbound interaction for web applications. Therefore, it would be insufficient
+
+for non-browser clients, such as mobile applications, due to the challenges in securely
+
+handling client secrets and user interaction outside of a browser context. OAuth 2.0 is
+
+=== PDF-PAGE-23 | LABEL:13 ===
+13
+
+not an improved version of 1.0 but a complete rewrite and is not backward compatible
+
+with OAuth 1.0. OAuth 1.0 is an authorization protocol and not an authentication protocol,
+
+which serves the purpose of granting access to resources, such as a remote API.
+
+Auth0 2.0, which stands for Open Authorization, is an open standard protocol for autho-
+
+rization designed to allow third-party applications to access resources hosted by other
+
+applications on behalf of a user [38]. The user’s credentials (such as usernames and
+
+passwords) are hidden.
+
+Figure 2.4. OAuth 2.0 Protocol Workflow
+
+OAuth 2.0 introduces four roles: resource owner, client, authorization server, and re-
+
+source server [32]. The resource owner is an entity that has control over the resource
+
+and is capable of granting access to the restricted resources. The client is an application
+
+that requests access to the users’ resources. The Authorization server is responsible for
+
+issuing access tokens to the client after authenticating successfully. The resource server
+
+hosts the restricted resources, validates access tokens, and responds to access requests.
+
+OAuth 2.0 supports four types of grants: Authorization Code Grant, Resource Owner
+
+Password Grant, Implicit Grant, and Client Credentials Grant. Authorization Code Grant
+
+is the most secure and common grant type. The code is obtained by utilizing the autho-
+
+rization server as an intermediary between the client and resource owner [32]. After the
+
+client receives an authorization code, it is exchanged for an access token, which requires
+
+a server-side application and is suitable for web-based systems. The Resource Owner
+
+Password allows credentials to be used directly as an authorization grant to obtain an
+
+access token. This should only be used in highly trusted client-server applications. The
+
+Implicit Grant is a simplified authorization code that is commonly used in public clients
+
+=== PDF-PAGE-24 | LABEL:14 ===
+14
+
+such as single-page applications (SPAs). Instead of issuing the client an authorization
+
+code, the token is exposed in the browser URL, which means the access token is issued
+
+directly. Therefore, it is less secure. Lastly, the Client Credentials Grant is used when the
+
+client is acting on its behalf [32]. In this case, the client is also the resource owner, for
+
+example, when accessing resources in machine-to-machine.
+
+Figure 2.4 illustrates the OAuth 2.0 workflow by refreshing an expired access token.
+
+Firstly, the client requests permission from the resource owner to access the resource.
+
+Once the resource owner approves, an authorization grant and credentials proving the
+
+identity are sent back to the client. The authorization server validates the authorization
+
+grant and exchanges an issued access token and a refresh token if the grant is valid.
+
+Then, the client makes an access resource request with the returned access token sent
+
+to the resource server. The resource server validates the access token. If the access
+
+token is still valid, serve the request. An invalid token error is sent back to the client
+
+whenever the access token expires. Then the client requests a new access token by
+
+sending a request to the authorization server, representing the refresh token that it re-
+
+ceived previously. The authorization server validates the refresh token, and a new access
+
+token and optionally a new refresh token are sent back to the client if the given refresh
+
+token is valid.
+
+OpenID Connect (OIDC) is a simple identity layer that is built on top of OAuth 2.0 [17].
+
+As mentioned, OAuth 2.0 mainly focuses on the authorization process, while OIDC takes
+
+responsibility for authentication. OIDC allows users to provide a set of credentials and
+
+access multiple applications. For example, when users want to create an account on an
+
+online website, they can either create an entirely new account with a new set of user-
+
+names and passwords or sign in through other social accounts such as Facebook or
+
+Google (called social login). These providers will send users’ credentials to the online
+
+website, which uses the provided information for authentication.
+
+OIDC is designed to be flexible, working seamlessly for web and mobile applications and
+
+client-side and server-side rendering applications [18]. OIDC is one of the most modern
+
+security protocols, which is integrated consistently with existing OAuth 2.0 flows. It allows
+
+applications to utilize SSO to access relying party sites using OpenID Providers (OPs),
+
+the servers responsible for authenticating end users and issuing identity tokens.
+
+SAML and OIDC are both authentication protocols providing seamless, secure log-in ex-
+
+periences. However, their purposes are different. OIDC is more recent and is increasingly
+
+popular for mobile and native applications, whereas SAML is older and mainly used by
+
+enterprises for web-based applications. For large enterprises where a higher level of se-
+
+curity is required, SAML is a better choice as it supports multi-factor authentication (MFA),
+
+and has proven its reputation for decades. However, when talking about SSO for mobile
+
+devices or API access, SAML only supports browser-based applications. At the same
+
+=== PDF-PAGE-25 | LABEL:15 ===
+15
+
+time, OAuth 2.0 provides API access, and OIDC includes access to APIs, mobile native
+
+applications, as well as browser-based applications. SAML uses tokens written in XML
+
+and OIDC uses portable JWTs, which support a range of signature and encryption algo-
+
+rithms [25]. Flexibility is the most well-known aspect of SAML, but at the same time, it is
+
+significantly more complex to implement compared to OIDC.
+
+OAuth 2.0 and OIDC are two fundamental standards in modern identity and access man-
+
+agement systems. OAuth 2.0 mainly focuses on authorization, while OIDC is built on top
+
+of OAuth 2.0 for authentication support [20]. Both protocols are essential for providing a
+
+flexible, secure, and cable solution for managing user credentials in scenarios involving
+
+third-party applications requesting access to user resources and federated identity sys-
+
+tems. For developers, OIDC is an open standard, a decentralized authentication protocol
+
+that is easier to implement than the SAML protocol.
+
+2.5
+Auth0: A CIAM Solution
+
+Given the challenges in developing and building seamless authentication and authoriza-
+
+tion in the continuous digital transformation world, Auth0 was first introduced in 2013 by
+
+Eugenio Pace and Matias Woloski [30]. At that time, developers embraced diverse pro-
+
+gramming languages and platforms, and password and data breaches were becoming
+
+critical. This led to a situation in which developing its own authentication and authoriza-
+
+tion system was a painful idea. Auth0 stands out as a developer-centric CIAM solution,
+
+providing tools and APIs that developers can use to develop robust, scalable, and secure
+
+identity management systems. The initial strategy of Auth0 is to support developers with
+
+a platform that can be built on top of a complex system for authentication and authoriza-
+
+tion [30]. This approach, provided by Auth0, was utterly different from other traditional
+
+solutions in this industry at that point, requiring more effort from the developers. The
+
+Auth0 platform was considered a block that can be integrated and adapted to different
+
+applications and systems. Simplicity and flexibility are the most critical priorities.
+
+Auth0 quickly gained popularity in the market thanks to its developer-friendly approach
+
+and easy integration.
+Instead of building a login flow and traditionally handling logic,
+
+developers can now utilize Auth0’s platform to manage user identity, login logs, autho-
+
+rization, and security protocols across applications [5]. This successfully helps to reduce
+
+complexity in project planning phases and the time and effort of developers. Furthermore,
+
+it fulfills the need for businesses to invest in building and maintaining security infrastruc-
+
+ture on their own. Auth0’s initial idea has always been to support developers focusing
+
+on creating innovative applications rather than spending tons of time taking care of com-
+
+plex, underlying authentication infrastructure. This ideal philosophy remains central after
+
+a decade.
+
+The IAM market, for a particular CIAM segment, has observed significant growth in re-
+
+=== PDF-PAGE-26 | LABEL:16 ===
+16
+
+cent years due to the rapid adoption of cloud-based services and increasing security
+
+concerns. Auth0 gains attention as a developer-centric platform and has become one
+
+of the most modern and leading solutions that simplify the process of integrating au-
+
+thentication and authorization to existing applications.
+One of the main reasons, be-
+
+sides technical aspects, that Auth0 successfully gained popularity is its ability to address
+
+business-to-business (B2B) and business-to-customer (B2C) usages. In a B2B scenario,
+
+Auth0 supports integration with enterprise identity providers, which allows businesses
+
+to manage identity securely across different client organizations. For B2C, especially
+
+customer-facing applications, Auth0 improves user experiences sufficiently by providing
+
+passwordless authentication, multi-factor authentication, social logins, etc.
+
+Additionally, the community-driven approach is one of the most critical factors that help
+
+Auth0 stand out among different modern platforms [30]. Open-source contributions and
+
+developer forums have built a vast and solid developer community. This continuous ac-
+
+tive contribution and collaboration from talented developers worldwide also boosts and
+
+improves the Auth0 platform to another level.
+
+In 2021, Okta, which is another leading identity management provider, acquired Auth0
+
+[38]. Auth0 and Okta’s values are both deeply rooted in customer success, and together,
+
+they are more compelling for customers, combining Auth0’s developer-centric focus with
+
+Okta’s enterprise expertise. Despite this acquaintance, Auth0 is still an independent prod-
+
+uct under the Okta brand, maintaining its core features and functionalities of delivering a
+
+flexible and easy-to-integrate identity management system. This acquisition by Okta not
+
+only pushes the increase of Auth0 but also strengthens the market position of Auth0 by
+
+giving it access to Okta’s extensive enterprise customer base [38].
+
+2.5.1 Features of Auth0
+
+Auth0 is a highly flexible and customizable CIAM platform for both developers and enter-
+
+prises. It provides many features that focus on easing integration and scalability. This
+
+section will provide a detailed discussion of the key features of Auth0 and elaborate on
+
+how these contribute to Auth0’s effectiveness and popularity in the CIAM market.
+
+2.5.1.1
+Authentication protocols
+
+Auth0 supports several modern and widely used authentication protocols, such as OAuth
+
+2.0, SAML, OIDC, etc., providing a solid foundation for secured authentication across
+
+multiple systems and services. Additionally, Auth0 supports JWT, which ensures that end
+
+users can access multiple applications without needing re-authentication. This is the most
+
+required and basic feature for multi-service systems.
+
+=== PDF-PAGE-27 | LABEL:17 ===
+17
+
+2.5.1.2
+Customizable login page
+
+With Auth0, the login page can be customized, allowing enterprises to control and freely
+
+design login pages using their branding token. The customizable login pages are respon-
+
+sive, follow accessibility rules, and can seamlessly integrate across different devices, from
+
+desktop software to mobile applications. Therefore, they ensure a user experience when
+
+switching between various devices. For developers, Auth0 provides a software developer
+
+kit (SDK) and library, which support the process of implementing authentication mecha-
+
+nisms.
+
+2.5.1.3
+Single Sign-On (SSO)
+
+Nowadays, SSO is a must and a critical feature for businesses with multiple distributed
+
+applications, which is required in every authentication platform. As explained above, SSO
+
+enables users to prove their identity once and gain access to various applications without
+
+needing re-authentication.
+
+Auth0’s SSO is easily integrated with identity federation protocols [5]. This is important
+
+for enterprises looking to enhance user experience by reducing authentication fatigue.
+
+Additionally, both B2C and B2B cases are supported by Auth0’s SSO feature.
+
+2.5.1.4
+Social Login
+
+Auth0 supports log-in via common social identity providers such as Google, Twitter, Face-
+
+book, LinkedIn, etc [6]. The B2C scenarios benefit most from this feature as users do
+
+not need to create a set of credentials (username and password) and remember them.
+
+Instead, they can freely choose using credentials that they already have. The integration
+
+with these providers has already been handled by the Auth0 platform seamlessly, which
+
+can ease and reduce the complexity required when implementing login logic for each
+
+social provider.
+
+2.5.1.5
+Enterprise Login
+
+For the B2B context, Auth0 supports enterprise identity solutions. It helps enterprises
+
+leverage existing authentication and authorization infrastructure, which means that busi-
+
+nesses do not need to build everything from scratch; they can integrate Auth0 to manage
+
+authentication.
+
+2.5.1.6
+SAML
+
+Auth0 supports SAML so that users can authenticate to Auth0-protected applications with
+
+their existing credentials [5] using an existing IdP. This reduces the number of credentials
+
+=== PDF-PAGE-28 | LABEL:18 ===
+18
+
+required to remember and especially allows seamless integration with the current identity
+
+infrastructure.
+
+2.5.1.7
+Universal Login
+
+Instead of having different application login pages, a single centralized login page can be
+
+set up across all applications. This enhances the company’s ecosystem and offers users
+
+a unified and consistent login experience.
+
+With a developer-centric idea, Auth0 allows developers to freely design and customize
+
+the login page following the enterprise branding token and specify the login mechanism.
+
+Besides developers, businesses benefit most from this feature. With Universal login, they
+
+can reduce development costs with a centralized authentication mechanism and provide
+
+and maintain a consistent and smooth user experience.
+
+2.5.1.8
+Multi-Factor Authentication (MFA)
+
+In today’s world, where security attacks are common, MFA is essential and required in al-
+
+most all modern applications to protect user credentials from unauthorized access. MFA
+
+requires the user to provide more than one form of identification, which can be something
+
+users know (e.g, passwords), something that belongs to biological identification (e.g, fa-
+
+cial recognition or fingerprint), or something users have (e.g, mobile device) [5]. Auth0
+
+provides built-in MFA support, which adds a security layer, making it more difficult for
+
+hackers to gain unauthorized access and enforce stronger security practices.
+
+One of the advanced features offered by Auth0 is adaptive MFA, which is triggered based
+
+on user contexts and behaviours.
+For example, when users try to log in with a new
+
+device or from an entirely new location, other security layers require additional forms of
+
+identification. This will not reduce the quality of the user experience as Auth0 only prompts
+
+this adaptive mechanism whenever there is a perceived risk to the accounts.
+
+Auth0 supports four types of MFA:
+
+• Email-based MFA: A one-time password (OTP), which is an automatically gener-
+
+ated numeric or alphanumeric [24], via email to prove their identity.
+
+• SMS-based MFA: A OTP is sent via SMS
+
+• Time-based OTPs: Auth0 supports integration with time-based OTP generators
+
+like Google Authenticator or Microsoft Authenticator
+
+• Push-based MFA: An authentication approval is sent as a notification to the user’s
+
+personal mobile devices. Users can approve the request directly by clicking the
+
+notification.
+
+=== PDF-PAGE-29 | LABEL:19 ===
+19
+
+2.5.1.9
+Rules and Hooks
+
+Rules and Hooks allow developers to customize authentication workflows using event-
+
+driven logic and JavaScript code. This is one of Auth0’s most powerful and remarkable
+
+features.
+
+Rules are JavaScript code snippets that can be used in different situations as part of the
+
+authentication pipeline [4]. Rules are executed right after the authentication process is
+
+successful, but before the token is delivered. Therefore, additional security layers can be
+
+triggered, such as MFA, or data can be retrieved from other data sources.
+
+Hooks can be invoked during runtime to execute custom code. They are secure, self-
+
+contained functions that allow developers to customize the reactions of Auth0 when exe-
+
+cuted for selected extensibility points of the Auth0 platform [3].
+
+However, both Rules and Hooks will be deprecated and replaced by Actions by Novem-
+
+ber 18th, 2024. Actions not only can do everything that Rules and Hooks support, but
+
+also have additional features that bring the login workflow customization to another level.
+
+"Actions are secure, tenant-specific, versioned functions written in Node.js that execute at
+
+certain points within the Auth0 platform" [2]. Therefore, with Actions, developers can cus-
+
+tomize the logic of identity-proof flows. External integration can be connected to enhance
+
+the overall extensibility experience. For example, an action can be triggered post-login to
+
+conditionally enable MFA according to the user’s context and role.
+
+2.5.1.10
+Passwordless
+
+Passwordless allows users to prove their identity without using passwords. Other meth-
+
+ods, such as email, SMS, and biometrics, can be substituted. This mainly improves user
+
+experiences as users can freely choose different types of authentication forms rather than
+
+traditional plain-text passwords, which also reduces the risks of password-related security
+
+breaches.
+
+2.5.1.11
+APIs
+
+Auth0 API allows developers to integrate authentication and authorization functionalities
+
+seamlessly. The purpose of the authentication API is to handle the authentication process
+
+and authorization through action flows such as sign-up and login. Various well-known
+
+authentication mechanisms such as OAuth 2.0, SAML, and OIDC are supported. Auth0
+
+Management API can be utilized for tasks such as user amendment and configuration. It
+
+provides programmatic access to resources by Auth0. The authorization API is essential
+
+to ensure that only authorized users can access certain resources. It is used to define
+
+and manage roles as well as group users for easier role assignments.
+
+=== PDF-PAGE-30 | LABEL:20 ===
+20
+
+Auth0 API provides a powerful and flexible aspect to cover multiple authentication and
+
+authorization contexts from identity-prove flows to role-based access control. Based on
+
+different situations, these mentioned APIs, which are three of the most common and
+
+widely used APIs, and other supported APIs, can be combined to leverage the security
+
+layer for the applications.
+
+2.5.1.12
+User Management
+
+The user management feature allows user profiles to be stored, managed, and retrieved
+
+smoothly while privacy and security-related topics are maintained. Each user must have
+
+a user profile in a tenant to access services provided by applications in that tenant. User
+
+profile contains all essential information of the user, such as ID, email address, authentica-
+
+tion method, etc [34]. User profiles can be managed directly through the Auth0 dashboard
+
+or the Auth0 Management API. Auth0 provides a friendly user interface (UI) that allows
+
+users to easily view their user information, such as a given name or nickname, within a
+
+few mouse clicks. In addition, user data can be read, created, or updated through Man-
+
+agement APIs. To call the APIs v2 directly, an access token and an Auth0 Management
+
+API token are required. These tokens are JSON Web Tokens (JWTs) which contain spe-
+
+cific grant permissions known as scopes [21]. Alternatively, an SDK can be utilized to
+
+implement the needed functions. However, user profiles provided by identity providers
+
+other than Auth0, such as Google, Facebook, etc., cannot be edited directly as other IdPs
+
+and Auth0 do not have access to manage them.
+
+In addition to basic information such as name and email address, Auth0 allows enter-
+
+prises to store custom user metadata in user profiles. This app metadata can include
+
+preference language, role, or any specific data, such as access ID to an application.
+
+This feature is handy for the development phase, as a single API can retrieve all needed
+
+information and reduce the chance of the rate limit being hit when too many APIs are
+
+called within a short period. Furthermore, Auth0 provides self-service features such as
+
+password or MFA reset and account recovery.
+
+2.5.2 Comparison of Auth0 with other CIAM Solutions
+
+The 2.2 provides a brief comparison between Auth0 and other popular CIAM solutions in
+
+the market.
+
+=== PDF-PAGE-31 | LABEL:21 ===
+21
+
+Feature
+Auth0
+Okta
+Ping Identity
+Azure
+AD
+
+B2C
+
+Primary
+fo-
+
+cus
+
+CIAM
+CIAM and IAM
+CIAM and IAM
+CIAM
+
+Target
+cus-
+
+tomer
+
+Enterprises
+
+with
+
+developer-
+
+centric
+
+Large-scale
+
+enterprise
+
+large-scale
+
+enterprise
+
+Enterprise
+
+with
+Azure
+
+focus
+
+Usage
+Friendly setup,
+
+highly
+devel-
+
+oper focuses
+
+User
+
+friendly,
+less
+
+developer-
+
+centric
+
+Complex,
+but
+
+highly
+config-
+
+urable
+
+Microsoft
+
+ecosystem
+
+Customization
+
+options
+
+High
+cus-
+
+tomization
+
+options
+with
+
+actions
+
+Pre-
+
+configured
+
+solutions
+
+High
+level
+of
+
+customization
+
+options
+
+Limited
+with-
+
+out
+Azure
+
+integration
+
+SSO and Fed-
+
+eration
+
+SSO,
+OAuth
+
+2.0,
+SAML,
+
+Social Login
+
+SSO,
+OAuth
+
+2.0,
+SAML,
+
+LDAP
+
+SSO,
+OAuth
+
+2.0,
+SAML,
+
+Active
+Direc-
+
+tory
+
+SSO,
+OAuth
+
+2.0,
+SAML,
+
+Active
+Direc-
+
+tory
+
+Analytics and
+
+Insights
+
+Basic
+dash-
+
+boards
+and
+
+analytics
+
+Strong built-in
+
+analytics
+
+Strong,
+with
+
+advanced
+
+reporting
+
+Microsoft
+
+Power BI
+
+Table 2.2. Comparison of Auth0 with other CIAM Solutions
+
+2.5.2.1
+Auth0 and Okta
+
+As mentioned above, although Auth0 was acquired by Okta in 2021, the two providers
+
+retain distinct focuses and differences.
+Auth0 is more developer-centric, and Okta is
+
+mainly for enterprises. Auth0 provides many features that allow developers to implement
+
+scalable, flexible, and customizable login experiences, API, and authentication workflows.
+
+Furthermore, with available SDKs, libraries, and tools, it is less painful for developers
+
+to integrate Auth0 with platforms and various supported programming languages. On
+
+the other hand, Okta is tailored more toward enterprise use cases. It emphasizes less
+
+customization but provides innovative solutions, prioritizing ease of use and security for
+
+large-scale businesses.
+
+Besides target customers, Auth0 and Okta differ in integration approaches and ecosys-
+
+=== PDF-PAGE-32 | LABEL:22 ===
+22
+
+tem aspects. Okta provides extensive native integrations with enterprise software such
+
+as Salesforce, ServiceNow, etc [10].
+Additionally, life-cycle management and identity
+
+governance are essential for large-scale businesses.
+
+2.5.2.2
+Auth0 and Ping Identity
+
+Similar to Okta, Ping Identity is another popular provider in the CIAM market, which is
+
+well-known for its strong security and compliance. Ping Identity’s target customers are
+
+large enterprises, especially in industries such as healthcare and finance. With differen-
+
+tial service and identity governance capabilities [11], Ping Identity is one of the first-choice
+
+solutions when it comes to managing complex identity mechanisms across multiple orga-
+
+nizations.
+
+Despite providing some customization options, Ping Identity’s main focus is on offering
+
+out-of-the-box solutions for large-scale organizations, while Auth0 is more developer-
+
+focused. For organizations that require secure, reliable enterprise-level identity mech-
+
+anisms but with minimal development effort and configuration, Ping Identity would be the
+
+better choice.
+
+2.5.2.3
+Auth0 and Azure Active Directory B2C
+
+Both Auth0 and Azure Active Directory B2C (Azure AD B2C) are powerful CIAM solutions,
+
+but they provide distinct aspects in terms of integration and customization options. As
+
+part of the Microsoft ecosystem, Azure AD B2C offers native integration with Microsoft
+
+services such as Office 365, Dynamics 365, and Azure [8]. If the business has already
+
+utilized Microsoft technologies, Azure AD B2C is the better choice as it offers seamless
+
+integration with the existing Azure AD infrastructure and services. This makes it easier
+
+to manage identities within a unified platform. Even though Auth0 does offer integration
+
+with Microsoft technologies, it is known more for its ability to integrate with a wider range
+
+of platforms and services beyond Microsoft.
+
+When it comes to customization, Auth0 allows broader customization options than Azure
+
+AD B2C. While Azure AD B2C supports customizable authentication flows and autho-
+
+rization policies, it becomes more rigid when mentioning design tokens and branding
+
+flexibility. With actions, Auth0 provides more customization options and flexible choices
+
+for developers to modify the authentication process.
+
+=== PDF-PAGE-33 | LABEL:23 ===
+23
+
+3.
+RESEARCH METHODOLOGY
+
+The chapter includes the research methodology used in this project, detailing the ap-
+
+proach, research design, and data collection methods. The study follows the Constructive
+
+Research Methodology (CRM), widely used in software engineering. This chapter also
+
+outlines the phases of the research process, the involvement of key stakeholders, and the
+
+methods used to validate and evaluate the proposed solution.
+
+Constructive Research Methodology (CRM) is an approach used to develop and validate
+
+novel constructs (e.g., frameworks, systems, models) that solve recognized problems[26].
+
+The method is characterized by:[19]:
+
+1. Identifying a relevant problem, obtaining a thorough understanding of the problem
+
+domain
+
+2. Designing and constructing a solution (artifact)
+
+3. Implementing the solution in a real-world setting
+
+4. Evaluating the solution
+
+Within the Accountor project context, the problem domain requires a robust, scalable, and
+
+secure CIAM solution, and the artifact is the Auth0-based authentication and authorization
+
+system.
+
+3.1
+Overview of Inherited Design
+
+The Accountor Portal project was first handled by the other development team. When the
+
+Futurice team adopted the project, it was already at the end of phase 2 and the beginning
+
+of phase 3. The detail of each phase is discussed more clearly in 3.2. Some of the
+
+functionalities had started to be developed. Therefore, most of the core architecture had
+
+already been decided upon.
+
+The previous development team initially configured the foundational CIAM solution. Their
+
+design proposed using Auth0 as the identity management provider to support centralized
+
+authentication.
+The main elements include Auth0 Universal Login to support SSO, a
+
+basic configuration of Auth0 tenants and applications, and preliminary integration with a
+
+frontend application. While this provided an architectural direction, the implementation
+
+=== PDF-PAGE-34 | LABEL:24 ===
+24
+
+remained open, requiring significant contributions to fully develop a secure, scalable, and
+
+extensible CIAM solution.
+
+The knowledge transfer meetings between the previous development team and the Fu-
+
+turice teams were organized smoothly. Here, the system architecture was introduced
+
+alongside the portal’s current development situation. Since the Portal had been devel-
+
+oped for ten sprints, we could only agree to continue from that point and improve the
+
+project’s current situation without redesign or architecture modification. The implementa-
+
+tion work during this thesis focused on extending, customizing, and securing the CIAM
+
+design.
+
+The team comprises a scrum master, five developers, LiveOps members, a cloud archi-
+
+tect who handles deployment setup with Terraform, and a Service Lead who ensures
+
+the communication between the development team and the Accountor client goes clearly
+
+and smoothly. I joined the team as a full-stack developer and work primarily on imple-
+
+mentation, mostly in frontend and backend, but sometimes also take part in infrastructure
+
+whenever needed, which relates to managing Auth0 resources using Terraform (later with
+
+Terragrunt). Frontend tasks include implementing the login page and the UI for function-
+
+alities. Backend works include developing endpoints and middleware for handling autho-
+
+rization. Additionally, I participate in discussing how the current implementation could
+
+be improved when the Futurice team adopted the product. The initial implementation was
+
+overcomplicated in general, not specifically the CIAM solution. Whenever a new feature is
+
+required for CIAM or the Portal in general, the whole team gathers the requirements from
+
+the client. It internally discusses the feasible way of implementing. Since, as mentioned,
+
+the architecture could not be changed, we adapted to the current one and continued to
+
+build authentication and authorization flows based on the left point.
+
+3.2
+Research Process
+
+The research process is divided into four key phases:
+
+3.2.1 Phase 1: Problem identification
+
+The research began by identifying the needs and challenges the Accountor faces in man-
+
+aging identities and access securely. Both internal and external users use the Accountor
+
+Portal; thus, the Accountor requires a centralized and scalable authentication system.
+
+User experience should be ensured through SSO and MFA, and RBAC should be man-
+
+aged efficiently. Last but not least, the user’s data should be protected securely.
+
+The requirements are categorized into functional requirements (e.g., user role manage-
+
+ment, authentication flow) and non-functional requirements (e.g., security, scalability).
+
+Those were conducted through workshops and meetings between the pre-development
+
+=== PDF-PAGE-35 | LABEL:25 ===
+25
+
+team and the Accountor people.
+
+3.2.2 Phase 2: Solution Design
+
+This phase focused on designing the solution architecture and selecting appropriate tech-
+
+nologies. Auth0 was chosen as the CIAM provider due to its security, scalability, and
+
+ease of integration. However, the RBAC is not included in the Auth0 scope, but will be
+
+implemented separately when forwarding a request with a token to the backend system.
+
+Thus, a microservices-based architecture was proposed for seamless integration. The
+
+API Gateway (Azure API Management) was used for token validation and request rout-
+
+ing.
+
+3.2.3 Phase 3: Implementation
+
+The designed solution was implemented within the Accountor Portal project. The backend
+
+microservices were developed using NestJS, while the frontend authentication flow was
+
+integrated into a Next.js application.
+
+Auth0 is integrated for authentication and authorization. Session management and token
+
+validation are handled via Azure API Gateway. And RBAC is securely implemented in the
+
+backend for authorization.
+
+This can be considered as the starting point of the Futurice development team. The
+
+project follows an iterative agile manner. A sprint is two weeks long. Before a sprint
+
+begins, a sprint planning meeting is held to plan the work that will be completed during the
+
+sprint. The goal of the meeting is to select the highest-priority items associated with the
+
+project’s current situation. A sprint review meeting is held at the end of each sprint by each
+
+team member to review completed work and gather feedback from the product owner and
+
+other team members. The goal of the meeting is to ensure the client’s satisfaction and the
+
+project’s progress and to improve the product in the next sprint. Every day, a daily scrum
+
+is held to discuss progress, identify blockers, and ensure that everyone is aligned on the
+
+sprint goal.
+
+There are three environments, Dev, Stg, and Prod, for development, testing, and produc-
+
+tion, respectively. The developers work mostly with Dev, and when a feature is approved
+
+after pull request review by other team members, that feature will be deployed to Stg. The
+
+Stg environment is mainly for the Accountor people to test and evaluate whether a feature
+
+is ready to be deployed to production or not. If everything works as expected, the feature
+
+is ready for production, and the Accountor people are responsible for informing end users
+
+if anything huge is coming.
+
+=== PDF-PAGE-36 | LABEL:26 ===
+26
+
+3.2.4 Phase 4: Evaluating the solution
+
+The implemented solution is evaluated based on security assessment, performance test-
+
+ing, and user experience analysis. The development team first tested the application
+
+before being forwarded to the Accountor side. A User Acceptance Testing (UAT) was held
+
+to evaluate the application functionalities. The result of the UAT was optimistic, where the
+
+system successfully met CIAM requirements while improving security. The solution was
+
+scalable and capable of handling high authentication traffic.
+
+3.3
+Stakeholder Involvement
+
+The research involved multiple stakeholders who contributed to the design and validation
+
+of the CIAM solution.
+
+• Accountor team: Attends all project phases, and defines compliance require-
+
+ments.
+
+• Pre-development team: Defines architecture and offers an initial solution to re-
+
+quirements.
+
+• Futurice development team: Enhance the CIAM solution and implement the so-
+
+lution to the Portal project.
+
+• End Users: Gave feedback on authentication usability and overall experience.
+
+3.4
+Data Collection Methods
+
+To ensure a well-rounded evaluation, multiple methods were employed:
+
+• Background review: Consider existing CIAM solutions, and compliance regula-
+
+tions.
+
+• Meeting and workshops: Conduct discussion between client, development team.
+
+• System monitoring: Observe authentication rate, security incidents, and system
+
+performance.
+
+• Testing: Assess interaction of the application’s authentication flow with end-users
+
+to refine the login experience.
+
+=== PDF-PAGE-37 | LABEL:27 ===
+27
+
+4.
+STUDY CASE: ACCOUNTOR PORTAL PROJECT
+
+Accountor specializes in outsourcing financial and HR services based in Finland. The
+
+organization helps businesses streamline financial management, payroll processes, and
+
+regulatory compliance [1]. Accountor serves multiple clients across multiple industries,
+
+and the need for a secure and scalable platform to enhance customer experience and
+
+operational effectiveness becomes evident. To address this, Accountor initiated the Ac-
+
+countor Portal project.
+
+4.1
+Accountor Portal project overview
+
+The Portal, in short, for The Accountor Portal, is an extranet (website) platform designed
+
+to facilitate secure and efficient data exchange and communication between Accountor
+
+and its customers. The Portal is a vital touch-point between Accountor and its customers,
+
+emphasizing enhancing customer experience and operational efficiency.
+The primary
+
+purposes of the Portal are to unify means of communication between customers and
+
+Accountor, enabling a secure channel for files and information exchange, and sharing
+
+information by Accountor with its customers.
+
+Four central external systems are used within the project to support these mentioned
+
+purposes.
+
+• Freshdesk: Customer service and ticketing, with integration for direct Portal-generated
+
+ticketing.
+
+• Accountor Drupal: Source of news and announcements.
+
+• FRENDS: Integration platform for managing internal and public-facing APIs.
+
+• Auth0: Core CIAM solution enabling identity and access management, which is
+
+the main focus of this document.
+
+4.1.1 Unifying means of communication between customers and
+
+Accountor
+
+By providing a unified web application, communication can be managed more effectively,
+
+reducing unnecessary workload, improving record-keeping, and ensuring that all inquiries
+
+=== PDF-PAGE-38 | LABEL:28 ===
+28
+
+from customers are addressed in an organized manner. The messaging functionality aims
+
+to provide the client users the possibility to communicate with the Accountor side without
+
+the use of emails.
+
+Only authenticated Accountor customers’ users can use the messaging functionality.
+
+They can create a new conversation (create a new ticket) and read and reply to exist-
+
+ing ones. These actions are limited based on the users’ role or permission assigned to
+
+them by the organization. Therefore, users can only read and reply to specific tickets
+
+assigned to some departments.
+
+4.1.2 Enabling a secure channel for files and information exchange
+
+Document functionality allows users to exchange different types of documents with the
+
+Accountor side as well as store and manage them. The Portal provides a user interface
+
+for users to upload files separately, or they can be uploaded as attachments alongside
+
+when users create a new ticket (create a new message). An external file scanner will
+
+scan the files to ensure no malicious files are uploaded and stored in the database. If a
+
+malicious file is found, it will be quarantined.
+
+Users can only upload, modify, and view files based on the roles/permissions assigned
+
+to their user account. Client users can upload and read documents that only belong to
+
+the document types for which they are granted permission. Accountor’s users follow a
+
+similar permission logic to regular users. They can get assigned to all, some, or none
+
+of the document types based on their role and assigned permission. Read and write
+
+permissions are configured per user and organization. So users might have access to
+
+multiple companies and different permissions for each.
+
+4.1.3 Sharing information by Accountor to their customers
+
+News and Announcement functionality is one of the core functionalities of the Portal. The
+
+purpose of this functionality is to provide a way to deliver news and other information to
+
+their customers. The types of articles, including texts and images, are targeted at different
+
+recipients. Different types or versions of articles will be available in the Portal based on
+
+the user’s preferred language, assigned role, and country.
+
+4.2
+CIAM overview
+
+The CIAM is the system handling the authentication and authorization of the Portal’s users
+
+and granting them SSO credentials that can be used in the Accountor ecosystem. The
+
+main component of the whole CIAM system of Accountor is Auth0 SaaS. In addition to
+
+customer users, the CIAM solution also federates authentication for Accountor’s internal
+
+=== PDF-PAGE-39 | LABEL:29 ===
+29
+
+users from Azure AD.
+
+From the CIAM perspective, all systems connected to Auth0 are treated as external ap-
+
+plications. All external applications integrated with CIAM are registered within the Auth0
+
+dashboard. This setup allows each application to have its configuration, including login
+
+methods, permission policies, and access scopes.
+
+4.2.1 User Types and Permissions
+
+The portal defines six user types, each with distinct roles and permissions to support
+
+different operational needs:
+
+• Accountor global Admin: Accountor users with the highest permissions, respon-
+
+sible for managing other admins.
+
+• Accountor country Admin: Accountor users with country-specific permissions to
+
+manage user creation and permissions for their assigned regions.
+
+• Accountor Franchisee Admin: A manager for franchise-based organizations, ca-
+
+pable of creating and managing users within a specific franchise organization. More
+
+specific information on the franchisee concept in the Portal will be explained in 4.2.2
+
+• Client Admin: An IT or administrative representative from a customer organization
+
+who manages users and permissions within their organization.
+
+• Accountor User: Regular Accountor employees with limited access, typically re-
+
+stricted to department-specific data. May have read-only or specific upload/down-
+
+load permissions.
+
+• Client User: General users from the customer’s organization with restricted access
+
+based on their assigned permissions, such as department or data-specific visibility.
+
+4.2.2 Franchisee Organization Modeling and Management in
+
+Accountor Portal
+
+This project supports two distinct types of organizations: regular companies and Fran-
+
+chisee companies. Understanding the differences between these types of companies is
+
+crucial since they are managed differently in the system.
+
+This first one originally belonged to the Accountor, which means that the Accountor’s
+
+customer base is managed on the Accountor’s side. On the other hand, a Franchisee
+
+organization is an independent business that operates under the Accountor brand but
+
+manages its customers separately. While these franchisees follow Accountor’s business
+
+model, they have their own structure, rules, and customer base. The Accountor Customer
+
+Portal must support this franchising model by allowing these franchisees to manage their
+
+=== PDF-PAGE-40 | LABEL:30 ===
+30
+
+customers independently, with certain access and operational constraints:
+
+• Model Franchisee Companies and Personnel: Define and manage franchisee
+
+organizations, including personnel structures.
+
+• Restrict Operations to Franchisee Scope: Ensure that franchisee admins can
+
+only manage the customers they own, without overlapping with other Accountor-
+
+administered or other franchisee-administered data.
+
+The hierarchical model of franchisees in the Accountor Portal is illustrated in the diagram
+
+4.1. The franchisee parent organization represents an independent organization. The
+
+franchisee child organizations are customer organizations created and managed by the
+
+parent organization. Each child organization must belong to a specific parent organization
+
+and is not visible to other child organizations or Accountor regular users. By implementing
+
+strict access controls and a parent-child organizational structure, the system enforces
+
+data privacy, security, and role-based management.
+
+Figure 4.1. Franchisee organization model
+
+Franchisee companies are modeled as Auth0 Organizations.
+This setup allows each
+
+franchisee organization to act as a unique organization within the identity provider (IDP)
+
+framework, which facilitates isolated management of their users, clients, and access per-
+
+missions.
+
+4.3
+Requirements Gathering and Analysis
+
+4.3.1 Specification Phase: CIAM Situation and Expectations
+
+This section outlines the situation and expectations for implementing CIAM within the
+
+project in the specification stage, highlighting identity sources, authentication mecha-
+
+nisms, and security measures.
+
+=== PDF-PAGE-41 | LABEL:31 ===
+31
+
+Most users will be created directly in Auth0. Internal users authenticate via Azure AD,
+
+which consists of multiple tenants partly slit by country.
+
+MFA and step-up authentication play a crucial role in security. Risk profiling should deter-
+
+mine when MFA is required. A comprehensive list of customer functions requiring MFA
+
+must be created, and consideration should be given to whether MFA should protect all op-
+
+erations. Session management policies should be defined. For internal users, sessions
+
+may last up to two weeks with a 15-minute idle timeout, whereas customers may need
+
+to re-authenticate with MFA every 12 hours, with session expiry set at 30 days. Various
+
+MFA methods should be considered, such as codes sent via phone or email, authenti-
+
+cator apps, and potentially WebAuthn for biometric authentication. Additionally, a list of
+
+supported SMS providers must be compiled. Social logins such as Google and Facebook
+
+are not included.
+
+Privacy compliance must be addressed by ensuring users are notified about privacy poli-
+
+cies, including the data register description and the purpose of data use. A mechanism
+
+must be implemented to record user acceptance of privacy terms.
+
+4.3.2 Functional and Non-functional Requirements
+
+4.3.2.1
+Functional requirements
+
+Functional requirements define the system’s expected behaviors and features. This thesis
+
+only focuses on those related to user authentication, authorization, and identity manage-
+
+ment using the Auth0 solution.
+
+User Registration and Profile Management
+
+Description: The system must support secure and verifiable user onboarding processes
+
+through Auth0. Users must be able to create an account with valid credentials securely.
+
+Then the user profile should be created in Auth0 and can be managed by permission-
+
+granted users.
+
+Requirements:
+
+• The system shall allow new client users to be invited via email, generating one-time
+
+registration links managed through Auth0.
+
+• Auth0 must prevent duplicate user registrations and validate required user provi-
+
+sioning fields.
+
+• Upon successful registration, the system must store organizational metadata, user
+
+role assignments, and personal attributes (e.g., name, email) as part of the Auth0
+
+user profile.
+
+Authentication
+
+=== PDF-PAGE-42 | LABEL:32 ===
+32
+
+Description: A secure and user-friendly authentication process must be guaranteed.
+
+Requirements:
+
+• The system must support both standard username-password authentication and
+
+federated identity (e.g., Azure AD for internal users).
+
+• All login events must pass through the Universal Login interface provided by Auth0
+
+and result in signed JWT tokens (ID and Access tokens).
+
+• Session management should be handled carefully to track and validate user ses-
+
+sions
+
+Role-Based Access Control (RBAC)
+
+Description: Access to application features and resources must be strictly governed by
+
+role definitions.
+
+Requirements:
+
+• Auth0 should manage RBAC policies, assigning roles.
+
+• Each role should be able to view and interact only with resources aligned with its
+
+permissions.
+
+• The system must define roles and link them to specific resource access control
+
+policies via middleware.
+
+Account Recovery and Password Management
+
+Description: The system must ensure robust self-service capabilities and secure pass-
+
+word lifecycle management.
+
+Requirements:
+
+• Auth0 should provide a secure, self-service password reset functionality with verifi-
+
+cation layers, for example, sending via verified email.
+
+• Password management policies, for example, expiration and registered password
+
+complexity, should follow industry best practices to prevent weak credentials.
+
+• After multiple failed login attempts, a lockout mechanism should be triggered to
+
+block the account temporarily.
+
+Multi-Factor Authentication (MFA)
+
+Description: MFA adds a critical layer of security by demanding additional verification.
+
+Requirements:
+
+• The system must integrate Auth0 MFA using supported factors such as TOTP (via
+
+Authenticator Apps) or SMS.
+
+=== PDF-PAGE-43 | LABEL:33 ===
+33
+
+• The login pipeline must validate both first-factor credentials and the second factor
+
+before issuing tokens.
+
+Session Management and Secure Logout
+
+Description: The application should securely manage user sessions and provide a user-
+
+friendly, seamless logout process. Session management with enforced timeouts and lo-
+
+gout procedures helps reduce the risks of unauthorized access.
+
+Requirements:
+
+• Auth0 must handle session timeout and expiration policies.
+
+• After logging out successfully, the session should be terminated correctly so that
+
+unauthorized users will not access the account.
+
+• The session token should only be issued when the authentication process is suc-
+
+cessful, and must be expired or revoked upon logout.
+
+User Activity and Audit Logging
+
+Description: Auth0 should log authentication and authorization events for security audit-
+
+ing. When anything unexpected happens, reviewing logs helps identify and respond to
+
+potential incidents.
+
+Requirements:
+
+• Auth0’s logging capabilities should include events related to authentication and au-
+
+thorization, such as login attempts, password changes, email verification, and MFA
+
+setup and attempts.
+
+• Logs will include details like timestamp, user ID, and event type, which are valuable
+
+for issue detection, investigation, and monitoring.
+
+4.3.2.2
+Non-functional requirements
+
+In contrast to functional requirements, non-functional requirements focus on the system’s
+
+overall quality, security, and performance characteristics.
+
+Security and Compliance
+
+Description: User credentials, sensitive metadata, and personal information should be
+
+protected strictly. Auth0 must comply with security standards and regulatory requirements
+
+to store user data securely.
+
+Requirements:
+
+• Auth0 provides data encryption, compliance with standards, and secure user infor-
+
+mation storage.
+
+=== PDF-PAGE-44 | LABEL:34 ===
+34
+
+• All communications and data transfer between the portal, Auth0, and users should
+
+be encrypted
+
+• MFA should be mandatory for high-risk actions and available as an option for all
+
+users
+
+Scalability and performance
+
+Description: The system should handle growing user numbers and increased access
+
+without compromising performance.
+
+Requirements:
+
+• Auth0 should be able to support seamlessly the peak loads expected for the Portal
+
+application.
+
+• During peak time, all actions related to authentication and authorization should be
+
+performed without any interruptions.
+
+Availability and Reliability
+
+Description: The CIAM solution must be highly available, minimizing downtime to ensure
+
+reliable access for the users.
+
+Requirements:
+
+• Auth0 should maintain an uptime consistency for user authentication services, en-
+
+suring access continuity.
+
+• There should be an automated fail-over mechanism to cover disruption in the Auth0
+
+service to ensure continuous access to the Portal
+
+Maintainability and Extensibility
+
+Description: The CIAM solution must support future updates and expansions with mini-
+
+mal disruption.
+
+Requirements:
+
+• Future updates or feature changes should not require substantial refactoring.
+
+• Auth0’s platform implementation ensures that adding new features or adjusting con-
+
+figurations remains simple, keeping long-term maintenance without high efforts re-
+
+quired.
+
+Usability and User Experience (UX)
+
+Description: The CIAM solution should offer a seamless and intuitive user experience to
+
+encourage user adoption.
+
+Requirements:
+
+=== PDF-PAGE-45 | LABEL:35 ===
+35
+
+• Auth0 offers customizable login pages and social login options to improve the user
+
+experience for customers.
+
+• Auth0 should provide simple and secure authentication flows, such as SSO and
+
+social login, enhancing the user experience.
+
+4.3.3 Security Risk Assessment
+
+This section presents the threat model for implementing Auth0 as the CIAM solution for
+
+the Accountor Portal project. The model identifies key security objectives, potential at-
+
+tacks, and mitigation strategies to secure the project’s authentication, authorization, data
+
+integrity, and user access.
+
+Here are the main security objectives for the Portal project related to the CIAM solution:
+
+• Credentials security: An attacker must not be able to steal user credentials by
+
+enhancing authentication security layers and minimizing cases of token exposure.
+
+• Data protection: An attacker must not be able to modify sensitive personal data,
+
+with help in maintaining data integrity and confidentiality.
+
+• Access control: Only authenticated and authorized users can interact within the
+
+system, and access to resources must be restricted based on users’ roles.
+
+• Audit Logging: All access and modification actions that affect the application must
+
+be recorded, and audit logs must be maintained for forensic analysis and error
+
+detection.
+
+4.3.3.1
+Authentication threats
+
+The authentication threat is the most critical risk in user identity security. Auth0 is pri-
+
+marily responsible for handling authentication. One of the most common threats is token
+
+theft, where the attackers gain access to valid tokens (usually refresh tokens) and can
+
+impersonate legitimate users. Auth0 reduces the consequences of this risk through short
+
+access token lifetimes and refresh token rotations. Another threat to authentication is
+
+that attackers can breach Auth0 or compromise users’ devices, and then they can access
+
+credentials. Also, they can intercept the credentials reset mechanism in case they get full
+
+control of users’ mailboxes. MDA works as a mitigation mechanism. It adds an additional
+
+security layer, requiring users to prove their identity beyond password entry. To prevent
+
+brute-force attacks, Auth0 enforces password complexity requirements and a temporary
+
+account block mechanism when multiple failed login attempts happen in a row.
+
+=== PDF-PAGE-46 | LABEL:36 ===
+36
+
+4.3.3.2
+Authorization threats
+
+Since the CIAM solution supports RBAC, authorization threats are critical. An attacker
+
+can manipulate access by forging a token. However, it is challenging as Auth0 supports
+
+secure signing practices that validate all tokens by the API gateway to ensure they are
+
+genuine and issued by Auth0. The microservices rely on the API Gateway to validate
+
+JWT. An attacker on the gateway itself that allows header modifications sent to the back-
+
+end could work. Microsoft Cloud security tools can help scan the Gateway configuration
+
+changes in this case. All actions involving administrative privileges should have access
+
+control implemented flawlessly on the microservices level, ensuring correct role enforce-
+
+ment. To address this, strict role verification and auditing are applied on all role-based
+
+access points through careful code review and focused authorization logic.
+
+4.3.3.3
+Input and data validation threats
+
+Input and data validation are essential for protecting applications against common web
+
+vulnerabilities. An attacker can send malformed input, including SQL or cross-site script-
+
+ing (XSS) injection, which compromises the application if not properly validated. There-
+
+fore, the input from the users needs to be sanitized on the backend side to prevent in-
+
+jection risks. In the Portal, users are allowed to upload documents of many types, which
+
+poses a high risk of being exploited to introduce malware. To address this, the files must
+
+be scanned upon upload, and size limits are enforced to prevent system overload.
+
+4.3.3.4
+Configuration management threats
+
+Auth0 access tokens control access to administration functionalities, so a small mistake in
+
+the configuration of tokens could lead to unauthorized access. An attacker needs to attack
+
+Auth0 to sign a token to be able to use admin functionalities. Terraform with Terragrunt
+
+and Azure Key Vault securely manages configuration data, with Microsoft security tools
+
+regularly scanning for misconfigurations. Therefore, attackers can only access one or
+
+the other through misconfiguration. Git repositories undergo periodic security audits to
+
+maintain correct security settings.
+
+4.3.3.5
+Session management threats
+
+Session management is essential to prevent session hijacking. Sessions are created
+
+against Auth0. An attacker can hijack a user session if access or refresh tokens are
+
+stolen. To address this issue, Auth0 mitigates this by enforcing short-lived access tokens
+
+and regular refresh token rotations, which minimizes the period of time that the stolen
+
+tokens are still valid. Additionally, it is crucial to ensure that sessions are prompted to
+
+expire upon logout for inactivity. This can reduce the likelihood of unauthorized access
+
+=== PDF-PAGE-47 | LABEL:37 ===
+37
+
+to expired sessions. Session management is handled automatically by Auth0’s protocols
+
+and commonly supported libraries.
+
+4.3.3.6
+Cryptography threats
+
+The portal leverages well-known, vetted cryptographic algorithms to secure data. Azure
+
+Key Vault is used to store cryptographic keys securely. Any compromise requires unau-
+
+thorized access to Azure, which is secured by Microsoft security protocols. All sensitive
+
+data exchanged within the Portal, such as user credentials, is encrypted using TLS 1.2 at
+
+a minimum. This makes sure that an attacker cannot intercept or alter data in the transit
+
+phase.
+
+4.4
+Solution Architecture and Design
+
+4.4.1 List of used technologies
+
+The CIAM solution for the Accountor Portal leverages a wide range of technologies to
+
+ensure scalability, security, and maintainability. Each selected technology is based on its
+
+ability to provide specific requirements for user authentication, data management, infras-
+
+tructure, and security.
+
+Auth0: Auth0 is the cloud-based management platform providing authentication and au-
+
+thorization services. The usage of the Auth0 platform as a solution for CIAM in the Ac-
+
+countor project has been discussed in more detail in this thesis.
+
+Microsoft Azure CosmosDB: CosmosDB is a globally distributed, multi-model database
+
+service provided by Microsoft Azure [12]. CosmosDB is well-known for its high-throughput
+
+and low-latency performance, which supports maintaining consistency for fetching real-
+
+time user data across multiple countries. Additionally, it supports storing both structured
+
+and semi-structured data, such as organizational data. CosmosDB offers automatic scal-
+
+ing and disaster recovery, which ensures that in case of failure, the data remains accessi-
+
+ble without any disruption. The database is used to store all metadata information, such
+
+as organization metadata.
+
+Terraform and Terragrunt: Terraform is an open-source infrastructure-as-code (IaC) tool
+
+that is used to provision and manage infrastructure in a consistent and automated manner
+
+[7]. Terragrunt serves as a thin wrapper on top of Terraform, which is mainly used to
+
+reduce repetition in Terraform code and the complexity of the structure. Terraform defines
+
+and manages the cloud resources required to support the system. In the project scope,
+
+there is an infra repository called auth0-infra, which is used to manage infrastructure and
+
+configuration specific to Auth0. This repository centralizes all configurations, automation
+
+scripts, and deployment workflows related to identity and access management.
+
+=== PDF-PAGE-48 | LABEL:38 ===
+38
+
+NestJS: NestJS is a framework for building efficient, scalable Node.js server-side appli-
+
+cations [15]. It is used to implement the backend microservices for the project, which
+
+offers a robust structure for handling HTTP requests, middleware, and routing. Typescript
+
+is also utilized for stronger typing, which improves developer productivity and helps in de-
+
+tecting type errors in the early phase. NestJS is well-known for its software architecture,
+
+such as dependency injection and modularity [15], which makes the microservices easier
+
+to maintain and extend over time.
+
+Next.js: The frontend part of the project utilizes Next.js, a popular React-based frame-
+
+work designed for building web applications with enhanced performance and developer
+
+productivity [33]. Next.js suits this project better thanks to its robust set of features, for
+
+example, static-site generation, API routing capabilities, and server-side rendering, which
+
+contribute to a seamless and secure user experience for the CIAM solution. Next.js, to-
+
+gether with TypeScript, as a backend implementation, provides a reliable and solid foun-
+
+dation for building and maintaining a CIAM-focused project that prioritizes both security
+
+and usability.
+
+NextAuth.js: NextAuth.js is an open-source authentication library designed for Nest.js
+
+applications. It provides a middleware layer for managing authentication workflows, in-
+
+cluding support for OAuth 2.0, OpenID Connect, and JSON Web Token (JWT)-based
+
+session handling [23]. NextAuth.js is designed to be extensible and secure, which en-
+
+ables seamless integration with third-party identity providers. In this project, NextAuth.js
+
+is used in the frontend application developed with Nest.js. It facilitates integration with
+
+Auth0 by storing access and refresh tokens.
+
+Azure Container Apps: Azure Container Apps is used in this project for the deploy-
+
+ment of containerized applications. This service runs smoothly with the microservices
+
+that form the core of the project structure. Azure Container Apps provides scalability by
+
+automatically adjusting the number of running containers based on needs, ensuring that
+
+the system can handle multiple loads without manual intervention [9].
+
+4.4.2 Authentication and Authorization Design
+
+This section includes a comprehensive description of the system architecture of the CIAM
+
+solution. The architecture is designed to manage organizations, users, roles, permis-
+
+sions, and access.
+The solution is built on microservices, leverages a robust RBAC
+
+model, and integrates seamlessly with the external identity management system, Auth0,
+
+for authentication and authorization.
+
+The architecture of the Accountor Portal must ensure a secure, scalable, and flexible
+
+solution for managing user authentication, authorization, and organizational context. It in-
+
+tegrates various modern technologies as shown in 4.2, including Auth0 SaaS for identity
+
+=== PDF-PAGE-49 | LABEL:39 ===
+39
+
+Figure 4.2. System architecture overview
+
+management, Azure API management for API gateway operations, backend microser-
+
+=== PDF-PAGE-50 | LABEL:40 ===
+40
+
+vices for handling logic, and Azure CosmosDB for storing data.
+
+At the top of the interaction flow is the end user, who can either be an external client user
+
+or an internal Accountor employee. These users initiate access to the system through the
+
+Portal Application. When a user attempts to log in, the Portal redirects them to Auth0’s
+
+Universal Login interface. Upon successful login, Auth0 executes post-login Actions or
+
+Rules, which are used to enrich the issued token, which will be discussed in 4.6.
+
+Crucially, before reaching the backend services, all requests from the Portal Application
+
+pass through APIM. APIM is a gateway for requests, validating the provided token, ex-
+
+tracting identity, and forwarding enriched requests to microservices. APIM verifies the
+
+user’s tokens issued by Auth0, which ensures that they are correct and issued by the
+
+proper provider. It checks for claims such as signature, expiration, and intended audi-
+
+ence. After successful validation, APIM extracts either the entire token payload or se-
+
+lected properties, which are sent further to the microservices in custom HTTPS headers.
+
+There are two types of primary headers: x-user-claims and x-organization-id.
+x-user-claims is the user’s identity, roles, permissions, and additional claims in the
+
+access token. x-organization-id specifies Auth0 Organization ID, if applicable. The
+
+value is empty when the client does not operate in the organizational context.
+
+Once APIM validates a request, it is routed to the appropriate microservice, which can be
+
+considered a backend system. Authorization decisions—such as access to organization-
+
+specific resources—are made based on roles, permissions, and tenant identifiers.
+
+Machine-to-machine (M2M) client applications are crucial for enabling automated inter-
+
+action with the entire system. These clients can utilize predefined scopes or roles to limit
+
+their operations. For example, override:organization scope to interact with multiple
+
+organizations programmatically.
+
+Auth0, as the Identity Provider, is responsible for authentication and issuing access to-
+
+kens. It supports login flow for different types of users, from direct normal users using
+
+basic email passwords as credentials to federated Accountor users who use Azure AD
+
+credentials for authentication. Additionally, Auth0 supports M2M clients such as Frends
+
+integration by performing the exchange credentials procedure with Auth0. Machine clients
+
+are identified by client ID and secret. Scopes, which define a set of actions that can be
+
+performed against the API, can be assigned to M2M clients.
+
+Furthermore, roles can be assigned to M2M clients. A custom Auth0 action can attach
+
+those to the access token. Auth0 can generate tokens including user claims, such as
+
+identity, assigned roles, permission grants, and organizational context. Tokens can be
+
+securely passed down for additional validation and processing.
+
+M2M clients operate in a tenant context, so they cannot be authorized to organizational
+
+access by Auth0. In this case, to perform API operations in the organizational context,
+
+=== PDF-PAGE-51 | LABEL:41 ===
+41
+
+the M2M client passes the organization ID in separate headers, which are forwarded to
+
+microservices with the help of APIM. This ensures that only authorized clients can operate
+
+across organizational boundaries.
+
+Backend microservices handle logic and interact with data sources, Azure Cosmos DB.
+
+The service depends heavily on the headers provided by APIM to enforce authentica-
+
+tion and authorization. Microservices include middleware layers that parse and evaluate
+
+headers such as x-user-claims and x-organization-id. After evaluating the header,
+
+based on the assigned role or permission, backed microservices with further processing
+
+of the requests.
+
+Figure 4.3. System architecture overview with M2M client
+
+=== PDF-PAGE-52 | LABEL:42 ===
+42
+
+Since M2M clients operate in a tenant context, which refers to the operational scope tied
+
+to a specific organization, to perform API operations in the organizational context, they
+
+should get the M2M access token from Auth0 and pass the request with the organization
+
+ID to APIM as shown in 4.3.
+When a request is sent to APIM, the client includes a
+x-organization-id header. The override:organization scope is then checked.
+
+Only if this scope is present, APIM forwards the x-organization-id header to the backend
+
+microservices. This ensures that only approved M2M clients, which are typically identified
+
+by their client_id and scopes, are allowed to act across organizations, thus strictly
+
+preventing regular users from performing any actions targeting any organizations.
+
+4.4.3 Authentication flow
+
+The authentication flow is a critical component of the system, which ensures that users
+
+can securely authenticate and grant correct authorization access to protected resources.
+
+The flow is handled by the integration of NextAuth.js with Auth0 and adheres to the OAuth
+
+1.0 and OIDC standards, which is discussed in depth in 5.1.1.
+
+Figure 4.4. Initial login page
+
+When a user initiates a login request via the application, NextAuth.js redirects the user to
+
+the Auth0 authentication endpoint. The endpoint includes necessary parameters such as
+client_id, and redirected_uri
+
+=== PDF-PAGE-53 | LABEL:43 ===
+43
+
+Figure 4.5. Redirected Auth0 login page
+
+Authentication is handled based on the user’s chosen identity provider. In the Accountor
+
+project, the user can log in with a set of credentials (e.g., email and password), SSO, or
+
+social login with Microsoft or internal users.
+
+=== PDF-PAGE-54 | LABEL:44 ===
+44
+
+Figure 4.6. Post Login Actions
+
+The 4.6 illustrates a set of post-login actions, which improve security and manage user
+
+roles within the application. After the user provides valid credentials, these actions are
+
+=== PDF-PAGE-55 | LABEL:45 ===
+45
+
+triggered after the successful authentication event. This is an integral section of the overall
+
+authentication flow. These actions are defined with code in auth0_infra repository and
+
+integrated with available tenants for different purposes.
+
+Firstly, the user’s email address is checked to see if it is verified. If the email has not been
+
+verified, the system will deny the access request and ask the user for email verification
+
+first, which is sent to the provided registered email. This email verification ensures that
+
+the email the user provides is valid and accessible. This can prevent fraudulent or spam
+
+accounts and ensure secure communication with users.
+
+When the email verification goes through, the system evaluates the account and decides
+
+whether the MFA is required. The MFA is not required if the users are internal Accountor
+
+users who use Windows Active Directory. Otherwise, the user is prompted to complete
+
+an MFA challenge. The commonly used method in the project is Time-based One-Time
+
+Password (TOTP) using applications such as Google Authenticator or SMS-based codes.
+
+This is wholly based on the users’ preferences and the methods they choose during
+
+registration. MFA provides an additional security layer by requiring the user to complete
+
+an extra verification step. This can reduce the risks of unauthorized access, even when
+
+login credentials are compromised and valid.
+
+Upon login successfully, the user’s basic metadata is initialized. Metadata is stored in
+
+Auth0’s user profile using the app_metadata or user_metadata. User metadata con-
+
+tains additional information about the user, such as organizational context and language
+
+preferences. The application’s behaviors can adapt to different users based on the pro-
+
+vided information. Only relevant content is displayed to the user.
+
+Then the system checks whether the user is authorized for the application. This enforces
+
+application-level authorization based on the user’s metadata. The decision is based on
+
+metadata (app_metadata) stored within the user’s profile, specifically checking if the
+
+application is enabled for the user. This step prevents unauthorized users from accessing
+
+the application by leveraging Auth0’s secure infrastructure.
+
+Lastly, user roles are appended to the access token as part of the token’s payload based
+
+on the user’s context and login event. Tokens are a secure and scalable user identity and
+
+access control mechanism. This action ensures that users logging into the Accountor
+
+application receive tokens enriched with their roles and organization-specific metadata.
+
+Roles and organizational context metadata are embedded into tokens only when the user
+
+is authorized to access the application resources in the previous step. This reduces the
+
+risks of unauthorized access and sensitive data exposure. Additionally, it eliminates the
+
+need for additional API calls to fetch user roles or organization metadata, reducing latency
+
+and Auth0 limitations when calling many requests. Since this information is stored in one
+
+place, changes to roles or organizational settings can be made dynamically by updating
+
+the Auth0 configuration.
+
+=== PDF-PAGE-56 | LABEL:46 ===
+46
+
+This set of Post-Login actions provides a robust and seamless solution for adding roles
+
+and organization-specific metadata. It enhances security and reduces the required steps
+
+to acquire the necessary data for the application to process further. This implementation
+
+demonstrates the power of Auth0’s extensibility features in building scalable and secure
+
+authentication solutions. The final metadata of the user might be like:
+
+{
+
+"applications": [
+
+{
+
+"name": "Portal",
+"enabled": true,
+"metadata": [
+
+{
+
+"organizationId": "org_id_1",
+},
+{
+
+"organizationId": "org_id_2",
+}
+],
+"globalRoles": ["role_1", "role_2"]
+}
+}
+],
+}
+
+Listing 4.1. User metadata structure
+
+4.4.3.1
+Authorization implementation in backend microservice
+
+The APIM is configured using Infrastructure as Code (IaC) through Terraform. The APIM
+
+instance is defined using the azurerm_api_management resource and the gateway be-
+
+havior. Those are enforced via a dedicated XML policy file. This file is injected into APIM
+
+using the azurerm_api_management_policy resource with environment-specific val-
+
+ues. This ensures that authentication and authorization logic is enforced consistently and
+
+securely at the gateway level across environments.
+
+In the Accountor Portal project, effectively managing authorization is essential to ensuring
+
+security and compliance while maintaining scalability and enhancing user experience.
+
+The user-management microservice serves as the backend that handles the authorization
+
+flow. It contains multiple layers of middleware and guards to enforce RBAC and effectively
+
+manage fine-grained permissions.
+
+Overview of Authorization Flow
+
+=== PDF-PAGE-57 | LABEL:47 ===
+47
+
+As discussed above, APIM receives HTTP requests with access tokens and handles the
+
+authentication process. Starting from authentication at the API management gateway,
+
+identity and roles from the provided access tokens are extracted.
+Then, the request
+
+with fine-grained checks is forwarded to the backend microservice. The passed request
+
+contains authenticated users’ details.
+
+Figure 4.7. Authorization flow in the backend microservice
+
+Within the backend microservice, a chain of middlewares and guards processes the re-
+
+quest, verifies user roles and permissions, and then assesses whether the user is allowed
+
+to invoke the route handler corresponding to the requested API operation. Each operation
+
+of the controller requires declarative permission to trigger the action. For some specific
+
+cases, for example, one user can trigger an operation that affects the other user, an addi-
+
+tional authorization layer implementation is required based on business rules.
+
+Shared middlewares
+
+The shared middlewares provide a consistent interface for handling requests across all
+
+microservices. They are essential for incoming requests with authentication and autho-
+
+rization context.
+
+=== PDF-PAGE-58 | LABEL:48 ===
+48
+
+Figure 4.8. Shared middlewares
+
+The figure 4.8 contains three main middlewares: API Key Validation, Organizational Con-
+
+text Extraction, and User Claims Extraction. Firstly, API Key Validation ensures that the
+
+requests originate from the API Management gateway by validating the APIM key. Then,
+
+if the requests are from a machine client that is authorized to override organizational iden-
+
+tity, the Organizational Context Extraction attaches the authenticated organization’s ID to
+
+the request object. Lastly, User Claims Extraction extracts user claims, such as roles and
+
+authenticated organization data, from the request headers. This information is attached
+
+to the request object under a standardized structure. By the end of this phase, the request
+
+object should contain structured and informative data about the user, including their roles,
+
+permissions, and authenticated organization-related data.
+
+Microservice-Specific Middlewares
+
+Once the shared middlewares finish preparing the request, the microservices-specific
+
+middlewares further process it for the next steps. Those middlewares introduce additional
+
+context and enforce specific rules for the domain handled by the microservice. The figure
+
+4.9 includes the main middlewares specifying further extracting the incoming request,
+
+naming RBAC, Admin Context, and Organization middleware.
+
+RBAC Middleware examines the user’s roles attached to the incoming request and maps
+
+them to the permissions allowed for each role to invoke API operations. Permissions are
+
+defined as strings, such as "organization_create", "user_roles_list", and provide
+
+a granular mechanism for controlling access. The permissions are then attached to the
+
+request object, to a field called "permission" distinct from user roles, ensuring separa-
+
+tion of concerns. This is the local implementation of RBAC.
+
+Admin Context Middleware identifies the user’s administrative context. Based on user
+
+roles, it determines the scope of the user’s permissions, such as global admin, adminis-
+
+trator or country-specific administrator, or customer organization administrator. The ad-
+
+min context is then attached to the request object, which provides the scope for evaluating
+
+administrative actions.
+
+Organization Middleware is applied to the controllers that manage operations targeting
+
+an individual organization, such as changing organization metadata. It extracts the target
+
+organization ID from the request parameter, fetches the corresponding organization entity
+
+=== PDF-PAGE-59 | LABEL:49 ===
+49
+
+Figure 4.9. Microservice-Specific Middlewares
+
+from the database, and attaches it to the request object. This enriches the request context
+
+and allows downstream components to perform further actions or processes effectively.
+
+With the information, the calling users can be evaluated to determine whether they have
+
+access to perform the requested API actions.
+
+Guards and Route-Level Authorization
+
+The final layer of the authorization pipeline involves guards, which enforce route-specific
+
+permissions and contextual checks. The information previously attached to the incoming
+
+request is utilized to determine whether the request can be authorized. It’s implemented
+
+by the RequiredPermission decorator and the Permissions guard.
+
+=== PDF-PAGE-60 | LABEL:50 ===
+50
+
+Figure 4.10. Guards and Route-Level Authorization
+
+The guard operates in two steps. First, it verifies whether the user’s permission includes
+
+the required permission for the API operation.
+Then, it determines whether the user
+
+has the necessary context to access target resources. For example, a global admin can
+
+access any organization’s operations.
+
+=== PDF-PAGE-61 | LABEL:51 ===
+51
+
+5.
+DEPLOYMENT STRATEGY
+
+5.1
+Auth0 Integration
+
+This section discusses the integration process of Auth0 with NextAuth.js. NextAuth.js is
+
+chosen for the Project since it officially integrates Auth.js for Next.js applications [23]. It
+
+includes various essential methods for signing in and signing out, hooks, and a React
+
+Context provider, which can be used to wrap the application and make session data live-
+
+time available [23]. The purpose of the setup is to ensure a secure authentication process
+
+compatible with the other frontend application.
+
+The initial integration setup includes configuring specific environment variables. These
+
+variables serve as secure keys for authentication and authorization, enabling secure com-
+
+munication between the frontend application, Auth0, and the backend microservices.
+
+• Auth0 Client ID: a unique identifier assigned to the register frontend application in
+
+Auth0 dashboard. It identifies the application when making any requests to Auth0.
+
+• Auth0 Client Secret: a generation key by Auth0. It ensures trustworthy and au-
+
+thenticated communication between the frontend application and Auth0.
+
+• Auth0 Issuer URL: https://<your_auth0_domain>.auth0.com, a URL from
+
+which Auth0 issues the authentication tokens. It allows Auth0 to authenticate and
+
+identify user identities.
+
+• Backend Audience: a URL representing the backend API being accessed. It en-
+
+sures that the tokens issued by Auth0 are only used in specific desired backend
+
+microservices, preventing unauthorized access.
+
+For development, the environment variables are stored in the .env file at the root of the
+
+project. This can reduce the cases in which sensitive credentials are exposed and hard-
+
+coded in the component files. Changing and updating the credentials without altering the
+
+application code is easier. Example .env file configuration:
+
+AUTH0_CLIENT_ID=your_auth0_client_id
+AUTH0_CLIENT_SECRET=your_auth0_client_secret
+AUTH0_ISSUER=https:// your_domain.auth0.com
+
+=== PDF-PAGE-62 | LABEL:52 ===
+52
+
+BACKEND_URL=https://api.yourbackend.com
+
+Listing 5.1. .env file configuration
+
+However, variables are stored in Azure Key Vault for the production environment. Azure
+
+Key Vault is a dedicated cloud service for secure storage of secrets, keys, and certificates.
+
+The system adopts a per-project, per-environment vaulting strategy, meaning each project
+
+maintains its own Key Vault instance for each environment. This approach provides logi-
+
+cal isolation between environments. It also allows for environment-specific configuration
+
+without the risk of cross-environment leakage of secrets. The project benefits from a
+
+centralized and access-controlled mechanism by utilizing Azure Key Vault.
+
+Auth0 tenants and configuration can be configured directly through the Auth0 dashboard.
+
+However, it would be more complicated if multiple tenants require synchronization. There-
+
+fore, instead of direct configuration through the Auth0 dashboard, a repository called
+auth0-infra is implemented that contains the Terraform and Terragrunt configurations
+
+for managing Auth0. It ensures any changes related to Auth0 configuration are handled
+
+carefully to maintain consistency, security, and compliance between tenants.
+
+auth0-infra acts as a single source of truth for Auth0 configuration.
+Any changes
+
+to client IDs, secrets, domains, and actions are controlled and deployed via Terraform.
+
+It ensures that changes to Auth0 are applied predictable and repeatable.
+For exam-
+
+ple, specifically in the Accountor project, there are three tenants: development, staging,
+
+and production, which are for local development, testing, and official applications. Us-
+
+ing auth0-infra, Auth0 configuration in each tenant can be managed and deployed
+
+separately according to the different purposes of each tenant using CI/CD pipelines, for
+
+example, GitHub actions. Below is an example of what can be changed through this
+
+repository.
+
+Adding or Updating an Auth0 Application
+
+An Auth0 application is a client entity that represents an external system, such as a fron-
+
+tend web application or backend service, which needs to authenticate users or request
+
+access tokens from Auth0. Each registered application defines a set of properties, such
+
+as how authentication is performed, which grant types are allowed, and where Auth0
+
+should redirect users after authenticating successfully. Auth0 supports different types of
+
+applications, including Regular Web Applications, M2M Applications, and single-page ap-
+
+plications (SPAs). These clients are securely registered in Auth0 and uniquely identified
+
+by a client_id. Additionally, existing applications can be updated to align with new
+
+requirements, such as changing redirect URLs.
+
+resource "auth0_client" "client" {
+
+name
+= "Client Application"
+app_type
+= "regular_web"
+
+=== PDF-PAGE-63 | LABEL:53 ===
+53
+
+callbacks
+= "CALLBACK_URLs"
+grant_types = [
+
+"authorization_code",
+"refresh_token",
+"implicit"
+]
+
+jwt_configuration {
+
+alg
+= "RS355" // default
+lifetime_in_seconds = 900 //15min
+}
+
+refresh_token {
+
+expiration_type = "expiring"
+rotation_type
+= "rotating"
+leeway
+= 10
+token_lifetime
+= 43200 // 12h
+}
+}
+
+Listing 5.2. Auth0 client configuration with JWT
+
+The Terraform code defined a traditional web application with a backend named Client
+Application. callbacks defines a list of callback URLs that Auth0 redirects to after
+
+authentication. grant_types specifies the allowed OAuth 2.0 grant types for the appli-
+
+cation. Three common options are all used for the application. authorization_code
+
+is commonly used in web application, refresh_token allows obtaining new access to-
+
+kens without user interaction, and implicit allow issuing tokens directly in the URL.
+jwt_configuration configures how JWT tokens are generated and signed.
+Lastly,
+refresh_token manages the behaviors of refresh tokens. For each request, a new to-
+
+ken is generated while invalidating the previous one, which improves security significantly
+
+by preventing the reuse of old stolen refresh tokens.
+
+Configuring APIs
+
+Auth0 APIS, also known as Resource Servers, is the backend service that client applica-
+
+tions access after authentication. This aims to enable RBAC for the backend and secure
+
+API access using access tokens.
+
+resource "auth0_resource_server" "backend" {
+
+name
+= "Backend API Gateway"
+identifier = ""
+
+=== PDF-PAGE-64 | LABEL:54 ===
+54
+
+signing_alg
+= "RS256"
+allow_offline_access = true
+token_lifetime
+= 36000 //10hours
+}
+
+resource "auth0_resource_server_scopes" "backend" {
+
+resource_server_identifier = ""
+
+scopes {
+
+name
+= "override:organization"
+description = "Override
+organization
+selection"
+}
+
+scopes {
+
+name
+= "m2m:integration"
+description = "Override roles for integration use"
+}
+}
+
+Listing 5.3. Terraform configuration for Auth0 resource server and custom scopes
+
+Adding or modifying Actions
+
+Auth0 actions are server-side JavaScript functions that execute after a user authenticates.
+
+They can be used to enforce additional logical layers to the post-authentication process
+
+or integrate with an external system. User claims, such as permissions or user metadata,
+
+can be added to JWT tokens.
+
+Managing secrets and credentials
+
+The auth0-infra repository can help manage sensitive data, such as the client_secret,
+
+which is crucial. The secrets should not be hard-coded anywhere, even in the Terraform
+
+file, but injected using environment variables.
+
+resource "auth0_client" "app" {
+
+name
+= "Application"
+client_secret = var.client_secret
+}
+
+Listing 5.4. Auth0 client configuration
+
+By securely handling secrets or sensitive configuration values, the risks of credential ex-
+
+posure can be decreased, and the CI/CD pipelines can ensure that they have access to
+
+the correct required secrets.
+
+=== PDF-PAGE-65 | LABEL:55 ===
+55
+
+5.1.1 Auth0 Integration in Next.js frontend application
+
+NextAuth.js enables a robust and flexible integration with different identity providers, such
+
+as Auth0, for the Next.js application. In this project, NextAuth.js is integrated to man-
+
+age user authentication securely and provides seamless interoperability with Auth0. Nex-
+
+tAuth.js is an open-source authentication library supporting integration with popular OAuth
+
+providers like Auth0, which helps simplify the implementation without reinventing standard
+
+authentication flows. Additionally, NextAuth.js supports customizable callback functions to
+
+extend the authentication process’s behavior, such as enriching the JWT token with cus-
+
+tom claims or user metadata. The integration with Next.js is through NextAuth.js, which
+
+manages the authentication flow and token cycles.
+
+Provider configuration
+
+The providers array defines the identity provider, Auth0, and specifies the required
+
+parameters for the OAuth 2.0 and OIDC protocols.
+
+Auth0Provider({
+
+clientId: AUTH0_CLIENT_ID,
+clientSecret: AUTH0_CLIENT_SECRET,
+issuer: AUTH0_ISSUER,
+authorization: {
+
+params: {
+
+audience: BACKEND_URL,
+scope: '',
+},
+},
+idToken: true,
+})
+
+Listing 5.5. Auth0 provider configuration
+
+As mentioned, all sensitive variables such as AUTH0_CLIENT_ID, AUTH0_CLIENT_SECRET
+
+are securely stored in the environment variables file. This can avoid the risks of sensitive
+
+data exposure and ensure that the application’s configuration adheres to the best prac-
+
+tices for security and maintainability. The 5.5 shows how the Auth0 provider is config-
+
+ured using Terraform for deployment. The authorization parameter specifies the OAuth2
+
+scopes and audience. Scope defines the level of access requested by the application.
+
+The audience ensures that the tokens are issued for the authorized and intended back-
+
+end API. Lastly, the idToken configuration, whose value is set to true, ensures that the
+
+tokens are included in the authentication flow, which helps to retrieve user identity infor-
+
+mation seamlessly.
+
+Profile mapping
+
+=== PDF-PAGE-66 | LABEL:56 ===
+56
+
+While Auth0 allows user metadata customization returned during authentication, which is
+
+discussed in more detail in 4.4.3, NextAuth.js provides a profile function to enrich the
+
+user object. This brings customization to a higher level and reduces the effort needed to
+
+process the returned user identity data.
+
+profile(profile) {
+
+return {
+
+id: profile.sub,
+name: profile.name,
+email: profile.email,
+organizationId:
+
+profile[`${AUTH0_CUSTOM_CLAIMS_NAMESPACE}/
+
+organization_id `],
+roles: profile[`${AUTH0_CUSTOM_CLAIMS_NAMESPACE}/
+
+roles `] ?? [],
+};
+}
+
+Listing 5.6. Profile callback to extract user identity and custom claims from ID token
+
+The mapping function extracts user-specific information, such as email, name, organiza-
+
+tional data, and roles, from Auth0 custom claims. This enables the personalization of user
+
+experience and control of portal application behaviors based on the information provided.
+
+Session management
+
+The session management configuration specifies how sessions are defined and handled.
+
+session: {
+
+strategy: 'jwt ',
+maxAge:
+// hours
+},
+
+Listing 5.7. JWT session strategy configuration
+
+The jwt strategy allows stateless session management. It ensures scalability by offload-
+
+ing session storage to the client. The maxAge defines the session duration, meaning the
+
+users must prove their identity again unless the token is refreshed.
+
+async session({ session, token }) {
+
+session.accessToken = token.accessToken;
+session.user = token.data;
+session.error = token.error;
+return session;
+
+=== PDF-PAGE-67 | LABEL:57 ===
+57
+
+}
+
+Listing 5.8. Session callback handler to enrich session object with token data
+
+The session callback enriches the session object with additional properties, for example
+accessToken, allowing this information to be available for the client side. By including
+
+the access token in the session, the authenticated communication with the backend API
+
+is facilitated securely.
+
+5.1.2 Auth0 Integration in backend microservice
+
+RBAC and middleware are the foundation layers in any system, enhancing security and
+
+resource access scalability. While middleware enriches incoming requests with additional
+
+metadata and performs validation, RBAC associates specific roles with a predefined set of
+
+actions, facilitating user permissions management. Combining them logically empowers
+
+the system to enforce security policies dynamically to meet organizational purposes and
+
+streamline user interactions.
+
+Key features of middleware include role-to-permission mapping, which uses a pre-defined
+
+object to map a role to the corresponding permission array. It helps centralize the man-
+
+agement of permissions for each role. Every user starts with a default set of permissions,
+
+and the additional permissions are layered based on their roles. Therefore, permission
+
+modification or new roles can be managed more easily by extending the mapping object
+
+or creating new permission arrays corresponding to the added role. The middleware is
+
+applied to routes that require authorization, ensuring each request has an appropriate
+
+permission set before further processing.
+
+Organization Middleware
+
+The Organization Middleware is responsible for attaching and resolving organization-
+
+fetched metadata to incoming requests, which is useful in multi-tenant environments.
+
+Initially, the middleware validates the presence of the organizationId when receiving
+
+incoming requests. If it exists, the metadata for that corresponding ID is queried from the
+
+database. Then the metadata is attached to the request object for downstream process-
+
+ing.
+
+export class
+OrganizationMiddleware {
+constructor(
+
+private
+repository: Repository,
+private readonly logger: Logger,
+) {}
+
+async use(req, res, next) {
+
+=== PDF-PAGE-68 | LABEL:58 ===
+58
+
+if (req.params.organizationId) {
+
+this.logger.debug(
+
+`Looking up organization `,
+);
+req.organization = await this.getOrg(
+
+req.params.organizationId
+);
+}
+next ();
+}
+
+private async getOrg(id) {
+
+const organization = await this.repository.getOrg(id)
+
+;
+
+if (! organization) {
+
+throw new NotFoundException(
+
+`Organization does not exist.`,
+);
+}
+return
+organization;
+}
+}
+
+Listing 5.9. Organizationa Middleware implementation
+
+When the middleware detects the existence of organizationId, it performs a database
+
+query and injects the result data into the request. If no organization corresponding to
+
+the given ID is found, the request recycling is halted, and the middleware throws an
+
+appropriate exception. Additionally, the integration of the logging mechanism ensures
+
+that all actions are tracked, helping to debug and monitor activities when an unexpected
+
+situation happens. Once the organization is resolved. When changing, the middleware
+
+passes the control to the next handler, ensuring a seamless execution process.
+
+Admin Context Middleware
+
+The Admin Context Middleware is responsible for examining the user’s roles present in the
+
+incoming request and determining what kind of administrator the user is. Once the roles
+
+are extracted from the decoded access token, the middleware analyzes them against a
+
+predefined set of administrative role types. It determines whether the user is:
+
+• a global admin
+
+=== PDF-PAGE-69 | LABEL:59 ===
+59
+
+• a country admin, if yes, for which countries
+
+• a customer company admin, if yes, for which organization
+
+Based on this classification, an adminContext object is generated. The admin context ob-
+
+ject is then attached to the request to describe the context in which the user is authorized
+
+to perform administrative actions.
+
+export type AdminContext = {
+
+global: boolean;
+countries: Set <SupportedCountries >;
+customerOrganizationId?: string;
+franchiseeId?: string;
+};
+
+Listing 5.10. Type definition of AdminContext indicating user’s administrative scope
+
+5.2
+Testing Strategy
+
+Different types of testing are preferred to ensure the quality of the application. This en-
+
+sures that future development does not accidentally break existing functionality, enables
+
+refactoring, and reduces manual work.
+
+5.2.1 Unit Testing
+
+Unit testing, also known as component or module testing, tests the smallest piece of code
+
+that can be logically isolated from the source code to validate its expected behaviors.
+
+Unit testing is selectively employed in this project, primarily targeting backend modules
+
+containing complex business logic. For example, a complex authorization service might
+
+be unit tested to ensure correct role-to-permission mappings.
+
+5.2.2 UI Testing via Cypress Component Tests
+
+Instead of using traditional unit testing frameworks for frontend components, the project
+
+adopts Cypress Component Testing as its default strategy for UI validation. This approach
+
+is more aligned with how components behave in realistic environments. Since Cypress
+
+runs in a browser context, tests provide visual output, making debugging more intuitive.
+
+This approach ensures that the UI is tested not only for its static output but also for its
+
+behavior under various conditions
+
+=== PDF-PAGE-70 | LABEL:60 ===
+60
+
+5.2.3 Full End-to-End Testing via Cypress
+
+Complete end-to-end (E2E) tests are implemented at the system level using Cypress
+
+to simulate browser users interacting with the portal. These tests include realistic user
+
+scenarios, such as login, navigation, and execution of key workflows. These tests are only
+
+implemented when a functionality area reaches maturity, meaning the feature is stable,
+
+integrated, and no longer undergoing frequent changes. The tests can confirm that a
+
+user can log in and complete typical tasks using the UI. They also serve as smoke tests
+
+to detect if high-level functionality has broken due to upstream changes. This cautious
+
+approach ensures that Cypress E2E tests remain reliable and do not become blockers
+
+due to fragile or constantly changing assertions.
+
+5.2.4 User Acceptance Testing (UAT)
+
+User Acceptance Testing (UAT) represents a critical validation step in the software devel-
+
+opment life cycle, ensuring that the developed system meets end users’ functional and
+
+non-functional expectations [42]. Unlike unit or integration tests that focus on individ-
+
+ual components or subsystems, UAT is concerned with the system as a whole, which
+
+validates business logic, workflows, and user scenarios from the perspective of actual
+
+usage.
+
+In the Accountor project, UAT is primarily oriented toward validating the authentication
+
+and authorization flows, organizational access control, role-based permissions, and ad-
+
+ministrative functionalities provided through the portal. The primary objectives of User Ac-
+
+ceptance Testing are to ensure the authentication mechanisms function correctly across
+
+different user types and confirm that users are granted appropriate access rights based
+
+on their roles and organization metadata.
+
+UAT is carried out collaboratively between the different users in different countries. A
+
+suite of UAT scenarios is defined based on documented requirements and implemented
+
+features. The Accountor CIAM solution has been planned to include the following use
+
+cases:
+
+• Logging in as different types of users (e.g., global admin, country admin, organiza-
+
+tion user).
+
+• Verifying portal visibility and actions enabled for each role.
+
+• Performing administrative operations, folder assignment, and role editing.
+
+Testers interact with a pre-production environment called Staging in this project. The test-
+
+ing includes both manual actions, such as navigating the portal, submitting a document,
+
+and automated test validation through logs, API inspection, and debugging tools to verify
+
+the correct behavior of the system.
+
+=== PDF-PAGE-71 | LABEL:61 ===
+61
+
+6.
+OUTCOME DISCUSSION
+
+This chapter includes the outcomes of the implementation and evaluation of the authen-
+
+tication and authorization solution for the Accountor Portal project. The discussion eval-
+
+uates how well the implementation met the functional and non-functional requirements,
+
+as well as elaborates on challenges, justifies architecture decisions, and interprets re-
+
+sults from the testing phase. Additionally, the chapter concludes by reflecting on client
+
+feedback and assessing the system’s overall effectiveness.
+
+6.1
+Implementation reflection
+
+The project’s main goal is to design and implement a secure, scalable, and user-friendly
+
+CIAM system. The decision to use Auth0 allows a seamless integration into the Accountor
+
+ecosystem. It also ensures compliance with modern security standards. The implemen-
+
+tation solution meets the expectations in multiple ways through the development phases
+
+with collaboration between the development team and the Accountor people.
+
+From a technical point of view, the adoption of Auth0 significantly streamlines the au-
+
+thentication process by offloading identity verification, session management, and token
+
+issuance. The integration with both customer client users and federated Azure AD users
+
+for internal Accountor employees is implemented seamlessly, thanks to Auth0’s flexible
+
+connection management. In addition, universal login and customized post-login actions
+
+allow the authentication flow to meet security and business requirements.
+
+One of this solution’s most significant achievements is the successful implementation of
+
+a fine-grained access control mechanism through RBAC. Even though Auth0’s RBAC is
+
+not utilized for backend permission mapping, the solution allows role-based checks in
+
+the backend using custom headers forwarded by Azure API Management. This provides
+
+flexibility to attach custom claims, including roles and admin context.
+
+The frontend uses Next.js and integrates NextAuth.js to manage sessions and interact
+
+with Auth0 seamlessly. Custom callbacks and session enrichment enable secure handling
+
+of token refreshes and identity propagation to the frontend. This ensures consistent role
+
+visibility and contextual access to restricted areas in the UI.
+
+The backend is developed using Nest.js with layered authorization logic implementation
+
+=== PDF-PAGE-72 | LABEL:62 ===
+62
+
+through guards and middlewares. Each API endpoint enforces permission requirements
+
+through decorations. Shared middlewares ensure that only authenticated requests with
+
+valid tokens and roles are further processed.
+
+The CIAM solution’s maintainability is also addressed. With the infrastructure-as-code
+
+approach using a Terraform repository, changes applied to Auth0 configurations, such
+
+as resource servers, client settings, and scopes, can be deployed productively across
+
+multiple environments. This ensures consistency between development, testing (a.k.a.
+
+staging), and production environments and reduces further manual work in changing the
+
+configuration.
+
+6.2
+Evaluation of Auth0 in the Accountor Portal project
+
+This section provides a structure evaluation of Auth0 as a CIAM solution within the context
+
+of the Portal project. The following quality criteria are defined to evaluate the effectiveness
+
+of Auth0:
+
+Criteria
+Description
+
+Security
+Ability to meet security requirements: MFA, user session
+
+management
+
+User Experience
+Consistency, speed, and clarity in authentication flows
+
+Scalability
+Ability to support future applications, organizations, and
+
+various user groups
+
+Maintainability
+Ease of configuration, rules scripting, and monitoring
+
+Table 6.1. Quality criteria for Auth0 evaluation within the Portal project context
+
+6.2.1 Security
+
+Auth0 supports MFA using TOTP or SMS, rate limiting, and anomaly detection mecha-
+
+nisms. The implemented features include RBAC, MFA enforcement for privileged users,
+
+and secure redirect URIs. Auth0 significantly reduced the burden of implementing custom
+
+authentication logic while ensuring compliance with best practices.
+
+Regarding security, MFA, short-lived access tokens, and rotating refresh tokens ensure
+
+a high level of interoperability. The application is also protected against common threats
+
+like token forgery, session hijacking, and brute-force attacks. Auth0 provides native log-
+
+ging. Logging authentication events, login attempts, password reset attempts, and MFA
+
+challenges enhances traceability. No security attacks were ever reported when the Portal
+
+was deployed to production.
+
+=== PDF-PAGE-73 | LABEL:63 ===
+63
+
+6.2.2 User Experience (UX)
+
+Auth0 provides the Universal Login experience, which is highly customizable. Therefore,
+
+the UX is significantly consistent and positive. End users interact with a responsive login
+
+interface that integrates seamlessly with branding elements, which reduces friction for
+
+them. Branding elements such as logos, color palette, and domain aliases are integrated
+
+to meet the corporate visual identity standard. Additionally, localization support is partially
+
+achieved, although non-default language setups require additional effort. Overall, the end
+
+user experience was smooth and professional.
+
+6.2.3 Scalability and Flexibility
+
+Auth0 supports reusing existing login flows across applications, which minimizes the im-
+
+plementation overhead. The new application can be added directly through the Auth0
+
+dashboard; however, adding through Terraform is highly recommended and utilized in the
+
+project to ensure consistency between different environments. Overall, Auth0 scaled ef-
+
+fectively with the project requirements and offers a configuration essential for enterprise
+
+deployment.
+
+6.2.4 Maintainability and Developer experience
+
+Auth0 integrates reasonably well with the project. Secrets are managed through Azure
+
+Key Vault, and Terraform is utilized for configuration. Maintainability is upheld through
+
+environment separation between development, staging, and production. Developer on-
+
+boarding is straightforward thanks to the project’s well-written documentation and clear
+
+instructions from Auth0.
+
+6.3
+Testing and Validation Outcomes
+
+The testing strategy combines multiple techniques to validate the CIAM integration. Com-
+
+ponent testing in the front end using Cypress ensures that authenticated and unauthen-
+
+ticated user states are rendered correctly. Nest.js e2e testing ensures backend routes
+
+are validated comprehensively, especially around permission enforcement and input vali-
+
+dation. Backend tests focus on authorization logic, which means different user roles and
+
+contexts are simulated to verify access control boundaries.
+
+UAT demonstrated the project’s maturity from the end-user perspective. Different types
+
+of users, both client and internal users, can authenticate. Additionally, the Portal be-
+
+haves differently based on the user’s role, which allows users to perform functionality
+
+(e.g., uploading documents, viewing news and announcements) without significant us-
+
+ability issues. The feedback from UAT confirms that the authentication and authorization
+
+=== PDF-PAGE-74 | LABEL:64 ===
+64
+
+are secure and consistent.
+
+6.4
+Challenges
+
+The implementation also presents several limitations. The separation between identity
+
+managed by Auth0 and resource-based authorization enforced in the backend overcom-
+
+plicates the architecture in some aspects.
+This architectural decision is initially more
+
+complex to implement. On the other hand, this decision also offers the backend flexibility
+
+to enforce rules without being tightly coupled to Auth0’s internal permission management.
+
+However, this hard-coded authorization logic in middleware may limit long-term flexibility
+
+when introducing more roles.
+
+Another challenge is Auth0’s flexibility, which requires testing to ensure that configuration
+
+changes in one tenant do not inadvertently affect others. Using Terraform automation and
+
+clear environment-specific variables mitigated this risk.
+
+6.5
+Stakeholders’ Satisfaction and Value Realization
+
+The solution has received positive feedback from both technical and non-technical stake-
+
+holders. Developers appreciate the straightforward integration of Auth0 as a CIAM so-
+
+lution. LiveOps people are satisfied with the logging and audit capabilities provided by
+
+Auth0’s dashboard, which reduces investigation effort when a problem related to a user’s
+
+account or the authentication process happens.
+
+From the Accountor people’s point of view, the solution meets most of their requirements.
+
+The solution offers a unified login experience, which supports both SSO and password-
+
+based login.
+
+=== PDF-PAGE-75 | LABEL:65 ===
+65
+
+7.
+CONCLUSION
+
+The thesis aims to design and implement a CIAM solution utilizing Auth0 as the core
+
+SaaS-based identity provider. The case study is the Accountor Portal project. The the-
+
+sis provides a case study in modern CIAM implementation using commercial SaaS in an
+
+enterprise environment. This project addresses a growing need for structure and flexi-
+
+ble identity and access management in the current world. A need for a platform where
+
+both internal and external users interact within a complex organizational and role-based
+
+hierarchy.
+
+The CIAM solution provided in this thesis achieves the primary objectives. It offers a
+
+seamless authentication experience for different user types and RBAC enforcement. A
+
+token-based security model is implemented, which is supported by Post-Login Actions
+
+and backend middlewares that handle authorization logic consistently. The solution was
+
+validated through a combination of automated testing, including component and backend
+
+end-to-end tests, and UAT involving different user types. UAT’s result is optimistic, prov-
+
+ing that the solution brings valuable and positive benefits to the Accountor side. From
+
+a software engineering perspective, the project represents a complete development life
+
+cycle, from problem analysis, requirement engineering, implementation, and testing, to
+
+validation via stakeholder feedback and UAT.
+
+The case study reflects the full software development life cycle, including problem analy-
+
+sis, requirements engineering, architectural design, implementation, testing, and valida-
+
+tion. I joined the development team as a Full-Stack Developer, working within a multidis-
+
+ciplinary agile team. My role spanned the frontend, backend, and infrastructure domains.
+
+Beyond implementation, I actively participated in internal discussions on refining the CIAM
+
+and overall architecture, especially during the project’s transition.
+
+This thesis has demonstrated that designing a scalable, secure, and maintainable CIAM
+
+solution is feasible using Auth0. The resulting architecture satisfies current business and
+
+technical requirements and is adaptable to future needs. Its extensible design ensures
+
+that the system can grow alongside the enterprise ecosystem. By combining a secure
+
+authentication approach and middleware-based design, this thesis contributes a reusable
+
+solution for similar systems needing robust, centric identity and access control mecha-
+
+nisms.
+
+=== PDF-PAGE-76 | LABEL:66 ===
+66
+
+REFERENCES
+
+[1]
+About Accountor. URL: https : / / www. accountor. com / en / finland / about ? _gl = 1 *
+
+1r55uzw*_up*MQ..*_gs*MQ..&gclid=Cj0KCQjwtJ6_BhDWARIsAGanmKdRalBEKTWpHLVbSe
+
+LMtVFDkAaAqArEALw_wcB (visited on 03/20/2025).
+
+[2]
+Auth0 Actions. URL: https://auth0.com/docs/customize/actions/actions-overview
+
+(visited on 09/24/2024).
+
+[3]
+Auth0 Hooks. URL: https : / / auth0 . com / docs / customize / hooks (visited on
+
+09/24/2024).
+
+[4]
+Auth0 Rules. URL: https://auth0.com/docs/customize/rules (visited on 09/24/2024).
+
+[5]
+Auth0: Key Features, Technical Overview, and Alternatives. Mar. 9, 2023. URL:
+
+https://frontegg.com/guides/auth0 (visited on 09/24/2024).
+
+[6]
+Auth0’s Approach to Information Security. URL: https : / / assets . ctfassets . net /
+
+2ntc334xpx65/38CGBw2or7e1fiVKVuixQk/66f6612b88bde0ad2387540d0a8eac5c/
+
+auth0-security-052119.pdf (visited on 09/24/2024).
+
+[7]
+Automate infrastructure on any cloud with Terraform. URL: https://www.terraform.io/.
+
+[8]
+Azure Active Directory B2C. URL: https://azure.microsoft.com/en- us/products/
+
+active-directory-b2c (visited on 09/24/2024).
+
+[9]
+Azure Container Apps. URL: https://azure.microsoft.com/en-us/products/container-
+
+apps#Features-and-Use-cases.
+
+[10]
+Build on the Okta Integration Network to grow your business. URL: https://www.
+
+okta.com/okta-integration-network/ (visited on 09/24/2024).
+
+[11]
+Customer Stories. URL: https://www.pingidentity.com/en/customer-stories.html
+
+(visited on 09/24/2024).
+
+[12]
+Get to know Azure. URL: https://azure.microsoft.com/en-us/explore/.
+
+[13]
+How Does Single Sign-On Work? URL: https://www.onelogin.com/learn/how-
+
+single-sign-on-works (visited on 08/28/2024).
+
+[14]
+Identity and Access Management (IAM). URL: https : / / www . gartner . com / en /
+
+information-technology/glossary/identity-and-access-management-iam (visited
+
+on 08/28/2024).
+
+[15]
+Introduction. URL: https://docs.nestjs.com/.
+
+[16]
+Jostein Jensen. “Federated Identity Management Challenges”. In: 2012 Seventh
+
+International Conference on Availability, Reliability and Security. 2012.
+
+[17]
+Busra OZDENIZCI KOSE et al. “TrustedID: An Identity Management System based
+
+on OpenID Connect Protocol”. In: 2020 4th International Symposium on Multidisci-
+
+plinary Studies and Innovative Technologies (ISMSIT). 2020.
+
+=== PDF-PAGE-77 | LABEL:67 ===
+67
+
+[18]
+Bruno Krebs. The OpenID Connect Handbook. URL: https://assets.ctfassets.net/
+
+2ntc334xpx65/7pXoFWwEciDBmxEklweBKL/2621fe2b79c932fcddecb711bd6679fd/
+
+the-openid-connect-handbook-1_1.pdf (visited on 08/30/2024).
+
+[19]
+Kari Lukka. “The Constructive Research Approach”. In: Jan. 2003, pp. 83–101.
+
+[20]
+Christian Mainka et al. “SoK: Single Sign-On Security — An Evaluation of OpenID
+
+Connect”. In: 2017 IEEE European Symposium on Security and Privacy (EuroSP).
+
+2017, pp. 251–266. DOI: 10.1109/EuroSP.2017.32.
+
+[21]
+Management API Access Tokens. URL: https://auth0.com/docs/secure/tokens/
+
+access- tokens/management- api- access- tokens#get- management- api- tokens
+
+(visited on 09/24/2024).
+
+[22]
+Rahul Gaikwad Manav A. Thakur. “User Identity and Access Management trends
+
+in IT infrastructure- an overview”. In: 2015 International Conference on Pervasive
+
+Computing (ICPC). 2015.
+
+[23]
+next-auth. URL: https://authjs.dev/reference/nextjs/react.
+
+[24]
+one-time password. URL: https://www.techtarget.com/searchsecurity/definition/
+
+one-time-password-OTP (visited on 09/24/2024).
+
+[25]
+OpenID Connect (OIDC). URL: https://www.pingidentity.com/en/resources/identity-
+
+fundamentals / centralized - identity - management / authentication - authorization -
+
+standards/openid-connect.html (visited on 08/30/2024).
+
+[26]
+Adekunle Oyegoke. “The constructive research approach in project management
+
+research”. In: International Journal of Managing Projects in Business (2008).
+
+[27]
+M.S Saravanan and Neelima Gogineni. “A New Framework for Microservices with
+
+Single Sign-On, Security Assertion Markup Language and OpenID Connect”. In:
+
+2024 3rd International Conference on Sentiment Analysis and Deep Learning (IC-
+
+SADL). 2024.
+
+[28]
+Session token. URL: https://nordvpn.com/cybersecurity/glossary/session-token/
+
+?srsltid=AfmBOoqcZfEaotyLt6HYG5E4aXnuh_5MUi_u16R8mCYvJPhJURKbDEar
+
+(visited on 08/28/2024).
+
+[29]
+single sign-on (SSO). URL: https://www.techtarget.com/searchsecurity/definition/
+
+single-sign-on (visited on 08/28/2024).
+
+[30]
+The Developer-First Identity Platform – Auth0’s Story and Future. May 21, 2019.
+
+URL: https://auth0.com/blog/the-developer-first-identity-platform-auth0-story-and-
+
+future/ (visited on 09/24/2024).
+
+[31]
+The OAuth 1.0 Protocol. URL: https://datatracker.ietf.org/doc/html/rfc5849 (visited
+
+on 08/30/2024).
+
+[32]
+The OAuth 2.0 Authorization Framework. Oct. 2012. URL: https://datatracker.ietf.
+
+org/doc/html/rfc6749 (visited on 08/30/2024).
+
+[33]
+The React Framework for the Web. URL: https://nextjs.org/.
+
+[34]
+User Profiles. URL: https://auth0.com/docs/manage-users/user-accounts/user-
+
+profiles (visited on 09/24/2024).
+
+=== PDF-PAGE-78 | LABEL:68 ===
+68
+
+[35]
+What is an identity provider (IdP)? URL: https : / / www. cloudflare. com / learning /
+
+access-management/what-is-an-identity-provider/ (visited on 04/22/2025).
+
+[36]
+What is CIAM? URL: https://www.microsoft.com/en-us/security/business/security-
+
+101/what-is-ciam (visited on 02/28/2025).
+
+[37]
+What is identity and access management (IAM)? URL: https://www.microsoft.com/
+
+en-us/security/business/security-101/what-is-identity-access-management-iam
+
+(visited on 02/28/2025).
+
+[38]
+What is OAuth 2.0? URL: https://auth0.com/intro-to-iam/what-is-oauth-2 (visited
+
+on 08/30/2024).
+
+[39]
+What is SAML and How Does it Work? June 9, 2022. URL: https://www.varonis.
+
+com/blog/what-is-saml (visited on 08/28/2024).
+
+[40]
+What is SAML? | How SAML authentication works. URL: https://www.cloudflare.
+
+com/learning/access-management/what-is-saml/ (visited on 08/28/2024).
+
+[41]
+What is Social Login and How Does it Work? May 24, 2023. URL: https://www.
+
+descope.com/learn/post/social-login (visited on 08/28/2024).
+
+[42]
+What is user acceptance testing (UAT)? URL: https : / / www . techtarget . com /
+
+searchsoftwarequality/definition/user- acceptance- testing- UAT#:~:text=User%
+
+20acceptance % 20testing % 20(UAT ) %2C , world % 20by % 20its % 20intended %
+
+20audience. (visited on 03/25/2025).

@@ -1,5 +1,5 @@
 % preamble/headings.tex
-% Configures language via babel and three heading levels (1., 1.1, 1.1.1) in
+% Configures language via babel and three heading levels (1, 1.1, 1.1.1) in
 % Arial 12 pt bold, with numbering and TOC depth set to 3.
 % Implements: Language option, heading levels, sizes, numbering depth, TOC depth.
 
@@ -9,10 +9,10 @@
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{3}
 
-% All three heading levels: 12 pt bold. Level 1 prints a trailing dot (1.).
+% All three heading levels: 12 pt bold. Level 1 prints no trailing dot (1, 1.1, 1.1.1).
 \titleformat{\section}
   {\normalfont\fontsize{12pt}{14.4pt}\selectfont\bfseries}
-  {\thesection.}
+  {\thesection}
   {0.6em}
   {}
 

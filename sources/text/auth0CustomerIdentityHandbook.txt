@@ -1,0 +1,810 @@
+# Source: auth0CustomerIdentityHandbook
+
+=== PDF-PAGE-1 | LABEL:NONE ===
+Whitepaper
+
+## Customer Identity Handbook:
+
+## A Guide for Product & Engineering Leadership
+
+=== PDF-PAGE-2 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+2
+
+## Contents
+
+## Section 1
+
+- 5 Understanding the fundamentals: Building blocks for a secure and seamless user experience
+
+## Section 2
+
+- 9 Modern table stakes: Single Sign-On (SSO) and Multi-Factor Authentication (MFA)
+
+## Section 3
+
+- 11 Storing and managing identities: Identity providers (IdPs)
+
+## Section 4
+
+- 15 Crafting user-centric and scalable products: Key considerations for product leaders
+
+## Section 5
+
+- 18 Securing AI functionality
+
+## Section 6
+
+- 19 Building secure and extensible systems: Essential elements for engineering leaders
+
+## Section 7
+
+- 21 Simplifying integrations through extensibility
+
+## Section 8
+
+- 23 Preventing fraudulent registrations
+
+## Conclusion
+
+=== PDF-PAGE-3 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+3
+
+## Introduction: The strategic imperative of modern customer identity
+
+Customer identity, also known as Customer Identity and Access Management (CIAM), integrates across an organization's wider technology stack to establish a single, authoritative record of each customer's identity. By doing so, it enables convenient, private, and more secure customer experiences while also contributing to compliance and serving as the foundation of customercentric analytics.
+
+Whether you're building a consumer-facing app or a multi-tenant B2B SaaS platform, customer identity plays a central role in product success:
+
+- For consumer apps, identity drives frictionless sign-ups, personalization, and trust.
+- In SaaS environments, it underpins secure collaboration, fine-grained access control, API security, and enterprise-grade scalability.
+- In both, identity is increasingly critical as products integrate AI-powered features - from personalized assistants to autonomous AI agents acting on behalf of users.
+
+(!result ll !result.allowed) { return res.status(403) .send({ code: 'missing_permis Not allowed to access object ${:
+
+However, when IT and development professionals approach CIAM, they may focus primarily on credential management, login boxes, and APIs - important elements, but only the tip of the identity iceberg.
+
+This limited perspective has led many development teams to drastically underestimate the time, effort, and expertise needed to build a real world-ready customer identity implementation.
+
+To help devs learn about customer identity and integrate it into their apps and with ancillary business systems, Auth0 has - since our inception - put great effort into creating developer-oriented resources, including detailed handbooks, online playgrounds, extensive code samples, SDKs, and so on.
+
+=== PDF-PAGE-4 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+4
+
+In that same spirit, this guide has two main objectives:
+
+- To help get everyone within your product and development ranks on the same page, with respect to customer identity 1
+- To guide those same team members towards some of the most-consumed customer identity resources in our library (i.e., the pieces that have withstood the test of time with the dev community) 2
+
+We'll start with a broad overview of customer identity fundamentals, including core functions and the underlying protocols that make them possible.
+
+Next, we look at how identity helps to craft user-centric and scalable products.
+
+Then, we explore engineering considerations, including security and extensibility.
+
+Throughout, we'll highlight relevant resources that will allow interested readers - primarily developers and engineers - to truly dive into the details.
+
+Let's get started!
+
+## Why customer identity?
+
+This guide presumes that you already know why you need some sort of customer identity solution.
+
+However, if you've come here with that question still open, the answer is that a strong customer identity capability can simultaneously:
+
+- Increase revenue
+- Cut costs, increase efficiencies, and shorten time-to-market (TTM)
+- Strengthen security and governance
+
+To learn more, we invite you to take a side quest through Why Customer Identity?
+
+=== PDF-PAGE-5 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+5
+
+## Understanding the fundamentals: Building blocks for a secure and seamless user experience
+
+No informed examination of customer identity is possible without a baseline understanding of some fundamental components and concepts. This section outlines the essential concepts and technical underpinnings required to build more secure, scalable, and user-friendly digital products:
+
+- Digital identities and their role in user context
+- Three core functions of customer identity
+- Key features that have become common requirements
+- Types of identity providers
+- The standards and protocols that make modern-day customer identity possible
+
+## The foundation: Digital identities
+
+A digital identity is the set of attributes that define a particular user in the context of a function delivered by a particular application (whether through an app or a web service).
+
+In most cases, the digital identity consists of a username or other identifier (e.g., email address, government-issued identification number, etc.) and a collection of related information (e.g., shipping address, payment details, account preferences, etc.).
+
+=== PDF-PAGE-6 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+6
+
+Core customer identity functions: Authentication, authorization, and identity management In identity terms, the minimum functions of an effective CIAM implementation are:
+
+- Authentication
+- Authorization and access control
+- Identity management (including user registration/account creation)
+
+Collectively, these functions allow organizations - whether that's you or your customers - manage user journeys like signup and login, add basic identity protection, and support compliance needs.
+
+## Authentication
+
+Authentication deals with verifying user identity. Essentially, the authentication step attempts to establish with an appropriate degree of confidence that the users logging into accounts are who they say they are, using one or more factors (e.g., passwords, biometrics) to do so.
+
+A good authentication system adds more friction for malicious actors and a "Goldilocks" amount for genuine users (a little bit of friction in the right place at the right time can help to build trust).
+
+However, the real world frequently imposes tradeoffs between friction and convenience. As a result, app providers often need to consider offering a wide range of authentication methods, including:
+
+- The familiar (albeit risky) username-and-password credential pair
+- Passwordless options (e.g., social email, magic link, biometrics, and SMS)
+- Passkeys
+
+These methods, and others, may also be used in combination to strengthen security via multi-factor authentication (MFA, which we'll examine in a moment).
+
+=== PDF-PAGE-7 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+7
+
+## Authorization and access control
+
+Authorization deals with ensuring that users have appropriate access to privileges, resources, features, etc., within an application.
+
+Once a user is authenticated, they are given certain permissions for what they can do. For example, in a payroll application an accountant is able to process payroll and see details for all of the employees, while an individual employee is restricted such that they can only see and update their own details.
+
+Authorization and access control work hand in hand, but are subtly different: authorization involves defining a policy, whereas access control puts the policies to work. Admittedly, as both authorization policies and access controls have evolved, the line distinguishing the two terms has blurred - but the subtle differences are nevertheless something to be aware of whenever either term is encountered.
+
+It's also worth noting that:
+
+- Authorization isn't only about human users: Systems must also authorize non-human identities (NHIs) including services, APIs, devices, and - increasingly - AI agents that take action on behalf of users or systems.
+- Access controls can be enforced without direct user authentication: For example, access may be granted or withheld based on device posture, network location, certificate trust, or other contextual signals.
+- Both authorization and access control have tremendous importance for AI applications: Omissions or oversights can result in AI agents having access to the wrong data, with the ability to perform sensitive actions beyond their intended purpose. Should an attacker find a way to take control, the potential for abuse is immense. Setting aside outright abuse, lax controls may also run afoul of regulations and other compliance obligations.
+
+The table below summarizes the four major access control methods, presented in the order in which they were developed.
+
+| Role-Based Access Control (RBAC)          | In RBAC, permissions are assigned to users based on their role in a system or organization.                                                                                                                                                                                                                                                                            |
+|-------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Attribute-Based Access Control (ABAC)     | In ABAC, permissions are granted based on a set of attributes that a user or resource possesses (e.g., department, location, seniority, work duties).                                                                                                                                                                                                                  |
+| Policy-Based Access Control (PBAC)        | PBAC is the ability to manage authorization policies in a centralized way that's external to the application code. PBAC is an extension of ABAC where additional dimensions (policies) can be created on top of attributes and roles.                                                                                                                                  |
+| Relationship-Based Access Control (ReBAC) | ReBAC enables user access rules to be conditional on relations that a given user has with a given object and that object's relationship with other objects. In practice, ReBAC enables the implementation of the extremely fine-grained authorization policies - hence the term fine-grained authorization (FGA) - that today's highly collaborative SaaS apps demand. |
+
+=== PDF-PAGE-8 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+8
+
+## Identity management
+
+Identity management is concerned with tracking and maintaining key details across a user's lifecycle within an application. This includes:
+
+- Creating, updating, and deleting users
+- Managing user attributes
+- Controlling access to features, content, and services as those users evolve
+
+In consumer applications, identity management enables fluid onboarding, progressive profiling, and real-time personalization - often across multiple devices and channels. For example, a customer may begin using an app anonymously, later create an account to unlock features, and eventually upgrade to a premium tier.
+
+In B2B SaaS environments, identity management becomes even more complex. Products must support multitenant access, user roles within organizations, delegated administration, and dynamic permissioning based on account type, usage tier, or integrations. Users may need to switch between teams, manage multiple identities, or act on behalf of others - all within the same session or workspace.
+
+In both contexts, a modern identity layer needs to do more than just store user records. It must orchestrate identityrelated logic in real time, support extensible profile models, and help ensure scalable, more secure handling of user attributes across APIs, devices, and AI-powered workflows.
+
+=== PDF-PAGE-9 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+9
+
+## Modern table stakes: Single Sign-On (SSO) and Multi-Factor Authentication (MFA)
+
+Whether you're building a B2B SaaS platform or a high-traffic consumer app, seamless and more secure authentication is now a baseline expectation - not a differentiator.
+
+That means features like Single Sign-On (SSO) and Multi-Factor Authentication (MFA) are no longer optional, but foundational to earning user trust, protecting sensitive data, and enabling consistent experiences across devices and services.
+
+## Single Sign-On (SSO)
+
+Single Sign-On allows users to use the same set of credentials for multiple applications, thereby avoiding the need for a user to interactively authenticate within each app.
+
+You have likely come across SSO before, even if you didn't recognize it for what it was. Take Google, for example:
+
+- Upon logging in to one Google service, such as Gmail, you are automatically authenticated to YouTube, AdSense, Google Analytics, and other Google apps.
+- Likewise, if you log out of your Gmail or other Google apps, you are automatically logged out of all the apps.
+
+Because it simplifies administration, strengthens security, and creates a more convenient and productive work experience, SSO is becoming ubiquitous in IT environments where employees access numerous apps and services on a daily basis.
+
+The consumer version of SSO is Social Login. This allows a user to sign up and log in to a service by authenticating with another one - like Google, Facebook, GitHub, and so on. For the user, the primary benefit of this approach is convenience; for apps offering Social Login as an authentication option, benefits include a lower-friction signup experience, reduced risk, and access to user data shared by the sign-in partner.
+
+Not only is SSO via Social Login convenient, it is also more secure. By using Social Login, the risk of password reuse and credential theft is severely minimized.
+
+## A guided tour of all things SSO
+
+Single Sign-On sounds simple…until you're deep in SAML configs and OIDC flows. Intended for developers, Auth0's guide to Single Sign-On (SSO) walks you through what actually works, where to start, and how to make the right architecture calls.
+
+## Download it to learn:
+
+- How SSO actually works (without the buzzwords)
+- Which protocols matter: SAML, OIDC, WS-Fed, LDAP
+- Where to start and how to integrate with Auth0
+- Whether to build, buy, or blend - and how not to regret the decision
+
+=== PDF-PAGE-10 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+10
+
+## Multi-Factor Authentication (MFA)
+
+There are three different types of factor that can be used to authenticate a user's identity:
+
+- Something they know, like a password or the answer to a security question
+- Something they have, such as proof of possession of a verified device
+- Something they are, as in biometric identifiers (e.g., fingerprint, face)
+
+Authentication security can be strengthened through multi-factor authentication, which requires a user to provide not just two or more factors, but two or more types of factor.
+
+Secondary factors (i.e., in addition to the username-and-password credential pair) include:
+
+- SMS codes
+- Authenticator app codes
+- Push notifications
+- Key-based authentication
+
+MFA's importance increases by the day - both for organizations and for security-conscious consumers - as threat actors have become adept at acquiring shared secrets through phishing and infostealer malware.
+
+More accurately, strong MFA's importance increases by the day, as threat actors have developed ways to bypass weaker, legacy methods (especially SMS codes).
+
+The rather obvious dual-edged sword of MFA is that introducing more friction into the authentication process to safeguard against threat actors also introduces more friction into the authentication process for genuine users. Especially in consumer applications, this can present a thorny tradeoff, which led to the development of adaptive MFA - an approach that uses risk signals to determine when an MFA challenge should be issued.
+
+Moreover, the advent of passkeys largely negates this tension, as passkeys provide phishing-resistant authentication by combining a possession factor with a knowledge or inherence factor in a single, convenient method. While there remains active debate among identity pedants and technorati about whether or not passkeys truly qualify as MFA in the strictest possible definition, it's widely accepted that passkeys provide vastly superior security in comparison to passwords, in much the same form factor.
+
+=== PDF-PAGE-11 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+11
+
+## Storing and managing identities: Identity providers (IdPs)
+
+Identity providers (IdPs) are concerned with actually storing and managing user identities. In this section, we'll quickly cover the different flavors of IdP with which your apps will need to interact (e.g., for SSO, identity management, etc.).
+
+## Local database
+
+A common way of managing identity is through a local database that stores users and their roles. Organizations requiring full control over their data will often opt for this option.
+
+Traditionally, users typically log in to the database via username and password authentication - although organizations are gradually implementing stronger authentication and other enhanced security measures.
+
+## Microsoft: Active Directory, ADFS, Entra
+
+Microsoft is no stranger to federated identity and has a long history of offering various products and solutions for managing user identity.
+
+Active Directory is one of the most popular identity providers in the Microsoft enterprise space. Active Directory worked with Windows Server technologies to provide Single Sign-On functionality to not just web applications but the entire Windows ecosystem.
+
+In recent years, Microsoft has begun offering their various online services like Microsoft Entra (formerly known as Microsoft Azure Active Directory or Azure AD), extending their identity provider functionality into the cloud.
+
+## Social providers
+
+Social providers can often make for great IdPs, with companies like Facebook and Google typically making use of the OpenID Connect (OIDC) authentication protocol to manage user identity.
+
+A significant benefit of using a large social provider as an IdP is that these organizations generally have some of the best account takeover (ATO) defenses in the world; however, smaller social providers may lack such stringent controls.
+
+Moreover, relying upon social providers as your IdP is not without risk. Social providers essentially have all the control and can revoke access, change their API, or even decide to stop providing identity services altogether, with little warning.
+
+## Cloud identity providers
+
+Cloud IdPs, such as Auth0, manage user identities and access to cloud-based resources and applications. It's fair to think of these services as intermediaries that offer capabilities to talk to pretty much any application that supports the protocols you support (e.g., OAuth 2.0, OIDC, SAML, WS-Fed).
+
+The idea is that you simply integrate your application with the cloud IdP, which behaves as a 'super' authorization server - from that point on, the cloud IdP can take over the authentication function.
+
+Modern cloud IdPs often allow organizations to embed custom logic directly into the authentication flow, giving development teams the flexibility to align authentication with broader operational processes. For example, enforcing enterprise access policies, logging compliance-related events, or capturing user context for personalization and analytics - all at the point of login.
+
+=== PDF-PAGE-12 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+12
+
+## Making it all happen: Specifications, standards, and protocols
+
+Modern identity functions, including interoperability between different systems and services, depend upon a large and continually evolving set of specifications, standards, and protocols.
+
+However, it's vital to understand that the mere existence of these isn't enough to ensure interoperability (or, for that matter, security). There are two main reasons why this is the case:
+
+- These specifications, standards, and protocols often enable a wide range of capabilities. In many cases, these capabilities extend beyond the minimum requirements for identity management and sometimes also include features that are not relevant in particular identity contexts (e.g., in an enterprise environment versus a consumer application).
+- Many of the specifications are frameworks that contain optionality to the degree that two independent implementations are not guaranteed to be interoperable without further coordination.
+
+What this means for your developers is that simply reading and understanding the docs - and even implementing things in a manner consistent with their interpretation of those docs - can only get your app so far.
+
+Below, let's briefly summarize the most common specifications, standards, and protocols that are critical to identity:
+
+OAuth 2.0 and OpenID Connect (OIDC)
+
+JSON Web Token (JWT)
+
+Security Assertion Markup Language (SAML)
+
+The OAuth 2.0 family of specifications serves as the basis of OpenID Connect (OIDC), enabling delegation functions to help access third-party APIs. While OAuth 2.0 is concerned with resource access and sharing, OIDC is all about user authentication. Typically used by social identity providers, OIDC handles authentication via JSON Web Tokens (JWTs) delivered via the OAuth 2.0 protocol.
+
+A JSON Web Token (JWT) is an open, industry-standard token format used for securely transmitting information between parties. It is commonly used in modern applications for authentication, authorization, and information exchange, especially in distributed systems such as microservices and cloud-based environments.
+
+The Security Assertion Markup Language (SAML) is one of the most widely used protocols within SSO implementations.
+
+SAML dates back to 2001, with the last major revision to SAML 2.0 being released in 2005. For a long time, it was the de facto protocol for implementing SSO, although now - despite still being in widespread use - it's reaching legacy status.
+
+=== PDF-PAGE-13 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+13
+
+WS-Federation (WS-Fed)
+
+System for Cross-domain Identity Management (SCIM)
+
+## Lightweight Directory Access Protocol (LDAP)
+
+## WebAuthn and FIDO2
+
+WS-Federation (WS-Fed) is another protocol commonly used in SSO implementations. For the most part, it is very similar to SAML.
+
+The System for Cross-domain Identity Management (SCIM) is designed to enable user provisioning, providing a schema and protocol for managing users and other resources within an organization. However, like many specifications, SCIM is extremely feature-rich and flexible - in practice, these characteristics can result in highly bespoke implementations with limited interoperability.
+
+The Lightweight Directory Access Protocol (LDAP) is an application protocol, used for accessing and maintaining distributed directory information services over an IP network. LDAP works by enabling access to an existing directory of users. It is the basis of Microsoft's Active Directory and allows administrators to have a centralized location for user Identity.
+
+The Web Authentication API (WebAuthn) and FIDO2 are closely related technologies that play crucial roles in the movement toward secure and passwordless web authentication. WebAuthn is a web standard published by the World Wide Web Consortium (W3C) that specifies how web applications can integrate client-side authenticators. It allows users to log in to Internet accounts using their preferred devices (e.g., security keys, mobile phones, or biometrics) without needing a password.
+
+Passkeys are built on top of WebAuthn, but prior to passkeys WebAuthn enabled key-based authentication with authenticators such as Yubikeys, either as primary or secondary authentication factors.
+
+FIDO2 is the overarching standard that includes WebAuthn as one of its core components.
+
+=== PDF-PAGE-14 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+14
+
+## Get hands-on with OAuth 2.0 and OIDC
+
+OAuth 2.0 and OpenID Connect: The Professional Guide will help you to make sense of OAuth, OpenID Connect, and the many moving parts that come together to make authentication and delegated authorization happen.
+
+After reading this book, you will:
+
+- Understand the classic problems in authentication and delegated authorization
+- Know the modern tools that open protocols offer to solve those problems
+- Have a working knowledge of OAuth 2.0 and OpenID Connect
+
+…all of which will allow you to make informed design decisions - and even to know your way through troubleshooting and network traces.
+
+## A deep, deep, deep dive into JWT
+
+Ever wondered how JWT came to be and what problems it was designed to tackle?
+
+Are you curious about the plethora of algorithms available for signing and encrypting JWTs?
+
+Or are you simply interested in getting up-tospeed with JWTs as soon as possible so you can put them to work?
+
+Then our extraordinarily detailed JWT Handbook is for you!
+
+=== PDF-PAGE-15 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+15
+
+## Crafting user-centric and scalable products: Key considerations for product leaders
+
+At the risk of oversimplification, product leaders are concerned with (among other things) defining and bringing to market applications that:
+
+- Deliver great customer experiences
+- Support the company's strategic objectives
+
+In practice, and looking through a customer identity lens, meeting these objectives requires applications that:
+
+- Have high scalability and availability
+- Support user growth and retention by making it fast and easy for new users to sign up (or to be created) and for returning users to log in
+- Present a consistent and branded experience across different channels (e.g., mobile app, web app)
+- Enforce appropriate authorization and access controls
+- Enable personalization and user management
+- Can acquire a customer's consent to gather and use their data, and provide means by which to gather that data
+- Help secure any generative AI capabilities that exist within the app
+
+## Simplifying and securing authentication with SSO and passkeys
+
+Fast, frictionless, and more secure login is essential in consumer applications, and two proven ways to deliver such experiences are via Social Login and by supporting passkeys:
+
+- For consumers who use the option, Social Login is a trusted and convenient way to access their applications - making it a no-brainer feature to support.
+- Passkeys provide strong security against credential-based attacks, with less friction than traditional approaches to MFA.
+- For business customers, SSO is about as close as one can get to a required feature. Organizations love SSO because it can simultaneously provide a simple user and administration experience while also enforcing strong security measures that can be implemented across an entire organization.
+- Consistency is also an important part of delivering a good user experience, which itself can contribute to improved conversions. In this regard, familiar login flows and branding - both of which are enabled by Auth0's Universal Login - are vital elements.
+
+=== PDF-PAGE-16 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+16
+
+## Putting passkeys to work in your apps
+
+The passkeys handbook is crafted for a broad audience, ranging from curious users who wish to understand how passkeys enhance their online security to developers and software architects seeking to implement passkey technology in their applications.
+
+The book explores passkeys from multiple perspectives, covering topics including:
+
+- The why and what of passkeys
+- Using passkeys to help secure your account
+- The technicalities of passkeys
+- Integrating passkeys in your applications
+
+## Enforcing authorization and access controls
+
+Consumer and business applications must have some way of ensuring human users and NHIs - including the explosion of AI agents - can only access the information, features, privileges, to which they are entitled and can only perform approved actions.
+
+Increasingly, fine-grained authorization (FGA) is emerging as the preferred model, owing to its tremendous flexibility and ability to enable collaboration and sharing capabilities that are becoming commonplace within today's apps.
+
+The most effective way to enforce authorization and access controls for organizations is through SSO. Without it, things become very difficult for IT administrators, as different applications present different levels of granularity when it comes to user permissions.
+
+In an SSO environment, once a user is authenticated, the IdP can send the user's identity data and permissions to your application - simplifying management, reducing errors, and enabling detailed audits.
+
+=== PDF-PAGE-17 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+17
+
+## Get primed for FGA
+
+Designed for developers, architects, and security professionals, Fine-Grained Authorization: A technical primer offers the technical insights you need to implement FGA effectively, including:
+
+- The evolution of access control mechanisms
+- Technical comparisons of the dominant access control models
+- A thorough analysis of FGA solutions, with a focus on Auth0 FGA, OpenFGA, and Google's Zanzibar
+- Essential details on Auth0 FGA, including key concepts, configuration language, and a detailed implementation guide
+
+## Enabling personalization and user management
+
+An effective CIAM implementation creates a single customer identity layer that unifies multiple customer entry points, plus front- and back-end systems. In doing so, it enables you to effectively orchestrate the customer journey and make better strategic decisions that drive loyalty and additional revenue.
+
+Through a feature like Auth0's User Management and Identity orchestration via two-way integrations, CIAM can enable the execution of consistent, highly personalized customer experiences across all of your digital channels.
+
+## Collecting customer data while respecting privacy
+
+In the emerging privacy-conscious and user experience-oriented environment, two forms of customer data will become invaluable for marketers:
+
+- Zero-party data (ZPD) that customers willingly share, such as fields on a sign-up form, their shipping details, or an email survey they completed
+- First-party data (FPD) that customers generate as they interact with your site or application, including search history, analytics information, session metadata, and more
+
+CIAM is a uniquely valuable element within the collection of technologies powering your apps, as it provides behindthe-scenes capabilities, manages customer-facing interactions (including progressive profiling), and enables the compliant (i.e., with informed customer consent) acquisition and activation of ZPD and FPD.
+
+=== PDF-PAGE-18 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+18
+
+## Securing AI functionality
+
+AI systems and AI-powered applications are complex and exposed to different risks. Typically, a vulnerability in an AI system also affects the AI-powered applications that depend on it. There are a number of security challenges that everyone must be focused on when building AI agents:
+
+1. User authentication. The agent or app needs to know who the user is. For example, a chatbot might need to display a user's chat history or know the user's age and country of residence to customize replies. This requires some form of identification, which can be done with authentication.
+2. Calling APIs on behalf of users. AI agents connect to far more apps than a typical web application. As GenAI apps integrate with more products, calling APIs and storing them securely will be critical.
+3. Asynchronous workflows. AI agents may need to take more time to complete tasks or wait for complex conditions to be met. It might be minutes or hours, but it could also be days. Users won't wait that long. These cases will become mainstream and will be implemented as asynchronous workflows, with agents running in the background. For these scenarios, humans will act as supervisors, approving or rejecting actions when away from a chatbot.
+4. Authorization for Retrieval Augmented Generation (RAG). Almost all GenAI apps can feed information from multiple systems to AI models in order to implement RAG. To avoid sensitive information disclosure, all data fed to AI models to respond or act on behalf of a user must be data the user has permission to access.
+
+## Securing your AI agents
+
+AI agents aren't just chatting anymore - they're taking action across your stack by calling APIs, making decisions, and accessing sensitive data.
+
+However, most IAM systems weren't designed for non-human actors.
+
+## Securing AI Agents: The New Identity Challenge
+
+breaks down what GenAI changes about identity and what security, product, and development teams must rethink to stay secure. Download it to learn:
+
+- Where traditional identity frameworks fall short for GenAI
+- How to help secure agents before, during, and after login
+- Why human-in-the-loop approvals and FGA matter
+
+=== PDF-PAGE-19 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+19
+
+## Building secure and extensible systems: Essential elements for engineering leaders
+
+Engineering and development leaders are accountable for bringing product visions to life, through effective, efficient, and sustainable implementations.
+
+Practically, doing so involves looking beyond the visible and functional product elements to considerations including security and extensibility.
+
+## Implementing granular and flexible access controls
+
+The need for more granular and flexible access controls - without sacrificing security or compliance - is growing.
+
+However, building such functionality is easier said than done, as traditional methods for securing and managing access - including first-generation point solutions and in-application do-it-yourself (DIY) coding - simply don't fulfill modern authorization requirements for:
+
+- □ Low latency: Every millisecond you spend in authorization will impact your application's overall latency.
+- □ Availability and reliability: Authorization is mission critical and any downtime can disrupt user access in your application.
+- □ Scalability: Your authorization solution should be capable of supporting your organization as your user base grows - including the AI agents acting on behalf of users and systems - potentially even accommodating sudden and massive spikes.
+- □ Policy flexibility: Support for different kinds of policies like RBAC or ABAC give you the ability to choose the best policy for your app, and to update policies as your needs evolve.
+- □ Security and compliance: Authorization logic that is difficult to audit and manage leads to security and compliance risks. The goal should always be to reduce points of vulnerability, not add to them. This becomes even more critical as applications integrate AI agents.
+
+Designed by Auth0 and donated to the Cloud Native Computing Foundation (CNCF) - of which Auth0 is a key maintainer - OpenFGA is an open-source authorization solution that allows developers to build granular access control using an easy-to-read modeling language and friendly APIs.
+
+However, organizations that choose OpenFGA must also take on a long list of operational management responsibilities.
+
+In contrast, Auth0 FGA uses OpenFGA as the authorization engine, but takes care of the complexities of hosting, scaling, etc. - so your dev teams can focus on implementing authorization, rather than building and maintaining infrastructure.
+
+=== PDF-PAGE-20 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+20
+
+## FGA resources for developers
+
+We recommend that any developers looking to learn about implementing fine-grained authorization start by visiting our FGA Playground - an interactive environment that allows developers to get hands-on experience with Auth0 FGA.
+
+Additional resources include:
+
+- □ fga.dev, which is another go-to starting point for all things Auth0 FGA
+- □ Auth0 FGA documentation, which includes extensive code/syntax examples
+- □ Zanzibar Academy, which provides an assortment of resources explaining Google's Zanzibar - the ReBAC model underlying both Auth0 FGA and Open FGA
+
+=== PDF-PAGE-21 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+21
+
+## Simplifying integrations through extensibility
+
+While many fundamental CIAM use cases are common across all manner of organizations, there are two factors that also have to be considered:
+
+1. Every combination of technology stack, broader IT environment, and company priorities is different
+2. Practically every organization will have some unique needs that either extend beyond the customer identity fundamentals or at least require that the Identity stack transact with other systems
+
+For example, your system may need to:
+
+- Allow a customer to browse and add items to a cart using a standard login, but then prompt them for multi-factor authentication (MFA) prior to completing the purchase
+- Present Terms of Service (ToS) and capture consent during signup through integration with a consent management system
+- Present updated ToS, only as necessary, during a subsequent login
+- Exchange data with fraud management solutions to reduce exposure to banking and credit card fraud
+- Engage an identity proofing solution to verify a user's real-world identity
+
+Likewise, as an organization matures, its customer identity stack typically becomes integrated with a wider variety of more general business systems.
+
+Extensibility is the critical element that enables a CIAM solution to accommodate these factors, in pursuit of the higher-level organization goals.
+
+Building such capabilities (or even merely integrations) from scratch, even when leveraging open-source components, is yet another distraction for devs that results in yet more custom code to maintain in perpetuity.
+
+In contrast, an extensible out-of-the-box solution increases your adaptability - allowing you to implement specialized and even unforeseen use cases without heavily drawing upon your developer resources.
+
+For example, the best solutions offer a range of extensibility options, including:
+
+- No-code: plug-and-play, drag-and-drop, fill-inthe-blanks, and pre-written integrations that enable customization and integration without any need for code
+- Low-code: exert greater control and achieve greater flexibility through the use of code snippets, which developers can embrace immediately and which even non-coders can learn (especially with the right tutorials and other supports)
+- Pro-code: maximize extensibility with the ability to introduce complex customization into Identity flows
+
+=== PDF-PAGE-22 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+22
+
+## Out-of-the-box extensibility with Auth0
+
+Extensibility isn't an afterthought for Auth0 - it's a core capability, giving you the tools to customize your identity functions based on your needs:
+
+- Actions: Extend and customize identity flows with no-code, lowcode, and pro-code options - complete with debugging, logging, and version control.
+- Forms: No-code visual editor to build and customize forms.
+- Auth0 Marketplace: Quickly find and add low-maintenance Actions Integrations for your applications and APIs to easily extend your identity solution.
+
+Learn more in Customer Identity and the extensibility imperative
+
+## Safeguarding against attacks
+
+Securing customer identity should be a top-tier priority for any application or service provider, for the simple reason that people other than legitimate users want access to whatever's behind your login box - and these malicious actors are willing to invest considerable effort to get what they want.
+
+Auth0's Customer Identity Trends Report 2025 demonstrates that signup fraud, credential stuffing, and MFA abuse are all everyday threats that must be managed by practically every organization with an Internet-facing login box or API.
+
+These attacks have major consequences for the organizations being targeted, who incur costs to investigate and remediate abuse and who face severe regulatory penalties and reputational damage should a data breach occur.
+
+As cybercriminals direct more effort and expertise into getting past the login box - including by leveraging the same generative AI capabilities that are transforming society and business - protecting it requires ever-more layers of ever-more sophisticated defenses.
+
+Withstanding today's attacks requires:
+
+- □ Host, platform, and application-layer defenses to filter malicious entities before they can even access the login box or API
+- □ Login-layer defenses that prevent fraudulent signups and account takeovers
+- □ Post-login defenses to better secure sessions and manage access after a user has authenticated
+- □ Observability tools that allow you to see potential attacks and quickly respond to them in real time
+- □ Strong encryption, modern hashing algorithms, API security, robust data management and system access procedures - and much more behind-the-scenes infrastructure
+
+Simply keeping up with evolving threat actor tactics, techniques, and procedures (TTPs) is a huge effort. Developing the advanced security features needed to combat these threats is another matter entirely - one that's far beyond the resourcing of most organizations. In contrast, a modern customer identity solution like Auth0 - with an agile, secure-by-design, defense-indepth approach - can more effectively stop attacks, or at least dissuade threat actors by disrupting their
+
+business models.
+
+=== PDF-PAGE-23 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+23
+
+## Preventing fraudulent registrations
+
+The easiest way for a malicious user to access the privileges, services, and information behind the login box is to create puppet accounts under their control from day one.
+
+Especially when performed at scale, these fake signups can create significant problems and lead to unnecessary expenses. For example, fake users may:
+
+- Act as a foothold to be used later as aged accounts to bypass controls
+- Enumerate/discover existing user accounts
+- Consume rewards like signup bonuses
+- Be used to execute denial-of-service attacks by consuming resources and exceeding rate limits
+
+Additionally, entire conversion flows are often optimized based upon how users interact with the service.
+
+Fraudulent registrations pollute this data, complicating analysis and potentially leading to expensive cleanup projects.
+
+Your CIAM platform should provide you with an array of layered defensive capabilities to combat signup attacks, including:
+
+- Bot detection
+- CAPTCHA-based countermeasures
+- The ability to block abusive IPs and brute force attacks
+
+Plus, there are several signup attack-specific techniques that can be applied to reduce fraudulent registrations, including:
+
+- Pre-signup rules and actions (e.g., enforce a challenge, require more information) to further reduce the chances that a new user is illegitimate
+- Social Login to "outsource" prevention of fraudulent signups
+- Identity proofing when risk is perceived to be particularly high
+- Validating contact information (e.g., email address, phone number), for example through a one-time passcode or magic link
+
+But perhaps the most effective strategy is to encourage users to sign up using a passkey, as the cryptography behind them makes passkeys extraordinarily difficult to abuse as part of a signup attack. In fact, analysis of Auth0 platform telemetry shows attackers are not yet performing mass-scale attacks against passkey signup or login flows.
+
+=== PDF-PAGE-24 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+24
+
+## Securing authentication
+
+While fraudulent registrations are (at a minimum) an expensive nuisance, account takeovers (ATOs) pose a markedly greater threat to security and privacy:
+
+In a B2C context, attackers may gain access to resources (e.g., loyalty points), privileges (e.g., ability to make purchases, especially of products in limited supply), and valuable demographic and personally identifiable information (PII).
+
+In a B2B context, an attacker who successfully compromises a user account may use it to access highly sensitive data, resulting in a breach with severe regulatory and contractual penalties for the targeted organization.
+
+Although some ATO attempts target individuals, most employ brute-force login attack techniques against password-based authentication to compromise as many accounts as possible.
+
+Your CIAM platform should provide you with an array of defensive capabilities to combat login attacks. Again, layered solutions are most effective, and the more of these techniques you can implement, the safer your customers and your organization will be.
+
+- Require users to reset breached passwords.
+
+Presuming some form of breached password detection is available, customers whose credentials have been posted online should be forced to go through the password reset process. Note that this approach does not protect against dictionary attacks, but those can be dealt with using tighter brute-force thresholds.
+
+- Disable unneeded/unused features. Unused endpoints or functionality can unnecessarily broaden your attack surface and allow for attackers to bypass controls (e.g., bot protection); unless a feature is absolutely required for your use cases, we recommend disabling it to avoid abuse by threat actors.
+- Block logins in impossible travel scenarios. Block login attempts originating from a geolocation that would be impossible to reach within the time that has passed since the previous permitted login.
+- Require MFA for compromised accounts. This approach avoids unnecessary friction by reserving MFA for users whose accounts are known to be compromised.
+- Implement adaptive MFA. This approach avoids unnecessary friction by reserving MFA challenges for login attempts that exceed a predefined risk threshold.
+- Require strong, phishing-resistant MFA. When introducing MFA, prioritize authenticator apps and WebAuthn-based methods; if you've already supported MFA for a long while, make an effort to migrate existing users away from legacy approaches and in favor of stronger secondary factors.
+
+But perhaps the most effective defense against password-based ATOs is to move away from passwords altogether - a prospect that became much more realistic (especially in consumer markets) with the arrival of passkeys.
+
+=== PDF-PAGE-25 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+25
+
+## Conclusion
+
+As many developers and product owners have discovered, while identity can seem conceptually straightforward at first glance, the reality is that:
+
+- Getting identity right is extremely challenging. Even experienced engineering teams quickly recognize that there's much more to identity than credential pairs and login boxes; and
+- Identity is constantly changing. New standards get defined, bugs are discovered, customer expectations shift, and emerging technologies - like generative AI - introduce entirely new identity and authorization challenges. These variables, and others, mean that building your own solution becomes just the first step of an ongoing, extensive, distracting, and ultimately costly endeavor.
+
+Alternatively, integrating a ready-built solution…
+
+- Frees developers to focus on core product needs
+- Shortens time-to-market (TTM)
+- Enables you to keep pace with emerging threats, standards, and customer needs
+- Increases product agility and extensibility
+- Defends against identity attacks before, during, and after login
+- Supports regulatory and compliance alignment
+- Enables consistent, branded user experiences at scale
+- Positions you to pursue and win enterprise customers
+- Provides you with access to valuable developer resources and operational support
+- Delivers long-term cost efficiency - especially compared to DIY approaches
+
+## Ready to get started? Auth0 can help
+
+With 10+ years as a pioneer in the CIAM space, we've developed and leveraged cutting-edge technologies and architectures to create a modern solution with an impressive collection of features and functions, including:
+
+- Performance tiers to support varying needs, plus discounted (but still feature-rich) offerings
+- Customizable actions, and pre-built partner integrations
+- 60+ social and identity provider connections
+- Broad support for open standards: OIDC, SAML, FIDO, OAuth, and more
+- Multi-cloud encryption architecture and support for running on AWS and Azure - including public and private cloud options
+- Extensive support for compliance and regulatory requirements from HIPAA to PCI
+- Easily customizable and brandable sign-up and login interfaces and flows
+
+=== PDF-PAGE-26 | LABEL:NONE ===
+Customer Identity Handbook
+
+A Guide for Product & Engineering Leadership
+
+26
+
+Choosing Auth0 means your CIAM needs will be met today, tomorrow, and as far into the future as you can imagine - because we do the hard work of:
+
+- Keeping up with specifications and standards, which makes adding new interoperability and delivering the latest features, like passkeys, as simple as toggling a configuration variable
+- Setting the stage for compliance with new and evolving regulations, so you have one less thing to worry about
+- Researching threat actor tactics, techniques, and procedures (TTPs) and introducing the advance security features needed to combat these threats
+- Exploring how new technologies - including generative artificial intelligence (GenAI) - can be applied to customer identity
+
+All of this means two big things for you:
+
+- Your customer identity capabilities are always state-of-the-art
+- You can apply more of your organization's finite resources on your core value proposition
+
+## EXPLORE MORE DEVELOPER RESOURCES
+
+To learn how to implement authentication, authorization, and other identity functions in any of your apps using Auth0, please visit developer.auth0.com/resources.
+
+## Explore developer goals
+
+Learn how to integrate Auth0 with different frameworks and languages.
+
+Explore developer labs Follow fun and engaging exercises to learn how to use Auth0 beyond the basics.
+
+</>
+
+## Explore code samples
+
+See Auth0 in action with different languages and frameworks.
+
+## Build a custom code sample
+
+Use Auth0 to secure access to a full-stack application of your choice.
+
+=== PDF-PAGE-27 | LABEL:NONE ===
+Okta Inc. 100 First Street San Francisco, CA 94105 info@okta.com 1-888-722-7871
+
+These materials and any recommendations within are not legal, privacy, security, compliance, or business advice. These materials are intended for general informational purposes only and may not reflect the most current security, privacy, and legal developments nor all relevant issues. You are responsible for obtaining legal, security, privacy, compliance, or business advice from your own lawyer or other professional advisor and should not rely on the recommendations herein. Okta is not liable to you for any loss or damages that may result from your implementation of any recommendations in these materials. Okta makes no representations, warranties, or other assurances regarding the content of these materials.
