@@ -74,9 +74,9 @@ After every build, the logs are scanned for "No hyphenation patterns", which ind
   docs/
     REQUIREMENTS.md
     ASSUMPTIONS.md
-    HUMAN_CHECKLIST.md       % items only a human can confirm (section 9)
+    HUMAN_CHECKLIST.md       % items only a human can confirm (sections 5 and 9)
   Makefile
-  README.md
+  README.md                  % build instructions; "Preparing references.bib" rules (section 5)
   .gitignore                 % build/, auxiliary files
 ```
 
@@ -97,22 +97,27 @@ Each `.tex` file starts with a short comment stating what it does and which requ
 |---|---|
 | A4, margins 2 cm on all sides | `geometry`: `a4paper`, top/bottom/left/right = 2cm, default footer placement. |
 | Body Arial 11 pt, justified, hyphenation | `fontspec` with Arial as main and sans font; class option 11pt; default LaTeX justification and hyphenation. The font name is one macro in `config.tex`. If Arial is not installed, compilation stops with an error. |
-| Headings Arial 12 pt | All three levels 12 pt bold. |
+| Headings Arial 12 pt | All three levels 12 pt bold (bold is not an IU requirement; see "Choices not taken from IU's guidelines" below the table). |
 | Line spacing 1.5 | `setspace`, `\onehalfspacing`. Applies to body text and bibliography. |
 | Footnotes Arial 10 pt, justified | Footnote text set to 10 pt. **VERIFY** by logging the size (section 9). |
 | Paragraphs: 6 pt after, no first-line indent | `\parindent=0pt`, `\parskip=6pt`. |
 | No underlining, sparing italics | No underline macros. |
-| Three heading levels: `1.`, `1.1`, `1.1.1` | `\section`, `\subsection`, `\subsubsection`; `secnumdepth=3`, `tocdepth=3`. |
+| Three heading levels: `1`, `1.1`, `1.1.1` | `\section`, `\subsection`, `\subsubsection`; `secnumdepth=3`, `tocdepth=3`; no period after the main-heading number (see "Choices not taken from IU's guidelines" below the table). |
 | Only text-part chapters numbered | Text chapters are numbered. Lists, abbreviations, bibliography, list of appendices and appendices are unnumbered (`\section*` plus `\addcontentsline{toc}{section}{...}`) and appear in the table of contents. The title page and the table of contents themselves do not appear in it. |
 | Page numbers centred at the bottom | Default `plain` page style, no headers. |
 | Page numbering | The title page is page I and shows no number (`\thispagestyle{empty}`). Front matter uses `\pagenumbering{Roman}`: table of contents II, then III, IV, and so on. The text part starts with `\pagenumbering{arabic}` at 1. Arabic numbering continues through the bibliography, list of appendices and appendices. |
 | Component order | Title page; table of contents; list of figures/tables (optional); abbreviations (optional); text part (introduction, main part, conclusion); bibliography; list of appendices (optional); appendices (optional). |
-| Title page | Exactly these fields: title; type of thesis; course name; course of study; date; author's name; matriculation number; tutor's name. Values are placeholders in `config.tex` (for example `[Title of the essay]`). An empty `\extratitlepagefields` macro takes course-specific additions. |
+| Title page | At least these fields: title; type of thesis; course name; course of study; date; author's name; matriculation number; tutor's name. Values are placeholders in `config.tex` (for example `[Title of the essay]`). An empty `\extratitlepagefields` macro takes course-specific additions. |
 | Component titles | "Table of contents", "List of figures", "List of tables", "List of abbreviations", "Bibliography", "List of appendices", each defined once in `config.tex`. |
-| Figures and tables | Caption above, labelled `Fig. N Title` or `Tab. N Title` (`caption`: `name=Fig.` / `name=Tab.`, `labelsep=space`, `position=top`). A source line below reads `Source: ...` in 10 pt. Macros cover the IU wordings: own representation; adapted from; adapted (with changes) from; own representation based on; from (screenshot); generated using the prompt "..." by. Wordings that cite a source take a citation key and optional locator and print a short citation such as `Klein et al., 2020, p. 8`. Lists of figures and tables use the same labels. |
+| Figures and tables | Caption above, labelled `Fig. N Title` or `Tab. N Title` (`caption`: `name=Fig.` / `name=Tab.`, `labelsep=space`, `position=top`). A source line below reads `Source: ...` in 10 pt (the size is not an IU requirement; see "Choices not taken from IU's guidelines" below the table). Macros cover the IU wordings: own representation; adapted from; adapted (with changes) from; own representation based on; from (screenshot); generated using the prompt "..." by. Wordings that cite a source take a citation key and optional locator and print a short citation such as `Klein et al., 2020, p. 8`. Lists of figures and tables use the same labels. |
 | Long quotes (more than 40 words) | `quote` environment indented 1.27 cm on the left only, with no right indent and no quotation marks. |
 | Reference list | Alphabetical (biblatex-apa default sorting), left-aligned, hanging indent 1.27 cm, 1.5 spacing. |
 | Appendices | Headings of the form `Appendix A: Title`, unnumbered, each also listed in the "List of appendices". The list uses the standard `\@starttoc` and `\addcontentsline` mechanism with a custom `loa` list. |
+
+**Choices not taken from IU's guidelines.** `docs/ASSUMPTIONS.md` starts with these entries, each stating that IU does not specify the point:
+- Headings are bold. IU specifies only Arial 12 pt.
+- Source lines under figures and tables are 10 pt. IU gives no size.
+- Heading numbers render as `1`, `1.1`, `1.1.1`, with no period after the main-heading number. IU's research essay guidelines write the example as "1. Main heading", while IU's citation guidelines use "1 Introduction" for their own headings; the plain form was chosen by the user.
 
 ## 5. Bibliography configuration (`preamble/bibliography.tex`)
 
@@ -124,6 +129,13 @@ Each `.tex` file starts with a short comment stating what it does and which requ
 - Long URLs in justified text: biblatex's URL line-breaking penalties and `\emergencystretch`, where the installed biblatex version supports them. **VERIFY**.
 - The resource file is `\addbibresource{\bibresource}`. `config.tex` defines `\providecommand{\bibresource}{references.bib}`; the test document defines `\newcommand{\bibresource}{tests/test.bib}` before `\input{config}`.
 - `backmatter/bibliography.tex` calls `\printbibliography[heading=bibintoc, title={Bibliography}]` (unnumbered, listed in the table of contents).
+
+### Rules for `references.bib` entries (user-supplied data, not enforced by the template)
+
+IU's reference-list rules that depend on how entries are written, not on the template, are documented in `README.md` under "Preparing references.bib" and repeated as items in `docs/HUMAN_CHECKLIST.md`. The build does not check them.
+- DOI or URL: give the DOI when one exists. If there is none, give the URL only for publicly accessible sources. For a source that is not publicly accessible (for example behind a password-protected database or eBook platform) and has no DOI, omit the URL and cite as for the print version.
+- Dates: for books, chapters in edited volumes and journal articles, use the year of publication if different dates are encountered (an IU deviation from APA).
+- Personal communication (interviews, conversation notes, letters, emails, internal documents not available to the public) is cited in the text only. It gets no `.bib` entry and no reference-list entry. IU's rules for interview transcripts and consent are in the citation guidelines, section 2.2.4.
 
 ## 6. `config.tex`
 
@@ -137,7 +149,7 @@ Settable macros use `\providecommand` so the test document can set them before l
 - `01-introduction.tex` has four subsections: Rationale; Aim and research question; Delimitation and definitions; Structure of the essay.
 - `02-methodology.tex`, `03-main-chapter-a.tex` and `04-main-chapter-b.tex` carry generic names that are easy to rename. Chapter 3 contains one `\subsection` and one `\subsubsection` to show all three levels.
 - `05-conclusion.tex`.
-- Each file contains a heading, text in the form `[Placeholder: ...]`, and `%` comments with the IU guidance for that part (topic sentence, supporting points, transition; the conclusion introduces no new arguments). The comments give the page budget for a 12–15 page text part: introduction about 2.4–3 pages (20%), main body about 8.4–10.5 pages (70%), conclusion about 1.2–1.5 pages (10%).
+- Each file contains a heading, text in the form `[Placeholder: ...]`, and `%` comments with the IU guidance for that part (topic sentence, supporting points, transition; the conclusion introduces no new arguments). The comments state IU's proportions (around 20% introduction, 70% main body, 10% conclusion) and, for a 12–15 page text part, the resulting page budgets: introduction about 2.4–3 pages, main body about 8.4–10.5 pages, conclusion about 1.2–1.5 pages. The comments label the page figures as derived from IU's proportions and the 12–15 page length; IU states the percentages and the length, not the page figures.
 - Citations and figures appear only in the test document.
 
 ## 8. Build, checks, tests
@@ -191,6 +203,11 @@ Each check is reported as PASS, FAIL or NOT VERIFIED:
 
 Every NOT VERIFIED item is listed in `docs/HUMAN_CHECKLIST.md`, one line each, naming what to look at and where in the PDF.
 
+`docs/HUMAN_CHECKLIST.md` also always contains these fixed items, whatever the build results:
+- Bibliography data (section 5): each `references.bib` entry follows the DOI/URL rule and the year-of-publication rule, and personal communication has no entry.
+- Submission format: IU's guidelines refer to the myCampus Turnitin guidelines for submission. Those were not available when this brief was written, so whether a LaTeX-generated PDF is accepted is not confirmed; check them before submitting.
+- Anti-plagiarism pledge and affidavit: IU requires it to be submitted electronically via myCampus before the essay can be submitted.
+
 ## 10. Acceptance criteria and final report
 
 Each criterion is reported as PASS, FAIL or NOT VERIFIED:
@@ -202,6 +219,7 @@ Each criterion is reported as PASS, FAIL or NOT VERIFIED:
 - The table of contents lists everything except the title page and itself; unnumbered components carry no numbers; three heading levels render as `1`, `1.1`, `1.1.1`.
 - No retrieval dates in the reference list; the "von" prefix is sorted and cited as part of the surname; hanging indent 1.27 cm.
 - Only the packages in section 3 are used, and each addition has a stated reason.
+- `README.md`, `docs/ASSUMPTIONS.md` and `docs/HUMAN_CHECKLIST.md` contain the entries specified in sections 4, 5 and 9.
 
 The final report contains: (1) the file tree; (2) the acceptance table; (3) a table of every **VERIFY** item and every test item with expected versus observed output (observed output also in `tests/ACTUAL.md`); (4) every assumption (also in `docs/ASSUMPTIONS.md`); (5) everything that could not be verified, with the reason.
 
