@@ -884,7 +884,7 @@ constantly adapt and change their tactics in order to evade detection. This requ
 organizations to be agile and adaptable in their approach to identity detection and threat 
 response, and to be able to respond quickly to new and emerging threats.
 
-1
+Overall, identity detection and threat response is a critical aspect of ensuring the safety and security of individuals and organizations. By implementing effective strategies and technologies, organizations can identify and mitigate potential threats and protect against a range of malicious activities.¹
 
 1 https://chat.openai.com/chat
 
@@ -900,7 +900,7 @@ CHAPTER 2
 Introduction: 
 “The Human”
 
-1
+As a reader, you may have noticed that the entire previous introduction was enclosed in quotes. The mysterious footnote at the end should help clarify the purpose. The identity that created the introduction on ITDR¹ (Identity Threat Detection and Response) was actually not my penmanship, but rather generative artificial intelligence. This is the reality of the world we live in today.
 
 Machines can behave like humans, but humans have a challenging time behaving as 
 efficiently as machines. Some traits are still absolutely distinguishable between machine 
@@ -912,7 +912,7 @@ machine identity (at least not today). It should help you as we explore the diff
 between human identity management and machine personified identities, and why only 
 humans can truly experience the truth when an attack occurs.
 
-2
+For me, Morey J. Haber, as a human identity (and not John Titor² as a fictional identity), I have experienced failure. It can take a long time for someone to admit they failed at a task. In fact, many people never recognize their own failures and do not learn from their mistakes. For some, it is hard to publicly admit failures and even harder to learn what they may have done wrong to cause a failure. However, once you get through the guilt, anger, and insecurity, there may be a lesson that is too often overlooked. For fans of Jean-Luc Picard from Star Trek: The Next Generation, a timeless quote emerges from a conversation between him and the android, Data: “It is possible to commit
 
 1 www.microsoft.com/en-us/security/business/solutions/identity-threat-detection-
 response
@@ -921,6 +921,8 @@ response
 
 === PDF-PAGE-22 | LABEL:4 ===
 4
+
+no mistakes and still lose. That is not a weakness; that is life.” (Star Trek: The Next Generation (1989) Season 2, Episode 21). We see this all the time in medicine. Doctors follow time-tested medical protocols, and for unknown reasons, with everything else known to be right, the patient still experiences severe adverse effects or possibly even dies. The doctor did nothing wrong, but in the end, catastrophe still exists.
 
 As an executive team member, failure can have just as harsh an outcome—
 including job termination or even collapse of the business due to a simple phishing 
@@ -1102,34 +1104,33 @@ potentially in an unknown state.
 like root or administrator, is only using single-factor authentication 
 and not MFA.
 
+In later chapters, we will explore the Cyber Attack Chain in detail; however, as an introduction, an identity crisis can occur when poor hygiene for identities and accounts can lead to a successful security incident. This is reflective of how vulnerabilities, exploits, zero days, and unpatched assets led to exploitation of resources in years past.
+
 3-1
 
 Figure 3-1.  Initial steps for an identity-based attack that creates an identity crisis 
 compared to vulnerabilities and exploit
+
+For the more experienced security professionals that have read this far, you may be thinking this sounds kind of like ITDR (Identity Threat Detection and Response) to resolve an identity security crisis. Well, it kind of is. The difference is ITDR generally deals with the runtime of accounts and identities based on actual usage and potential abuse. An organization’s identity crisis can be solved by looking at the entire lifecycle of identity security at rest and during activity. That is the way to raise awareness and
 
 Chapter 3  An Identity Crisis
 
 === PDF-PAGE-27 | LABEL:10 ===
 10
 
-1
+solve the problem. Looking at identity security based on the implementation within an environment, how all the IAM tools are set up and configured, and how users and machine accounts interact with the setup is key to exposing the flaws. When that analysis is performed, security professionals can overcome their identity crisis within their organization. As I said in the beginning of this chapter, this takes a deep look into the business, and you may not like what you find. If ignored, and cybersecurity training is not enforced, threat actors can certainly use these vulnerabilities as attack vectors in the future. And recent cyberattacks against governments, financial organizations, and the gaming industry have proven that it only takes one compromised identity to potentially compromise the entire business.¹ Therefore, for the purpose of this book, we define identity security as the risk management for all of IAM, including solutions and workflows (fabric), while ITDR is only for the products and solutions themselves.
 
 For those readers looking to explore a sample of real-world identity attack vectors 
 that have led to significant breaches despite regulatory and compliance requirements 
 (covered in detail in Chapter 21), consider these recent events:
 
-•	
-2
+• Bangladesh² Bank Cyber Heist: Incident Analysis
 
-•	
-3
+• Microsoft³ Actions Following Attack by Nation State Actor Midnight Blizzard
 
-•
+• A ‘Worst Nightmare’ Cyberattack: The Untold Story of the SolarWinds⁴ Hack
 
-4
-
-•	
-5
+• BeyondTrust Discovers Breach of Okta⁵ Support Unit
 
 1 www.darkreading.com/application-security/okta-flaw-involved-mgm-resorts-breach-
 attackers-claim
@@ -1151,11 +1152,9 @@ Chapter 3  An Identity Crisis
 === PDF-PAGE-28 | LABEL:11 ===
 11
 
-•	
-6
+• 23andMe⁶ Claims it Wasn’t Breach Despite Stolen Data
 
-•	
-7
+• New Hampshire investigating fake Biden robocall⁷ meant to discourage voters
 
 6 https://tech.co/news/23andme-breach-stolen-data
 
@@ -1181,6 +1180,8 @@ all the way from antivirus to firewalls, you typically find dozens of vendors an
 that have been implemented throughout the organization. The average user or executive 
 is not even aware of most of their cybersecurity technology stack, even though they may 
 interact with them daily—from VPN clients to multifactor authentication.
+
+If we step back and try to group all these solutions at a macro level, we will find each one falls into one of three logical groups, regardless of whether they are on-premises or in the cloud. This is illustrated in Figure 4-1 as a Venn diagram, with identity being one of the core components for role-based access into assets based on privileges.
 
 4-1
 
@@ -1260,9 +1261,7 @@ Are the privileges appropriate?
 •	
 Was the access appropriate for the role of the identity?
 
-1
-
-2
+This leads us to the prioritization of the Seven Layers of Cybersecurity,¹ loosely derived from the OSI Model² for network communications that all organizations should appropriately plan for:
 
 1.	 Human Security: Securing the identity/account relationship
 
@@ -1429,10 +1428,9 @@ CHAPTER 5
 
 Identity Access Defined
 
-1
-2
+There are a myriad of frameworks to help you define, organize, implement, and improve security. Initiatives like the Control Objectives for Information and Related Technology (COBIT¹), the US National Institute of Standards and Technology (NIST²) Cyber Security Framework, and the International Standards Organization (ISO³) 27K provide a framework to guide security program thinking. They are considered frameworks because they provide extensive guidance on everything from funding to security incident response readiness.
 
-3
+Identity management is part of most, if not all, of the “official” security frameworks, often as a passing topic, but rarely as the focus for security. To simplify things for this publication, rather than choosing a single framework and pulling out identity, let us focus on a concept called “The Five A’s of Enterprise IAM.” Figure 5-1 shows an overview of this approach. It offers a basic definition and scope for how to envision identity management as a universal set of principles that apply to all frameworks and just about all enterprise scenarios. The five A’s cover authentication, authorization, administration, audit, and analytics. These are explained in detail in the following sections and form a coherent model for how identities should function in a business. Once you gain a mastery of the five A’s, you will be ready to deliver identity management operational controls in just about any scenario for virtually any type of organization or vertical. If done correctly, this will provide an effective approach to mitigating identity attack vectors.
 
 5-1
 
@@ -1812,6 +1810,8 @@ even though that is a part of their electronic persona. If anything, all enginee
 the same laptop image with installed tools, but not the same entitlements based on their 
 department and responsibilities.
 
+To better understand the difference between electronic and physical personas, consider Table 6-1 for a comparison using a criminal perspective. The table explains how physical crimes translate to electronic crimes and why mitigation steps are needed to prevent them.
+
 6-1
 
 Table 6-1.  Physical to electronic crime comparison
@@ -1923,7 +1923,7 @@ resources. For technology itself, accounts are a vehicle for authorizing their u
 operational parameters. Excessively provisioned privileges given to any type of account 
 will increase cyber risk and are the basis for a privileged attack vector.
 
-1
+When we consider accounts assigned to machine identities, we should always associate them with a human identity owner. That is, someone responsible for the care and feeding, maintenance, and lifecycle of the machine identity (non-silicon life form like a Horta¹). This will be discussed later in greater detail.
 
 Password
 
@@ -2023,12 +2023,14 @@ As we have defined, identities are typically associated one-to-one with users (p
 and their electronic designation with a username). Users can have multiple accounts, 
 credentials, and even personas, but they have only one identity.
 
+If a threat actor can insert themselves into that one-to-many identity account relationship, then we could have an incident. Therefore, the most effective strategy is to protect the relationship and eliminate single points of failure for any user. This means we need a method to link identities to the actual user (human) and all their associated accounts. The linkage for an identity should be a designator with little to no value
+
 Chapter 6  Understanding Enterprise Identity
 
 === PDF-PAGE-51 | LABEL:36 ===
 36
 
-2
+(possibly even a GUID²) and should not be linked to any other identification system, public or private. For example, an employee number that is unique to the company is a good designator (if properly constructed), but a Social Security number or passport number is not. Therefore, for a successful implementation of this relationship, consider the following:
 
 •	
 Identity designators for a person should never be used for 
@@ -2110,7 +2112,7 @@ Chapter 6  Understanding Enterprise Identity
 
 Figure 6-1.  Automated chatbot
 
-3
+If we consider that this type of application has an identity, its implementation should be governed by the following guidance (in addition to Isaac Asimov’s three laws of robotics³):
 
 •	
 Application identities should be assigned when the software 
@@ -2336,6 +2338,8 @@ administrator, or other high-level privileges could be leveraged against the ide
 compromise other associated accounts and services. This is a form of account-based 
 lateral movement by a threat actor leveraging one privileged account against another, 
 linked together by an identity.
+
+To reduce the likelihood and impact of attacks that look to abuse privileges or escalate privileges, we want to restrict the privileges to the lowest common denominator for every type of account. This concept is called least privilege management and should, whenever possible, be implemented on each account to avoid an attack from laterally moving back to the identity itself and, therefore, another account.
 
 6-2
 
@@ -2583,7 +2587,7 @@ Chapter 6  Understanding Enterprise Identity
 === PDF-PAGE-65 | LABEL:50 ===
 50
 
-4
+As an example, consider a cloud-based solution that stores biometric information for physical access, transactions, law enforcement, or background checks. Identities linked with biometrics warrant special consideration since you cannot change things like your fingerprints (unlike a password). If this data is stolen (and based on recent breaches, we have even seen completely insecure methods of doing so, like the OMB4 breach)⁴ from the cloud, portions of the attack vector may be completely out of your control to manage, irrespective of the threat actor’s attack vector. If successful, the threat actor has a method (biometrics) to authenticate an identity that can never be changed. They now have a way to always own your identity. This is another reason why protecting cloud accounts is paramount. It is the lowest hanging fruit for a threat actor to compromise, regardless of any management capabilities you can implement as security controls.
 
 Organizations that trust sensitive data and services in the cloud must be aware 
 of the additional risk, and the accounts that safeguard that information should be 
@@ -2592,10 +2596,7 @@ solution. If there is any laxity in procedures and policies for passwords, keys,
 and vulnerability management, the threats cannot be mitigated with traditional layered 
 security controls.
 
-5
-6
-7
-8
+For any cloud service that you trust with your crown jewels, ask about their security. Ask not only about the security for your access but also how they secure the access from their own employees. Certifications like SOC II/III⁵, SAS 70⁶, SSAE 17⁷, and ISAE 3402⁸ help validate their integrity and will provide assurances that the risk is minimal from both the providers and your cloud accounts, regardless of the attack vector. And remember, multifactor authentication is critical protection for every account in the cloud.
 
 Entitlements
 
@@ -2667,6 +2668,8 @@ few basic items, like automating a firewall or enabling a network adapter, it is
 complex in nature and has its complexity obfuscated for interactive simplicity.
 
 Roles
+
+Now it is time for a formal definition of roles since it has been touched on in various ways and linked to various concepts needed for a successful identity security strategy. There are several different approaches to enterprise roles, and for the purpose of this book, I will be describing and advocating for the adoption of a basic two-tier role model.
 
 6-3
 
@@ -2823,7 +2826,7 @@ diagram for security. Our implementations must start with strong protections and
 separation of duty for an identity based on accounts. If designators for our identities are 
 compromised, then the entire model for identity security can collapse.
 
-9
+A simple real-world example of this in the United States pertains to the one-to-one translation of an identity into a Social Security number (SSN). Social Security numbers are considered personally identifiable information⁹ (PII), are linked to a person’s name, and can be used in a wide variety of identity-based attacks. Opening a credit card or potentially tampering with someone’s mortgage or property title is possible if a threat actor knows the victim’s SSN. If the threat actors know other tidbits of information, like the victim’s address and date of birth, we can see large-scale identity-based attacks using concepts like synthetic identities. Therefore, keeping an SSN safe, secure, and secret is critical to protecting one’s identity. By simple deduction, any substantial PII in your identity security model that is compromised could lead to exposure for your employees and business.
 
 However, it’s important to point out that not all countries follow the same model, 
 just like many businesses use different identity security models. In many countries, the 
@@ -2856,6 +2859,8 @@ Today, Identity and Access Management (IAM) is a core discipline for managing se
 risks associated with identity accounts, privileges, and their usage in an everyday 
 context. The unique discipline of IAM plays a pivotal role in securing digital assets from 
 inappropriate usage and ensuring the data privacy for information in motion and at rest.
+
+IAM is a multifaceted discipline that encompasses a variety of terms, acronyms, best practices, architectures, and security considerations. This chapter will explore the intricacies of Identity and Access Management, including fundamental IAM concepts like governance, real-time access controls, and privilege management. It will explain the critical role these concepts play in bolstering identity security. In addition, emerging technologies like artificial intelligence (AI) and its influence on IAM will be discussed separately in Chapter 14 since, as of the writing of this book, no significant impacts have been realized from the adoption of this technology.
 
 7-1
 
@@ -3133,7 +3138,7 @@ CHAPTER 8
 Privileged Access 
 Management (PAM)
 
-1
+Privileged Access Management¹ (PAM) is a subdiscipline within the Identity and Access Management framework. PAM can be implemented and operate on its own, or it can be integrated into an organization’s Identity and Access Management (IAM) program.
 
 Organizations may choose to start with disciplines like Identity Governance and 
 Administration (IGA) or PAM; however, unifying both should be the ultimate goal as the 
@@ -3152,12 +3157,14 @@ administrative or root privileges as needed for completion of a task or mission,
 removing or eliminating privileges for common day-to-day operations. This forms the 
 basis of a least privilege account model.
 
+The resources under PAM management can include anything from an operating system to applications, databases, network devices, scripts, DevOps, IoT, OT, ICS, cloud resources, and so on. The implementation of PAM is performed using dedicated solutions, policies, and procedures that focus on managing privileges and all the locations where they may be present. IGA solutions interface with PAM by managing and
+
 1 www.beyondtrust.com/products
 
 === PDF-PAGE-80 | LABEL:66 ===
 66
 
-2
+certifying the identities associated with PAM accounts and credentials. The connection between IGA and PAM is typically based on a connector technology built into the IGA solution using standards like SCIM² (System for Cross-Domain Identity Management).
 
 PAM solutions provide organizations with the secure privileged access tools needed 
 to protect all assets. The traditional focus of PAM has been on protecting the critical 
@@ -3730,6 +3737,8 @@ profiles. The results are designed to be correlated with other
 security solutions to determine intent and potential indicators of 
 compromise.
 
+As PAM disciplines, all of these can be managed by an IGA solution that can standardize privileged account entitlements and provide certifications for who or what has privileged rights. PAM then provides the compliance reporting for the actual activity that has occurred and ensures the behavior was appropriate. The goal is to provide true visibility into what an identity is allowed to do and what activities their associated accounts actually performed, whether malicious or legitimate. Appropriate or inappropriate behavior ultimately helps reveal indicators of compromise based on privileged or identity-based attack vectors.
+
 8-2
 
 Chapter 8  Privileged Access Management (PAM)
@@ -3762,7 +3771,7 @@ and Response (ITDR)
 
 7
 
-1
+Identity Threat Detection and Response (ITDR—not to be confused with IT Disaster Recovery, which is the other ITDR) refers to the combination of security tools and processes required to adequately defend identity-based systems. It is a layer in our IAM model from Chapter 7, since every IAM solution needs to be protected per discipline and when integrated together. Gartner¹ defines ITDR as “a security discipline that encompasses threat intelligence, best practices, a knowledge base, tools, and processes to protect identity systems. It works by implementing detection mechanisms, investigating suspicious posture changes and activities, and responding to attacks to restore the integrity of the identity infrastructure.”
 
 Despite what some security vendors will tell you, ITDR is a discipline, not a product. 
 ITDR has emerged in recent years in response to the explosion of distributed identities 
@@ -3805,9 +3814,7 @@ lack of visibility and lack of unified telemetry many organizations experience w
 to cloud/multicloud and hybrid environments. Hopefully, you have seen this explained 
 in detail so far in this book.
 
-sponsored by the Identity Defined Security Alliance (IDSA)
-
-2
+Research sponsored by the Identity Defined Security Alliance (IDSA) found that 90%² of respondents had an identity-related incident within the past year and that 96% of respondents believed there were missed opportunities to prevent or minimize the business impact of the identity-related incident(s). Businesses recognize that identity-related breaches are indeed preventable, but that does not mean this is an easy task.
 
 The most pervasive factor preventing organizations from effective identity-related 
 risk mitigation is a lack of continuous visibility of identities across all systems, especially 
@@ -3835,7 +3842,7 @@ the environment, but which lack the depth of visibility into identities. They ar
 tracking auditable events. Attackers increasingly exploit this yawning gap between IAM 
 and security tools to create identity attack vectors.
 
-3
+This is where ITDR comes into play. By combining cyber threat intelligence³, detection, investigation, and response actions into a single security discipline, organizations are now much better poised to defend their identity infrastructure. Until recently, organizations tried to compensate for gaps in the visibility of identities—and the resulting increase of identity-based threats—by deploying endpoint security solutions focused on the detection of malicious code and activity. Regardless of the malware or exploit code used, identity compromise, lateral movement, and privilege escalation are at the heart of most attacks, as the attacker abuses the access and relationships between identities. These hidden and often unintended relationships between identities provide exploitable attack paths. Without complete visibility and understanding of identities, it is difficult to comprehend the privileged relationships between users and systems. This, in turn, makes it challenging to fully implement least privilege and just-in-time access models.
 
 Organizations grasp the need to identify, eliminate, and audit attack paths in their 
 dynamic, modern IT environments. These are all keys to reducing the attack surface, 
@@ -3890,12 +3897,14 @@ privilege escalation attempts, and entitlement exposure across all systems that 
 beyond authentication and authorization controls implemented by IGA, PAM, or access 
 management.
 
+By focusing on identity signals in real time and understanding the permissions, configurations, and connections between identities and accounts, ITDR can be proactive in reducing the attack surface while also detecting identity threats. This is not a new
+
 Chapter 9  Identity Threat Detection and Response (ITDR)
 
 === PDF-PAGE-98 | LABEL:85 ===
 85
 
-4
+concept; tools such as BloodHound⁴ already use graph theory to identify weaknesses in Active Directory (AD) configurations that could be exploited by an attacker. The information from this tool can be used to improve identity security by understanding the likely paths of lateral movement and privilege escalation, and shutting them down before a threat actor has the chance to gain a foothold in an environment.
 
 This same concept can be applied at scale beyond AD to understand where the 
 attack surface exists across all assets, resources, and systems. ITDR can illuminate 
@@ -4123,6 +4132,8 @@ behavior is an IoC.
 User behavior should be mapped back to entitlements or to identities 
 (bidirectional) to determine if behavior is inappropriate or never 
 seen before (an anomaly).
+
+Using identities as an indicator of compromise can be a complex undertaking. It may sound simple conceptionally, but account implementations within most organizations can complicate the process. A security team must be able to use an IGA solution to map all accounts to an identity so that any analysis creates a clear path to determining inappropriate behavior. If you consider the most common roles within an organization, then IoCs can be developed based on an identity’s persona and role.
 
 10-1
 
@@ -4361,6 +4372,8 @@ when presented together.
 •	
 Pets, colors, foods, or other important items to the individual.
 
+Repetitive guessing does not require automation. This method may be more labor-intensive and has mixed success rates. Password guessing attacks also tend to leave evidence in event logs and result in auto-locking of an account after “n” attempts. For a threat actor, getting detailed information of the intended target normally involves advanced surveillance or inside knowledge. For the average person, it may just be a game of trial and error. In addition, if the account holder does not follow best practices and reuses passwords between resources, then the risks of password guessing and lateral movement increase dramatically. Imagine a person that uses only one or two base passwords everywhere for all of their digital presence. Unfortunately, this happens all the time. The best IoC for password guessing is to determine weak passwords within an environment or using a service to determine if credentials are available for sale on the Dark Web and already compromised.
+
 10-1
 
 Chapter 10  Indicators of Compromise
@@ -4369,6 +4382,8 @@ Chapter 10  Indicators of Compromise
 94
 
 Figure 10-1.  Password guessing based on knowledge about the target user
+
+Shoulder Surfing: Shoulder surfing enables a threat actor to gain knowledge of credentials through observation. This includes observing passwords, pins, and swipe patterns as they are being entered. This includes even observing a pen scribbling a password on a sticky note. The concept is simple; a threat actor is watching physically, or with an electronic device like a camera, for passwords and reusing them for a later attack. This is why, when using an ATM, it is always recommended to shield the entry of your PIN on a keypad to avoid a threat actor from shoulder surfing your PIN. Shoulder surfing represents one of oldest identity attack vectors and one of the easiest for anyone to leverage. For a threat actor, all they need to do is find a way to watch someone entering their secrets (password, pin, etc.) on a data entry device.
 
 10-2
 
@@ -4426,6 +4441,8 @@ have exposed vast troves of password hashes, but without a basis in the encrypti
 algorithm, rainbow tables and similar techniques are nearly useless without some form 
 of seed information.
 
+Finally, the most common method to mitigate the threats of a dictionary attack is account lockout attempts. That is, after “n” times of wrong attempts, a user’s account is automatically locked for a period of time, manually unlocked by an authority like the help desk, or via an automated password reset solution. However, in many environments, especially for nonhuman accounts, account lockout attempts can have undesirable effects to business runtime. Therefore, this setting is sometimes disabled, and if login failures are not being monitored in event logs as an IoC, dictionary attacks are an effective attack vector for a threat actor. This is especially true if privileged accounts do not have the account lockout setting enabled as a mitigation strategy.
+
 10-3
 
 Figure 10-3.  A threat actor’s approach to a dictionary attack
@@ -4434,6 +4451,8 @@ Chapter 10  Indicators of Compromise
 
 === PDF-PAGE-110 | LABEL:97 ===
 97
+
+Brute Force: Brute force password attacks are the least efficient method for trying to hack a password. It is generally the last resort based on mathematics. By definition, brute force password attacks utilize a programmatic method to try all the possible combinations for a password. This method is quite efficient for passwords that are short in string (character) length and complexity, but can become infeasible even for the fastest modern systems, with a password of eight characters or more. Therefore, if a password only has alphabetical characters, all in capitals or all in lowercase (not mixed), it would take 267 (8,031,810,176) guesses (you have a better chance of winning the lottery!). This also assumes that the threat actor knows the length of the password. Other factors include numbers, case sensitivity, and other special characters in the localized language. The truth is a brute force attack with the proper parameters will always find the password. The problem is the time required may make the brute force test itself a moot point by the time it is done. And the time it takes to perform the attacks is not only based on the speed required to generate all the possible password permutations but also the challenge and response time of a failure on the target system. That last lag time is what really matters when trying to brute force a password, and similar to dictionary attacks, the IoC is looking for repetitive failed login attempts.
 
 10-4
 
@@ -4444,6 +4463,8 @@ Chapter 10  Indicators of Compromise
 
 === PDF-PAGE-111 | LABEL:98 ===
 98
+
+Pass-the-Hash: Pass-the-Hash (PtH) is a hacking technique that allows an attacker to authenticate to a resource by using the underlying New Technology LAN Manager (NTLM) hash of a user’s password, in lieu of using the account’s actual password. After a threat actor obtains a valid username and hash for the password using a variety of techniques like scraping a system’s active memory, they then can use the credentials to authenticate to a remote server or service using LM or NTLM authentication. The attack exploits an implementation weakness in the authentication protocol, where the password hash remains static for every session until the password itself is actually changed. PtH can be performed against almost any server or service accepting LM or NTLM authentication, regardless of whether the resource is using Windows, Unix, Linux, or any other operating system. To that end, modern systems can defend against this type of attack in a variety of ways, but based on the weakness itself, changing the password frequently (after every interactive session) is a good defense to keep the hash different between the sessions themselves. Password management solutions that can rotate passwords frequently or customize the security token are a good defense against this technique. Unfortunately, modern malware can contain techniques to scrape memory for hashes, making any active running user, application, service, or process a potential target. Once the hash is obtained, command and control or other automations allow for additional lateral movement or the exfiltration of data.
 
 10-5
 
@@ -4528,9 +4549,13 @@ emails for types of resources (banks, merchants, friends, and spam), and never u
 the same security questions will help keep a threat actor at bay from compromising your 
 personal systems based on security questions.
 
+Credential Stuffing: Credential stuffing is a type of automated hacking technique that utilizes stolen credentials comprised of lists of usernames (or email addresses) and the corresponding passwords (typically previously stolen from other data breaches) to gain unauthorized access into a system or resource. The technique generally involves large-scale automation to massively submit login requests directed against a web application and to capture successful login attempts for future exploitation. Credential stuffing attacks do not attempt to brute force or guess any passwords, the threat actor simply automates authentication based on previously discovered credentials using standard web automation tools. The result can be millions of attempts to determine where a user potentially reused their credentials on another website or application. Credential stuffing attacks prey on password reuse and are only effective because so many users reuse the same credential combinations across multiple sites.
+
 10-6
 
 Figure 10-6.  Credential stuffing using bots for automation
+
+Password Spraying: Password spraying is a credential-based attack that attempts to access a large quantity of accounts by using a few common passwords. This is conceptually the opposite of a brute force password attack, which attempts to gain authorized access to a single account by pumping large quantities of passwords in
 
 Chapter 10  Indicators of Compromise
 
@@ -4540,6 +4565,8 @@ Chapter 10  Indicators of Compromise
 10-7
 
 Figure 10-7.  Spray attack conducted on the Internet
+
+over and over. Brute force attempts, as discussed, can quickly result in the targeted account getting locked out. During a password spray attack, the threat actor attempts a single commonly used password (such as “12345678” or “Passw0rd”) against many accounts before moving on to attempt a second password. Essentially, the threat actor tries every user account in their list with the same password before resetting the list and trying the next password. This technique allows the threat actor to remain undetected, avoid account lockouts, and avoid hacking detection on a single account due to the time between attempts. If poor password hygiene has been used by any one user or on any one account—human or nonhuman—then the threat actor has succeeded in authenticating the resource. The attack is compounded even further if any of these accounts are privileged.
 
 In the real world, password spray attacks typically are successful against cloud-based 
 applications that are not monitored for failed login attempts. The best mitigation for 
@@ -4631,7 +4658,7 @@ password reset should only be active for a predefined duration. If the
 end user has not accessed the account again within the predefined 
 amount of time, an account lockout will occur.
 
-1
+While changing passwords frequently is a security best practice for privileged accounts, resetting passwords and transmitting them through unsecure mediums is not. Performing frequent resets, and for a large number of users, represents a risk in itself since the initial reset password has been communicated using potentially unsecure techniques. For the individual, a simple password reset can be the difference between a threat actor trying to own your account and a legitimate reason the password needs to be reset. Businesses must be able to distinguish the threat from the legitimate need. And for standard end users without privileged access assigned to their account, the latest NIST¹ guidance does not require periodic password changes unless an indicator of compromise has been triggered.
 
 1 https://pages.nist.gov/800-63-3/
 
@@ -4639,6 +4666,8 @@ Chapter 10  Indicators of Compromise
 
 === PDF-PAGE-117 | LABEL:104 ===
 104
+
+Token Hijacking: Token hijacking is often referred to as “token theft” or “session hijacking” and is an identity and session attack vector in which an unauthorized individual gains access to a user’s authentication token or session identifier. These tokens are commonly used in web applications and APIs to authenticate and maintain user sessions to the cloud (SaaS, IaaS, or PaaS) or web-based on-premise applications. In a token hijacking attack, the attacker intercepts or steals the token, allowing them to impersonate the victim without needing to know their username or password. This can occur through various means, such as eavesdropping on insecure network communications, exploiting vulnerabilities in the application, stealing an HTTP Archive File (HAR), or tricking the user into revealing their token. Once in possession of the token, the attacker can access the victim’s account and potentially perform malicious actions, including stealing sensitive data, initiating unauthorized transactions, and impersonate the account’s parent identity. Protecting against token hijacking involves implementing robust security measures, like using secure communication protocols (e.g., HTTPS), regularly rotating tokens, filtering sensitive files that contain tokens, and employing strong authentication mechanisms.
 
 10-8
 
@@ -4670,9 +4699,7 @@ regardless of whether MFA is used or not
 
 2.	 Phishing Emails
 
-•
-
-2
+• Emails with suspicious links or attachments, often designed to steal login credentials through techniques like watering hole attacks²
 
 •	
 Emails requesting sensitive personal information, such as Social 
@@ -4841,9 +4868,7 @@ form of a smart card or door badge. Edward Snowden demonstrated the ramification
 of this electronic identity attack, which he perpetrated while he was a trusted insider. He 
 did not need to perform any physical impersonations to steal information as he owned 
 the credentials. He did, however, also steal the credential from a colleague to enable 
-privileged escalation and identity theft.
-
-1
+privileged escalation and identity theft.¹
 
 To that end, consider the following methods a threat actor will use to exploit an 
 identity risk surface:
@@ -5039,7 +5064,7 @@ are not managed after an unexpected event, the ramifications can be long-lasting
 health of the business. Looking for these abnormalities using ITDR is a good start when 
 events trigger disruptions to normal business operations.
 
-2
+To illustrate how depraved a threat actor may act to achieve their goals, consider the following. A recent, far-reaching data breach in South Africa² contained all the typical traits of a government or credit reporting service compromise. Within the datasets themselves, however, was an interesting field not commonly seen in other datasets: “deceased_status.” This personally identifiable information included whether the identity, and their associated account, was alive or dead. While it did not reveal the date of their death, it does open a very morbid question: “Can you hack the dead or compromise their identity?” The simple and grave answer is “yes.” And the ramifications can be appalling if this type of trigger is not managed within a business. Was the identity of a deceased account still authenticated into the business? And if so, for what purpose? Was it their heir using the system or a threat actor?
 
 Next, take this to a lower level of extreme identity security use cases. Consider a 
 recently deceased individual and what might occur within their former employer or 
@@ -5152,6 +5177,8 @@ behavioral analytics typically have a more difficult time interpreting malicious
 when valid credentials are being used and the account itself is already considered 
 privileged. This was a key point in the Foreword of this book.
 
+In the world of IGA, all accounts and their associated credentials can be placed under management, regardless of the privileges. Doing so helps mitigate the threats from both scenarios. In the world of Privileged Access Management (PAM), only accounts with administrative, root, or superuser privileges are typically placed under management. The latter, as we have concluded, is what threat actors seek. However, if they can gain access to even a lower-level privileged account, privileged attack vectors or asset attack vectors can be leveraged to elevate the threat actor’s rights. This is how an incident can turn into a full-fledged breach.
+
 11-1
 
 Figure 11-1.  Privileged attack chain
@@ -5223,7 +5250,7 @@ CHAPTER 12
 The Identity Cyber Kill 
 Chain
 
-1
+It’s obvious there are some problems in identity security to be solved, but the question remains: How do we better protect ourselves? Managing identities with IGA, IAM, and PAM solutions and following best practices really does make a difference to the security posture of an organization. To best understand how, we must first learn from our collective past mistakes and embrace the knowledge of others who have tamed the path. The best example of this is the NIST Cybersecurity Framework¹. In fairness, this framework is a must read for all aspiring cybersecurity professionals and does provide a foundation for many of the concepts we will be discussing and impacts many regulatory compliance initiatives like GDPR and HIPAA.
 
 Looking back over recent data breach reports and examining the forensic and 
 post-incident analysis that is sometimes available, we notice two things relative to the 
@@ -5246,7 +5273,7 @@ understood end to end before any mitigation strategies can be implemented.
 
 Part I: The Cyber Kill Chain
 
-2
+The Cyber Kill Chain² was introduced by Lockheed Martin in the late 1990s and documents the anatomy of a typical cyber breach by plotting the path of attack from start to finish. In many ways, the Cyber Kill Chain has stood as a cyber defense thinking reference model for 20+ years.
 
 The privileged attack chain previously discussed is a modern subset derived from 
 this model focusing solely on identity attack vectors. To better understand the steps 
@@ -5445,9 +5472,7 @@ Chapter 12  The Identity Cyber Kill Chain
 === PDF-PAGE-139 | LABEL:127 ===
 127
 
-3
-
-4
+While some read this timeline and question, “how?”, the point is that this real-world attack was based on identity attack vectors. A trusted user was compromised, and their behavior to create an HAR was not unusual in support of a service ticket. This is why the introduction to this book was so important. The user was trusted, honest, truthful, and behaving in a way that caused no question about their integrity. However, the compromise of the HAR file locally, at the third-party supplier or via an exploitable vulnerability, allowed a valid session token to impersonate the user as a masquerade attack (discussed later), with administrative privileges, and to execute API commands. The creation of the account, changing of roles, and the attempted login to an administrative session without MFA set off every alarm possible within the organization. And for those that really care, the actual root cause was that the third-party vendor compromised themselves³, and the root cause was single-factor authentication stored in a synchronized personal password management browser account⁴. Your security is only as good as the weakest link, or in this case, the weakest link of your supplier.
 
 This helps prove even further the need to embrace identity threat detection and 
 response (ITDR) to mitigate this type of attack vector. Therefore, what type of detections 
@@ -5508,9 +5533,7 @@ customer tenants. While attacks against privileged users are a tale as old as te
 are important lessons to learn about how modern attacks against identities and identity 
 infrastructure work, and more importantly, how they can be mitigated.
 
-5
-6
-7
+Let us start by breaking down some of the common Tactics, Techniques, and Procedures (TTPs) that have been observed in recent attacks by threat actors, such as ALPHV⁵, Scattered Spider⁶, LAPSUS$⁷, and others. Recently, there have been multiple reports of coordinated attacks against SSO customers.
 
 12-6
 
@@ -5752,9 +5775,7 @@ to reset their password. In many cases, this may work if you are only using sing
 authentication. However, for many unsuspecting individuals, this may fail to work, and 
 their email continues to be abused.
 
-8
-
-9
+The next obvious step is to enable multifactor authentication or even application-specific passwords. In some cases, this may resolve the issue, but even creating unique passwords for your email application using the provider’s configuration settings (application-specific passwords⁸) may also continue to not remediate the threat. The organization has followed best practices to block the threat actor, but even password resets and MFA are not blocking their intrusion. The question is how and what can be done next? This is where we all need to stay vigilant about vintage attack vectors. Just because something is old does not mean it does not work. Vulnerabilities and exploits from years past with CVEs⁹ (Common Vulnerabilities and Exposures) from decades ago are still relevant, and if an old system is exposed, then it can still be exploited. Email is no different if inappropriate configuration settings have been set.
 
 In this scenario, the first setting the threat actor performed was to modify the 
 configuration of the email box to forward all email to another account they owned, 
@@ -5790,6 +5811,8 @@ CHAPTER 13
 
 Six Steps to Identity 
 Security
+
+Identity security is the risk management for everything included in Identity Access and Management. This chapter was written to help identify the core areas of identity security, presenting each key capability that you, as a security professional, should implement across your entire identity fabric and ensure your IAM vendors are aligned to providing information to identify identity threats.
 
 13-1
 
@@ -6087,7 +6110,7 @@ enterprise.
 
 3. Remote Access
 
-1
+Remote access pathways have long represented weak links for most organizations. Today’s era of elevated remote work and distributed workforces provides ample opportunity for attackers. Researchers have consistently found that ransomware attacks gain an initial foothold by exploiting RDP (Remote Desktop Protocol). According to an IBM X-Force Report, 76%¹ of cloud accounts for sale are for RDP access.
 
 1 www.ibm.com/reports/threat-intelligence?utm_content=SRCWW&p1=Search&p4=4370007772
 4064084&p5=p&gclid=Cj0KCQjw1aOpBhCOARIsACXYv-dK8BaKMFiY7rWFleADJDo5-iEhm5HxxJYoTw
@@ -6760,7 +6783,7 @@ Chapter 14  Evolving Identity Security Threats
 === PDF-PAGE-167 | LABEL:156 ===
 156
 
-1
+To understand this risk better, let us start with a modern definition for a synthetic identity. According to Equifax¹, synthetic identities are a form of financial fraud in which a real person’s information, such as their Social Security number or date of birth, is stolen and combined with other falsified personal information to create a new identity.
 
 The weakness that leads to this type of attack manifests itself in the lack of validation 
 of the falsified information used in the creation of the synthetic identity. The consumer’s 
@@ -7199,12 +7222,9 @@ patching times and durations, and if either of these is exceeded and
 the vulnerable system is the result of a breach or compromise, your 
 cyber insurance policy may deny your claim.
 
-•	
-2
+• Service Accounts: Service accounts² can include everything from human, nonhuman/machine, and any other privileged identities that exist in an organization. These accounts must be properly discovered, inventoried, managed, and audited. Ensuring each of these controls is in place will reduce identity risk and provide necessary audit trails when needed.
 
-•	
-
-­
+• Endpoint Security: With remote workers no longer protected by brick-and-mortar network security boundaries, organizations have focused even more on protecting their endpoints. Some security professionals focus heavily on detection and response. If you are detecting and responding, that means a breach has already occurred, and you are simply reacting. Detection and response are not preventative or even proactive. If you happen to read the annual Microsoft Vulnerability
 
 2 www.beyondtrust.com/blog/entry/how-to-manage-and-secure-service-accounts-best-
 practices
@@ -7214,7 +7234,7 @@ Chapter 14  Evolving Identity Security Threats
 === PDF-PAGE-177 | LABEL:166 ===
 166
 
-3
+Report,³ “Elevation of Privileges” and “Remote Execution” top the list of Microsoft vulnerabilities. Endpoint privilege management focuses on the preventative steps aimed for endpoint security. Make sure you evaluate how you are protecting your endpoints and the identities that use them.
 
 •	
 Third-Party Access: Despite their widespread use, virtual private 
@@ -7538,9 +7558,7 @@ avoided.
 
 Multifactor Authentication
 
-4
-
-5
+Multifactor authentication (MFA) has been marketed as a security solution to combat credential and identity theft for the past two decades. In fact, when it was introduced in early 1996 using text messages as a second factor for authentication, it was heralded as an unhackable method to provide authentication—even when a threat actor knows your username and password. Like any other security technology from the Enigma⁴ machine invented during World War II, through RSA SecurID Keys⁵ from the early 2000s, every security technology has been proven to be hackable over time.
 
 MFA represents an emerging identity risk. With this in mind, some implementations 
 of MFA have proven to be fallible to cyberattacks and should be avoided by enterprises 
@@ -7849,9 +7867,9 @@ Chapter 14  Evolving Identity Security Threats
 Here are five key elements to know about ransomware to help you assess the impact, 
 how it works, and what you should consider in protecting against it:
 
-6
+1. The first element is understanding the impact ransomware is having across the world and how the attack surface ransomware leverages is expanding. Increased cloud vulnerabilities, as reported by CrowdStrike at a rate of 48%⁶, have expanded the attack surface and overall exposure to ransomware threats. Additionally, the exploitation of Remote Desktop Protocol (RDP) to gain initial access involving ransomware has become a significant entry point. It is also no surprise that a high percentage of cloud accounts for sale on the Dark Web are for RDP access. As information technologies mature, the attack surface proliferates. There are more connections or pathways for ransomware to gain access, more identities, more privileges, and the list goes on and on. Awareness around growth and activities as businesses continue to digitally transform is key to understanding your vulnerabilities to an attack involving ransomware.
 
-7
+2. The second element is understanding that ransomware is a successful business model for threat actors. When you compare the win rates of ransomware in general, the success builds a consistent monetization model for the threat actors. That model is driven by “naming and shaming” businesses. Threat actors will often publicize an attack to a victim’s customers and leverage media to coerce the victim to pay the ransom. Cyber insurance also increases the payout, with 50%⁷ of the firms in the United States claiming their insurance covers the ransom. In addition, hacking skills are no longer required. Prepackaged exploits and Ransomware as a Service (RaaS) make it simple for the threat actors to capitalize on a ransomware attack.
 
 6 https://blog.checkpoint.com/2023/01/17/check-point-research-flags-a-48-growth-in-
 cloud-based-networks-attacks-in-2022-compared-to-2021/#:~:text=Check%20Point%20
@@ -7865,7 +7883,7 @@ Chapter 14  Evolving Identity Security Threats
 === PDF-PAGE-192 | LABEL:181 ===
 181
 
-8
+3. The third element is understanding that paying the ransom does not necessarily end the threat. Studies have reported that only 14%⁸ of organizations that paid for the ransom received 100% of their data back. There is no guarantee that hackers will return all your data, and they could also sell it or even re-encrypt it again. The other thing to consider is the “Blood in the Water” effect; if the root cause, such as a vulnerability, unsecure identity or privilege, or even unsecure remote access, is not addressed, there is the potential for another savvy ransomware operator to exploit the victim again. Effectively mitigating the risk(s) is paramount to ensuring that the same compromise cannot be leveraged twice.
 
 4.	 The fourth element is understanding that ransomware is mostly
 
@@ -7875,10 +7893,7 @@ of malware. Understanding the classes of ransomware is also
 important because, if you can stop the malware, you can stop 
 most ransomware.
 
-9
-10
-
-11
+5. The final aspect of ransomware is based on people. Human-operated ransomware is on the rise, and these “hands-on-keyboard” attacks target an organization and actively steer an attack using human insights vs. automation and bots. Recent examples of these attacks include Ryuk⁹ and TrickBot¹⁰. This is in contrast to automated and tailored attacks like WannaCry¹¹. Human-operated ransomware attacks are typically initiated via an identity-based attack (social engineering, brute forcing, etc.) and then use lateral movement techniques (excess privileges, poorly managed credentials, etc.) to continue their infection and lateral movement. Having elevated privileges (an administrative
 
 8 www.cio.inc/whitepapers/esg-report-i-long-road-ahead-to-ransomware-
 preparedness-w-11527
@@ -7895,6 +7910,8 @@ Chapter 14  Evolving Identity Security Threats
 
 === PDF-PAGE-193 | LABEL:182 ===
 182
+
+account), the threat actors can steal and/or encrypt data by deploying a ransomware payload. This is in contrast to using an exploitable vulnerability, typically in the form of a worm, to automate the infection. Automated ransomware can only go so far, but with human operators, creativity becomes the key to the threat actor’s success.
 
 Here are the main classes of ransomware that could impact your organization:
 
@@ -8119,6 +8136,8 @@ could apply to great effect here. The repeating pattern manifests in the creatio
 application-centric management environment that abstracts the infrastructure to deliver 
 unified management capabilities.
 
+Imagine, if you will, rather than seeing your application at the bottom of an identity product embedded in the IAM tools’ custom user interface, instead the paradigm is turned around to create views like in Figures 15-1 and 15-2.
+
 15-1
 15-2
 
@@ -8290,8 +8309,7 @@ CHAPTER 17
 Identity Digital 
 Transformations
 
-1
-2
+Have you ever pondered the difference between customization and configuration? It is eerily similar to driving a stock Ford Mustang¹ vs. a Shelby GT500². Both vehicles started in the same manufacturing plant, but in the end, one can be maintained by the dealer, and the other needs a specialized mechanic with expertise in extensive modifications and tuning. While the analogy may sound a little obtuse up front, the real-world implications when deploying a new identity solution or migrating to the cloud could be showstoppers, or an expensive lesson, if not fully understood by your organization. Did you buy a stock solution with out-of-the box functionality or did you license a solution that needs to be tailored in order to fit your business needs? To better unpack this, let’s first provide clear definitions:
 
 •	
 Customization: The ability to modify or enhance a product to meet 
@@ -8612,9 +8630,7 @@ managing a world more reliant on the cloud and a remote workforce. In this world
 zero-trust principles have become one of the most effective approaches to mitigating the 
 heightened risks of highly sensitive identities, assets, and resources.
 
-1
-
-2
+The NIST SP (Special Publication) 800-207¹ whitepaper has been widely accepted as a framework through which to view zero trust as a technology and security model. NIST refers to this special publication as “a definitive source of ZTA concepts and principles,” where ZTA refers to zero-trust architectures. However, as helpful as NIST 800-207 is, it primarily covers zero-trust concepts at a high level. Additional publications, NIST 1800-35B² specifically, exist to bridge theory and reality. To implement zero trust in practical terms, an organization must grasp which technologies and configurations can connect theory to practicality. Zero trust, after all, is not a product or solution, but rather a methodology and philosophy to access and identity security. It should be considered by use case and workflow, and it needs to be architected and measured against each one.
 
 19-1
 
@@ -8632,6 +8648,8 @@ access to systems, data, applications, and other resources that could be leverag
 an organization. Almost every attack today requires some form of privilege the threat 
 actor can leverage to gain an initial foothold or to laterally move within a network.
 
+Identity security protects credentials, granularly enforces least privilege, and monitors and manages sessions, whether human, machine, employee, contractor, or vendor, for inappropriate user behavior. Identity security is also essential to enable a zero-trust architecture (ZTA) and to address the seven tenets of zero trust, as put forth by NIST. These are illustrated in Figure 19-2.
+
 19-2
 
 Chapter 19  Zero Trust for Identity Security
@@ -8643,7 +8661,7 @@ Figure 19-2.  Seven tenets of zero trust as defined by NIST
 
 Zero-Trust Details
 
-3
+The National Institute of Standards and Technology (NIST) defines zero trust³ as “an evolving set of cybersecurity paradigms that move defenses from static, network-based perimeters to focus on users, assets, and resources.” NIST further explains that the collection of concepts that comprise the zero-trust principle is designed to “minimize uncertainty in enforcing accurate, least privilege per-request access decisions in information systems and services in the face of a network viewed as contested.”
 
 In practical terms, this entails eliminating persistent trust, performing continuous 
 authentication, granularly restricting access to the minimum needed, applying 
@@ -8811,6 +8829,8 @@ To achieve zero trust, while supporting these novel use cases, a new perimeter m
 be established. This entails a zone-based approach to creating a secure enclave. Access 
 into the enclave itself, as well as between resources that reside within it, should be tightly 
 restricted.
+
+An enclave is like a network perimeter within an unsecure network, and the containment, with all the controls, is built within. As a simple analogy, everything is a bubble (enclave), and bubbles range in size from very small, for a single asset or application, to very large, encompassing a complete system.
 
 19-4
 
@@ -8999,6 +9019,8 @@ Together, these capabilities provide high levels of control, flexibility, and ad
 while vastly minimizing the threat surface, reducing lateral movement, and providing 
 continuous oversight over identities and access. Unlike other security technologies, PAM 
 provides robust protection whether the threat originates on the outside or from within.
+
+Table 19-1 illustrates how NIST zero-trust concepts and architectures map to actual PAM disciplines, like password and secrets management, remote access, and least privilege management.
 
 19-1
 
@@ -9428,6 +9450,8 @@ Chapter 19  Zero Trust for Identity Security
 
 19-6
 
+In Figure 19-6, the ZTA consists of a password and secrets management console and REST API to assist with automation and nonhuman accounts. The agent’s role is tightly coupled to the policy engine to provide localized enforcement. Its purpose is to release the password or secrets from encrypted storage to the subject and to perform checks and rotation on existing managed resources. This includes accessing historical passwords and secrets and managing decisions from the policy engine, including the duration of access.
+
 Any partial implementation of this model can be an improvement for privileged 
 password and secrets management when considering a software-defined perimeter. This 
 architecture is much more secure than allowing unrestricted access to any resource from 
@@ -9462,7 +9486,7 @@ Chapter 19  Zero Trust for Identity Security
 === PDF-PAGE-230 | LABEL:223 ===
 223
 
-4
+A zero-trust architecture for remote access can play a pivotal role in overcoming native remote access protocol challenges. A zero-trust remote access implementation can accommodate almost any environment and allow a just-in-time (JIT) workflow with zero standing privileges⁴ (ZSP).
 
 19-7
 
@@ -9654,6 +9678,8 @@ users from executing applications and other resources they are
 unauthorized to access.
 
 19-2
+
+A zero-trust privileged remote access implementation can provide the advantages over VPN alone, as documented in Table 19-2.
 
 Table 19-2.  How a zero-trust remote access architecture compares to a 
 typical VPN
@@ -9853,6 +9879,8 @@ dashboards and reports.
 Provides application control by enforcing child process execution 
 and privileges assigned to child processes.
 
+This zero-trust approach combines endpoint privilege management and application control to minimize the endpoint attack surface and eliminate unwanted lateral movement across your entire heterogeneous environment.
+
 19-9
 
 Chapter 19  Zero Trust for Identity Security
@@ -10012,7 +10040,7 @@ Chapter 19  Zero Trust for Identity Security
 
 Measuring Zero Trust
 
-5
+With all these zero-trust considerations in mind, how does an organization measure success? Luckily, the US Department of Defense has created a Zero-Trust Framework⁵ with measurable controls to quantify the success of each of these implementations against your workflows.
 
 19-11
 
@@ -10301,7 +10329,7 @@ may have severe penalties even if the basics are in noncompliance.
 
 Compliance Example
 
-1
+For example, consider “The New York State Department of Financial Services (DFS).”¹ In 2017, DFS created state rules for financial organizations regarding data and identity privacy, public disclosure, oversight, and cybersecurity best practices. While the
 
 1 www.wsj.com/articles/new-york-adds-stiffer-requirements-to-cybersecurity-rules-­68
 d49fd1?mod=djemCybersecruityPro&tpl=cy
@@ -10309,8 +10337,7 @@ d49fd1?mod=djemCybersecruityPro&tpl=cy
 === PDF-PAGE-250 | LABEL:244 ===
 244
 
-­
-2
+initial policy mimics many existing initiatives, recent changes in 2023, “23 CRR-NY 500-Y-CRR,”² have new provisions that explicitly focus on identity security and privileged access management. Consider this section directly from the updated law:
 
 500.7 Access privileges and management.
 
@@ -10373,6 +10400,8 @@ you of the importance and guidance for success.
 US Regulatory Compliance
 
 21-1
+
+The table enumerates common compliance requirements for organizations based in the United States that provide high-level identity security mandates per vertical or financial model.
 
 Table 21-1.  Common compliance regulations applied to identity security
 
@@ -10545,6 +10574,8 @@ Chapter 21  Regulatory Compliance
 
 21-2
 
+In addition, organizations with a global presence should familiarize themselves with data privacy and identity laws around the world. Table 21-2 highlights some of the most prominent laws by country or region that will have similar requirements.
+
 Table 21-2.  Sample of data privacy and identity protection regulations around 
 the world
 
@@ -10663,7 +10694,7 @@ Chapter 21  Regulatory Compliance
 === PDF-PAGE-255 | LABEL:249 ===
 249
 
-helps to build predictability, repeatability, and sustainability into the compliance 
+The steps in Table 21-3 illustrate a base methodology and timeline for implementing identity security. The key to success is defining measurable steps (timeline based) to build that repeatable and sustainable regulatory compliance process across all identity tasks and activities. This helps to build predictability, repeatability, and sustainability into the compliance
 workflows while improving the end-user experience and overall satisfaction.
 
 21-3
@@ -11014,9 +11045,7 @@ technology to stay relevant. While this consideration is rare, when
 it does happen, it can be a significant event that uproots foundation 
 technologies used to support the business.
 
-•
-
-1
+• Incompatibilities: The lifecycle of any cybersecurity solution includes operating support, data retention, integrations, etc., that are compatible with the ecosystem for your organization. In addition, the end-of-life of some technology may be negatively impacted when a vendor drops support for a legacy technology stack that you are dependent upon. This could include older desktop operating systems and legacy server platforms that function perfectly and have a longer lifecycle than originally planned. This is especially true if the implementation is based on OEM¹ (Original Equipment Management) solutions. When these changes occur, cybersecurity coverage for a technology could fail and require a change to a vendor that still provides support. And remember, for the right amount of money, any vendor will potentially still provide support.
 
 1 www.investopedia.com/terms/o/oem.asp
 
@@ -11068,7 +11097,9 @@ CHAPTER 24
 
 Conclusion
 
-Darwin Awards 1
+Darwin Awards¹
+
+They are satirical awards that recognize the very poor choices of the “award recipient” that led to their own death or sterility. Darwin Award recipients essentially self-select themselves out of the human gene pool by embarking on stupid activities.
 
 While the Darwin Awards are a morbid attempt at humor—and some may wonder 
 why the reference is part of the conclusion for an identity security book—the concept 
