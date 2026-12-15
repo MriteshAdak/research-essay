@@ -2,15 +2,10 @@
 % Chapter 2: Methodology.
 
 \section{Methodology}
+This chapter explains the approach used to examine methods for securely managing external human and machine identities in corporate IT systems. The study takes an exploratory, qualitative approach based on the analysis and synthesis of existing literature and documentary sources. This design fits the essay's purpose, which is to compare methods, standards and governance approaches across identity lifecycle stages and assess their relevance to external third-party relationships. The study does not include interviews, surveys, experiments or independent technical implementations. Its findings therefore derive from the interpretation of published material rather than original empirical data.
 
-\subsection{Research Approach}
-[Placeholder]
+Source identification combined IU International University's online library with materials obtained from NIST, OWASP and IETF/RFC resources. LLM assistants supported the discovery process by helping identify established organizations in the security sector that publish practitioner whitepapers and by narrowing the pool of potentially relevant material. Search and selection were guided by concepts related to external and third-party identities, identity lifecycle management, machine identities, authentication and federation, provisioning, and cross-platform interoperability. These concepts describe the themes used to guide discovery and do not represent a preserved set of exact search strings. Sources were considered primarily where they addressed external identities. SCIM specifications were also included where they informed provisioning or interoperability, even when external identities were not explicitly discussed. Publications were limited to English-language material from the five years preceding the research, except for foundational RFC specifications published in 2015 and their subsequent revisions.
 
-\subsection{Literature Research and Source Selection}
-[Placeholder]
+Selected documents were parsed or converted into text files and examined with LLM support to locate passages relevant to the research question. The extracted passages were then read, and the original documents were consulted when further context or citation details were required. This process helped identify evidence across different source types and organize it around the essay's analytical concerns. The subsequent synthesis compared the approaches described in the sources rather than treating each publication as a separate case summary. Attention was given to how controls apply to external human and machine identities across onboarding and provisioning, access management, lifecycle changes, monitoring and termination, with SCIM considered in relation to cross-platform provisioning and interoperability.
 
-\subsection{Analytical Framework}
-[Placeholder]
-
-\subsection{Methodological Limitations}
-[Placeholder]
+The search process was exploratory, and the exact search strings were not retained, which limits its reproducibility. LLM-assisted discovery and extraction may also have influenced which material was surfaced, so extracted passages were checked against their original documents when context or citation details were needed. The literature itself has uneven coverage. NIST's digital identity guidance defines a subject as a natural person and excludes machine-to-machine authentication, while recent machine-identity research includes conceptual proposals without empirical validation (\parencite[sec.~1]{davidtemoshokDigitalIdentityGuidelines2025}; \parencite[23--24]{nizamuddinServiceAccountsAgentic2026}). Practitioner publications also require critical appraisal because some promote proprietary offerings and address customer or workforce contexts that do not map directly onto third-party identity management (\parencites[pp.~3, 25--27]{auth0CustomerIdentityHandbook2026}[pp.~3, 5, 7, 9]{kpmgUnmanagedThirdParty2025}).
