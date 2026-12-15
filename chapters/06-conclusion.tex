@@ -9,7 +9,7 @@ External human and machine identities share core lifecycle requirements, includi
 Control maturity shows a matching asymmetry. Human lifecycles draw on NIST SP~800-63-4 and SCIM~2.0, yet specification optionality and absent central passkey revocation still permit cross-domain drift. Machine lifecycles lack equivalent cross-organizational standards. Cloud-native bootstrap exchange removes static secrets inside one cloud boundary, whereas cross-company workload federation and recursive delegation remain unstandardized. Across both tracks, identity layers cannot stop host compromise or insider collusion, and periodic audits lag statutory clocks. Technical controls therefore depend on third-party governance alongside endpoint and runtime containment.
 
 \subsection{Answer to the Research Question}
-[Placeholder]
+Organizations can securely manage external identities throughout their lifecycle in corporate IT systems by pairing shared governance with separate human and machine tracks. External human accounts combine risk-tiered proofing, phishing-resistant authentication, formal federation agreements, SCIM provisioning, just-in-time privileged access, ITDR monitoring, and shared signaling. External machines use automated discovery alongside cloud-native bootstrap tokens or SPIFFE SVIDs instead of static secrets. Autonomous agents demand RFC~8693 delegation chains and deterministic hooks. Workloads terminate via token expiry and issuance blocks; agents add workflow-bound offboarding and kill switches. Because identity controls leave standardization gaps and host exposure, both tracks require TPRM governance and endpoint detection.
 
 \subsection{Limitations and Further Research}
 [Placeholder]
