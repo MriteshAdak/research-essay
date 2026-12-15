@@ -11,6 +11,49 @@
   sortcites=true
 ]{biblatex}
 
+% IU project preference: one font-size step smaller and italic in-text citations.
+% Parenthetical citations are styled as one unit. Narrative citations keep the
+% author name in the surrounding typography and style only year/locator text.
+\makeatletter
+\newrobustcmd{\iu@bibcitation}[1]{%
+  {\small\itshape\mkbibparens{#1}}%
+}
+
+\let\iu@origbibopenparen\bibopenparen
+\let\iu@origbibcloseparen\bibcloseparen
+\newbool{iu@citationparen}
+\boolfalse{iu@citationparen}
+\DeclareDelimFormat{nameyeardelim}{%
+  \iftoggle{apa:intcite}
+    {\addcomma\space\booltrue{iu@citationparen}\begingroup\small\itshape}
+    {\addcomma\space}%
+}
+\DeclareDelimFormat{nonameyeardelim}{%
+  \iftoggle{apa:intcite}
+    {\addspace\booltrue{iu@citationparen}\begingroup\small\itshape}
+    {\addspace}%
+}
+\renewrobustcmd*{\bibcloseparen}{%
+  \ifbool{iu@citationparen}
+    {\boolfalse{iu@citationparen}\iu@origbibcloseparen\endgroup}
+    {\iu@origbibcloseparen}%
+}
+
+\DeclareCiteCommand{\parencite}[\iu@bibcitation]
+  {\usebibmacro{cite:init}%
+   \usebibmacro{prenote}%
+   \toggletrue{apa:inpcite}}
+  {\usebibmacro{citeindex}%
+   \usebibmacro{cite}%
+   \usebibmacro{cite:post}}
+  {}
+  {\usebibmacro{postnote}%
+   \togglefalse{apa:inpcite}}
+
+\DeclareMultiCiteCommand{\parencites}[\iu@bibcitation]{\parencite}
+  {\setunit{\multicitedelim}}
+\makeatother
+
 % Use the main document font (Arial) for URLs rather than a monospace font.
 \urlstyle{same}
 

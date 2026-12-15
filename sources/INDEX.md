@@ -1,0 +1,129 @@
+# Source Index
+
+Compact reference index of all 18 extracted literature sources in `sources/text/`, matching `references.bib` keys and `sources/MANIFEST.md`.
+
+## `alsirhaniAdvancedAuthenticationMechanisms2022`
+- **Citation info:** Alsirhani, A., Ezz, M., & Mohamed Mostafa, A. (2022). *Advanced Authentication Mechanisms for Identity and Access Management in Cloud Computing*.
+- **Type & length:** Academic, 18 pages (pp. 967–984; `PDF-PAGE-1`–`PDF-PAGE-18`)
+- **Identity focus:** Unclear
+- **Structure / TOC:** Abstract & 1. Introduction (pp. 967–968); 2. Literature Review (pp. 968–973); 3. Advanced IdaaS Authentication Algorithm (pp. 973–977); 4. Cloud Authentication Frameworks (pp. 977–980); 5. Threat Model (pp. 980–982); 6. Conclusion & References (pp. 982–984)
+- **Summary (3 sentences max):** Proposes an Identity-as-a-Service (IDaaS) authentication algorithm and public/private cloud IAM frameworks unifying SSO and OAuth2 via asymmetric DP/IDaaS encryption, hashed timestamps, and one-time identity tokens (`IdT`/`AuT`/`IDT`). Evaluates security qualitatively against insider, data/user privacy, brute-force, SSO failure, and DoS threats rather than isolating external third-party identities from internal users or addressing machine identities. Explicitly leaves practical implementation (e.g., via Microsoft Azure AD), monitoring, and alerting to future work.
+
+## `asherSimplerApproachInterapplication2026`
+- **Citation info:** Asher, A., & Rajarajan, R. (2026). *A Simpler Approach to Inter-Application Authentication Utilising Cloud-Native Identities*.
+- **Type & length:** Academic, 14 pages (`PDF-PAGE-1`–`PDF-PAGE-14`)
+- **Identity focus:** External Machine
+- **Structure / TOC:** Abstract, Introduction & Motivation/Scope (pp. 1–3); Background and Related Work (pp. 3–4); Proposed Architecture and Implementation (pp. 4–9); Results and Evaluation (pp. 9–11); Security Analysis & AWS Outbound Comparison (pp. 11–12); Conclusions, Future Work & References (pp. 13–14)
+- **Summary (3 sentences max):** Proposes a cloud-agnostic workload authentication framework replacing static API keys and mTLS secrets with platform-native bootstrap identities (AWS IAM Roles, GCP Service Accounts, Azure Managed Identities) exchanged via an organizational IDP for short-lived OIDC JWTs (`RFC 7519`) carrying custom authorization claims. Benchmarked via an AWS proof of concept (with GCP/Azure proofs validated), incurring 1–2 ms JWT validation overhead while mitigating secret sprawl relative to OAuth 2.0 client credentials and SPIFFE/SPIRE. Explicitly notes that the Org IDP restricts token issuance to accounts within the organization's own trust boundary, cannot prevent abuse upon full workload compromise (requiring IMDS hardening), trades immediate revocation for short token lifetimes, and leaves formal trust-model security analysis and cross-cloud standardization to future work.
+
+## `auth0CustomerIdentityHandbook2026`
+- **Citation info:** Auth0 (Okta, Inc.). (2026). *Customer Identity Handbook: A Guide for Product & Engineering Leadership*.
+- **Type & length:** Whitepaper, 27 pages (pp. 1–27; `PDF-PAGE-1`–`PDF-PAGE-27`)
+- **Identity focus:** External Human
+- **Structure / TOC:** Contents & Introduction (pp. 2–4); Sec. 1 Fundamentals (pp. 5–8); Sec. 2 SSO & MFA (pp. 9–10); Sec. 3 IdPs & Standards (pp. 11–14); Sec. 4 Product Considerations (pp. 15–17); Sec. 5 Securing AI Functionality (p. 18); Sec. 6 Engineering Systems & FGA (pp. 19–20); Sec. 7 Extensibility & Attack Defense (pp. 21–22); Sec. 8 Fraudulent Registration & Auth Security (pp. 23–24); Conclusion & Developer Resources (pp. 25–27)
+- **Summary (3 sentences max):** Practitioner handbook on Customer Identity and Access Management (CIAM) for consumer and multi-tenant B2B SaaS apps, covering registration, progressive profiling, delegated administration, SSO, MFA/passkeys (`WebAuthn`/`FIDO2`), Fine-Grained Authorization (FGA), and bot/fraud defense. Relies on `OAuth 2.0`, `OIDC`, `SAML`, `JWT`, and `LDAP`, alongside a brief Section 5 discussion of AI agents calling APIs and requiring asynchronous human-in-the-loop approval on users' behalf. As a commercial Auth0/Okta marketing guide, it promotes buying CIAM over building it without empirical benchmarking and omits technical lifecycle specifications for non-human agents.
+
+## `davidtemoshokDigitalIdentityGuidelines2025`
+- **Citation info:** Temoshok, D., Proud-Madruga, D., Choong, Y.-Y., Galluzzo, R., Gupta, S., LaSalle, C., Lefkovitz, N., & Regenscheid, A. (2025). *Digital Identity Guidelines* (NIST SP 800-63-4).
+- **Type & length:** Standard, N/A (HTML webpage)
+- **Identity focus:** External Human
+- **Structure / TOC:** Abstract, Keywords & Preface; 1. Introduction (Scope & Applicability, Suite Overview, ERM); 2. Digital Identity Model (Proofing, Authentication, Federation, Examples); 3. Digital Identity Risk Management (DIRM, IAL/AAL/FAL Selection, Tailoring, DIAS, Continuous Evaluation, Redress, Program Integrity, AI/ML); References; Appendices A–C (Abbreviations, Glossary, Change Log)
+- **Summary (3 sentences max):** Establishes the overarching architecture, functional roles (CSP, Verifier, IdP, RP, Applicant/Subscriber/Claimant), and normative Digital Identity Risk Management (DIRM) methodology for NIST SP 800-63-4, guiding selection and tailoring of Identity, Authentication, and Federation Assurance Levels (IAL, AAL, FAL) and Digital Identity Acceptance Statements (DIAS). Primarily targets organizational online services interacting with external natural-person users (alongside employees and contractors), embedding privacy, fraud prevention, customer experience, and continuous evaluation. Explicitly excludes national security systems, physical access control, machine-to-machine authentication, IoT/interconnected devices, and API access on behalf of subjects.
+
+## `davidtemoshokDigitalIdentityGuidelines2025a`
+- **Citation info:** Temoshok, D., Abruzzi, C., Choong, Y.-Y., Fenton, J., Galluzzo, R., LaSalle, C., Lefkovitz, N., Regenscheid, A., & Vachino, M. (2025). *Digital Identity Guidelines: Identity Proofing and Enrollment* (NIST SP 800-63A-4).
+- **Type & length:** Standard, N/A (HTML webpage)
+- **Identity focus:** External Human
+- **Structure / TOC:** Abstract, Keywords & Preface; 1. Introduction; 2. Identity Proofing Overview; 3. Identity Proofing Requirements (Fraud, Biometrics, Injection Detection, Exceptions); 4. Identity Assurance Level Requirements (IAL1, IAL2, IAL3); 5. Subscriber Accounts (Maintenance, Suspension/Termination, Multiple Accounts); 6. Threats & Security; 7. Privacy; 8. Customer Experience; References; Appendix A (Evidence Examples), Training Requirements & Appendices B–D
+- **Summary (3 sentences max):** Specifies normative requirements for remote and on-site identity proofing and enrollment of natural persons across IAL1–IAL3, including identity resolution, authoritative evidence validation, biometric/presentation attack and deepfake injection defense, and fraud mitigation. Covers subscriber account lifecycle management from unique identifier assignment and attribute updates through suspension, termination, PII deletion, breach notification, and redress. Explicitly restricts scope to natural persons (excluding non-person entities, organizations, or things) and leaves infrastructure-level security controls out of scope (deferred to NIST SP 800-53).
+
+## `davidtemoshokDigitalIdentityGuidelines2025b`
+- **Citation info:** Temoshok, D., Fenton, J., Choong, Y.-Y., Lefkovitz, N., Regenscheid, A., Galluzzo, R., & Richer, J. (2025). *Digital Identity Guidelines: Authentication and Authenticator Management* (NIST SP 800-63B-4).
+- **Type & length:** Standard, N/A (HTML webpage)
+- **Identity focus:** External Human
+- **Structure / TOC:** Abstract, Keywords & Preface; 1. Introduction; 2. Authentication Assurance Levels (AAL1–AAL3); 3. Authenticator & Verifier Requirements; 4. Authenticator Event Management (Binding, Recovery, Loss/Theft, Expiration, Invalidation, Notifications); 5. Session Management; 6. Threats & Security; 7. Privacy; 8. Customer Experience; References; Appendix A (Passwords), Appendix B (Syncable Authenticators) & Appendices C–E
+- **Summary (3 sentences max):** Defines normative remote authentication and authenticator lifecycle requirements across AAL1–AAL3, mandating MFA and phishing-resistant options at AAL2 and non-exportable public-key cryptography at AAL3 alongside updated password guidance and syncable authenticators (passkeys). Details authenticator lifecycle events—binding, recovery, loss/theft/compromise handling, expiration, invalidation upon account closure or eligibility loss, multi-channel notifications, and session binding/reauthentication. Explicitly excludes physical access authentication, machine/device identities (per suite scope), and intentional credential sharing or collusion by subscribers.
+
+## `davidtemoshokDigitalIdentityGuidelines2025c`
+- **Citation info:** Temoshok, D., Richer, J., Choong, Y.-Y., Fenton, J., Lefkovitz, N., Regenscheid, A., & Galluzzo, R. (2025). *Digital Identity Guidelines: Federation and Assertions* (NIST SP 800-63C-4).
+- **Type & length:** Standard, N/A (HTML webpage)
+- **Identity focus:** External Human
+- **Structure / TOC:** Abstract, Keywords & Preface; 1. Introduction; 2. Federation Assurance Levels (FAL1–FAL3); 3. Common Federation Requirements (Models, Trust Agreements, RP Accounts, Assertions); 4. General-Purpose IdPs (Provisioning, Shared Signaling); 5. Subscriber-Controlled Wallets; 6. Threats & Security; 7. Privacy; 8. Customer Experience; 9. Examples; References & Appendices A–C
+- **Summary (3 sentences max):** Specifies normative cross-domain federation requirements across FAL1–FAL3 for both general-purpose IdPs and subscriber-controlled digital wallets, detailing trust agreements, pairwise pseudonymous identifiers, bearer vs. holder-of-key/bound assertions (e.g., SAML, OIDC), and privacy controls. Addresses external lifecycle coordination via RP subscriber account provisioning, linking, resolution, disabling, termination, and out-of-band shared signaling for compromise, suspension, termination, or attribute changes. Explicitly leaves RP authorization and access control out of scope and notes that IdP compromise can propagate laterally across RPs unless mitigated by independent RP monitoring.
+
+## `haberIdentityAttackVectors2024`
+- **Citation info:** Haber, M. J., & Rolls, D. (2024). *Identity Attack Vectors: Strategically Designing and Implementing Identity Security* (2nd ed.).
+- **Type & length:** Academic, 301 pages (pp. i–xxii, 1–299; `PDF-PAGE-1`–`PDF-PAGE-301`)
+- **Identity focus:** Both
+- **Structure / TOC:** Front Matter (pp. i–xxii); Ch. 1–6 Machine/Human Intro, Business Context & Enterprise Identity (pp. 1–56); Ch. 7–10 IAM, PAM, ITDR & IoCs (pp. 57–108); Ch. 11–13 Attack Vectors, Kill Chain & Six Steps (pp. 109–152); Ch. 14–18 Evolving Threats (DevOps/RPA/OT/AI), Complexity, Tech Debt & JIT (pp. 153–204); Ch. 19–21 Zero Trust, Obfuscation & Compliance (pp. 205–252); Ch. 22–24 Takeaways, Vendors & Conclusion (pp. 253–262); Appendices A–B & Index (pp. 263–299)
+- **Summary (3 sentences max):** Practitioner monograph analyzing identity attack vectors and architectural defenses across both human identities (employees, contractors, vendors) and machine identities (service, application, cloud, DevOps, RPA, OT/IoT, and AI accounts). Covers IAM, Privileged Access Management (PAM), Identity Governance and Administration (IGA) joiner-mover-leaver lifecycles, Identity Threat Detection and Response (ITDR), Just-in-Time (JIT) access, directory bridging, and Zero Trust (`NIST SP 800-207`, `SAML`, `RADIUS`, `SCIM`, `MFA`/passwordless). Reflects a practitioner/vendor-industry perspective rather than empirical evaluation, treating enterprise identity security broadly across internal and third-party contexts rather than isolating external relationships.
+
+## `huntSystemCrossdomainIdentity2015`
+- **Citation info:** Hunt, P., Grizzle, K., Wahlstroem, E., & Mortimore, C. (2015). *System for Cross-Domain Identity Management: Core Schema* (RFC 7643).
+- **Type & length:** RFC, 104 pages
+- **Identity focus:** External Human
+- **Structure / TOC:** 1. Introduction & Overview (pp. 3–5); 2. SCIM Schema (pp. 6–13); 3. SCIM Resources (pp. 13–18); 4. SCIM Core Resources & Extensions (pp. 19–27); 5. Service Provider Configuration Schema (pp. 27–28); 6. ResourceType Schema (p. 29); 7. Schema Definition (pp. 30–33); 8. JSON Representation (pp. 34–91); 9. Security Considerations (pp. 92–93); 10. IANA Considerations (pp. 94–99); 11. References, Acknowledgements & Authors (pp. 100–104)
+- **Summary (3 sentences max):** Defines the platform-neutral JSON schema and extension model for SCIM 2.0 to standardize identity representation across cloud service providers and multi-domain deployments. Specifies core `User` (including `active` status and domain-scoped `externalId`), `Group`, `EnterpriseUser` extension, and discovery schemas (`ServiceProviderConfig`, `ResourceType`, `Schema`), while permitting custom resource types. Explicitly omits HTTP transport operations (deferred to `RFC 7644`) and security service-level agreements, highlighting cross-domain PII minimization and identifier-correlation risks.
+
+## `huntSystemCrossdomainIdentity2015a`
+- **Citation info:** Hunt, P., Grizzle, K., Ansari, M., Wahlstroem, E., & Mortimore, C. (2015). *System for Cross-Domain Identity Management: Protocol* (RFC 7644).
+- **Type & length:** RFC, 89 pages
+- **Identity focus:** External Human
+- **Structure / TOC:** 1. Introduction & Overview (pp. 3–4); 2. Authentication & Authorization (pp. 5–7); 3. SCIM Protocol (pp. 8–72); 4. Service Provider Configuration Endpoints (pp. 73–75); 5. Internationalized Strings (p. 76); 6. Multi-Tenancy (pp. 76–78); 7. Security Considerations (pp. 78–82); 8. IANA Considerations (pp. 82–84); 9. References & Authors (pp. 85–89)
+- **Summary (3 sentences max):** Standardizes the HTTP/REST SCIM 2.0 protocol for cross-domain identity lifecycle management (resource creation, querying/filtering, `PUT`/`PATCH` updates, deletion, and bulk operations) in enterprise-to-cloud and inter-cloud architectures. Details multi-tenancy, ETag resource versioning, TLS requirements, OAuth 2.0 bearer/proof-of-possession token usage, and PII leakage risks in `GET` query URIs. Explicitly designates specific authentication mechanisms, token validation/introspection, and authorization policy models as out of scope.
+
+## `huntSystemCrossDomainIdentity2026`
+- **Citation info:** Hunt, P., Cam-Winget, N., Kiser, M., & Schreiber, J. (2026). *System for Cross-Domain Identity Management (SCIM) Profile for Security Event Tokens (SETs)* (RFC 9967).
+- **Type & length:** RFC, 33 pages
+- **Identity focus:** External Human
+- **Structure / TOC:** Abstract & TOC (pp. 1–3); 1. Introduction & Overview (pp. 3–4); 2. SCIM Events: Feed, Provisioning & Async (pp. 5–21); 3. `Set-Txn` Header (p. 22); 4. Events Discovery Schema (p. 23); 5. Security Considerations (pp. 23–25); 6. Privacy Considerations (p. 25); 7. IANA Considerations (pp. 25–27); 8. References (pp. 28–29); Appendix A. Use Cases (pp. 29–32); Acknowledgements & Authors (pp. 32–33)
+- **Summary (3 sentences max):** Updates SCIM (`RFC 7643`/`7644`) with Security Event Tokens (`RFC 8417`) and optional asynchronous request processing (`Prefer: respond-async`, `Set-Txn`) for near-real-time cross-domain lifecycle synchronization. Defines feed events (`feed:add`, `feed:remove`) and provisioning events (`prov:create`, `patch`, `put`, `delete`, `activate`, `deactivate`) enabling Domain-Based Replication and privacy-minimized Coordinated Provisioning callbacks with `TLS`/`JWS` integrity and event persistence. Leaves stream registration/configuration out of scope, assumes pre-existing cross-domain privacy/trust agreements, and notes event throughput loss risks on large high-churn groups unless mitigated via notice/PATCH aggregation.
+
+## `kpmgUnmanagedThirdParty2025`
+- **Citation info:** KPMG & SailPoint. (2025). *Unmanaged Third Party Identity Risk: The Hidden Threat to Your Business*.
+- **Type & length:** Whitepaper, 10 pages (pp. 1–8 content, vendor pages 9–10; `PDF-PAGE-1`–`PDF-PAGE-10`)
+- **Identity focus:** External Human
+- **Structure / TOC:** Cover & Expanding IAM Challenge / Contents (pp. 1–2); 01 Why This Matters? (p. 3); Questions You Should Ask (p. 4); Three Foundational Elements (p. 5); Components of a Data-Led Approach (p. 6); Embedding Nonemployee IAM Governance (p. 7); Characteristics of Robust Third-Party IAM (p. 8); How KPMG and SailPoint Can Help & Contacts (`PDF-PAGE-9`–`PDF-PAGE-10`)
+- **Summary (3 sentences max):** Practical governance guide addressing unmanaged third-party and non-employee human workforce risks (contractors, freelancers, consultants, outsourced MSPs, business partners), including account sprawl, over-privileged static access, shared credentials, and orphaned leaver accounts. Recommends risk-based prioritization, a centralized authoritative identity repository, mandatory onboarding/leave-date data models, data cleansing, delegated partner administration, MFA, credential rotation, and event-driven JML automation integrated with TPRM. Co-authored by KPMG and SailPoint to promote SailPoint's Non-Employee Risk Management tool and advisory services, offering high-level governance guidance without technical protocol specifications or empirical testing.
+
+## `malkapuramSimplifyingEnterpriseAuthentication2025`
+- **Citation info:** Malkapuram, S., & Nicholas, A. (2025). *Simplifying Enterprise Authentication: Scalable Strategies for Transitioning to Modern Identity Systems*.
+- **Type & length:** Academic, 7 pages (`PDF-PAGE-1`–`PDF-PAGE-7`)
+- **Identity focus:** Unclear
+- **Structure / TOC:** Abstract (`PDF-PAGE-1`); I. Introduction & II. Architecture Overview (`PDF-PAGE-2`); III. Implementation Details: IdP Proxy, Centralized Access Control, Adaptive Auth & Observability (`PDF-PAGE-2`–`PDF-PAGE-6`); IV. Results & Impact (`PDF-PAGE-6`–`PDF-PAGE-7`); V. Conclusion & References (`PDF-PAGE-7`)
+- **Summary (3 sentences max):** Presents an enterprise authentication modernization architecture bridging internal engineering systems and third-party cloud platforms via a serverless edge IdP Proxy (AWS CloudFront, Lambda@Edge, DynamoDB) converting legacy SSO flows to OIDC/OAuth 2.0. Combines centralized PIP/PDP/PEP policy evaluation (using `mTLS` and end-to-end tokens checked even on refresh-token flows), risk-based adaptive MFA/universal logout, and correlated request-ID observability. Explicitly marked as a non-peer-reviewed TechRxiv preprint with preliminary data focused on internal enterprise application migration rather than external third-party identity lifecycles, leaving zero-trust expansion to future work.
+
+## `nizamuddinServiceAccountsAgentic2026`
+- **Citation info:** Nizamuddin, M., & Sikder, R. (2026). *From Service Accounts to Agentic Identities: A Zero Trust Governance Framework for Delegated Authority, Runtime Tool Control, and Accountable Non-Human Actors in Enterprise Cybersecurity*.
+- **Type & length:** Academic, 26 pages (pp. 1–26; `PDF-PAGE-1`–`PDF-PAGE-26`)
+- **Identity focus:** External Machine
+- **Structure / TOC:** 1. Introduction (pp. 1–2); 2. Conceptual Background (pp. 3–4); 3. Methodological Approach (pp. 4–5); 4. Literature Review (pp. 6–9); 5. Research Gaps (pp. 9–10); 6. Proposed AIGATE Framework (pp. 10–19); 7. Scenario-Based Application (pp. 19–22); 8. Discussion (pp. 22–23); 9. Conclusions, Limitations & Future Research (pp. 23–24); References (pp. 25–26)
+- **Summary (3 sentences max):** Synthesizes Zero Trust, machine identity, and runtime enforcement research to propose the 8-layer AIGATE governance framework for AI agents functioning as dynamic non-human identities across enterprise APIs, SOC, DevOps, and finance workflows. Spans agent registration anchored to named human owners and 10-stage lifecycle governance through delegated authority mapping, intent-bound access, "least agency" controls, deterministic runtime tool-call enforcement, audit evidence, and revocation. Explicitly acknowledges that AIGATE is a conceptual enterprise governance model without software implementation or empirical validation, relies on illustrative heuristics, focuses on enterprise-managed agents rather than vendor-owned external agents, and excludes model-weight/provider compromise.
+
+## `owaspgenaisecurityprojectStateAgenticAI2026`
+- **Citation info:** OWASP GenAI Security Project. (2026). *State of Agentic AI Security and Governance* (v2.01).
+- **Type & length:** Whitepaper, 139 pages (pp. 1–139; `PDF-PAGE-1`–`PDF-PAGE-139`)
+- **Identity focus:** External Machine
+- **Structure / TOC:** Executive Summary & Scope (pp. 7–11); Agents Taxonomy (pp. 12–20); Threat Analysis & Incidents Tracker (pp. 21–36); Protocol Landscape (pp. 37–39); Agent Identity vs. NHI (pp. 40–45); AI SBOM & Supply Chain (pp. 46–48); Explainability & Regulatory Landscape (pp. 49–52); Adoption & Governance Maturity Models (pp. 53–62); Future Trends & Closing (pp. 63–69); Appendices 1–6 & References (pp. 70–139)
+- **Summary (3 sentences max):** Technical report surveying agentic AI security, incident telemetry, governance maturity, and 42 regulatory instruments, elevating Agent Identity and Non-Human Identity (NHI) as the core enterprise control plane. Contrasts static NHIs with dynamic agent identities requiring cryptographic attestation, ephemeral JIT credentials (`SPIFFE SVIDs`, `OIDC`, `DIDs`/Verifiable Credentials), `RFC 8693` Token Exchange for human-to-agent delegation chains (`MCP`/`A2A`), Agent Naming Services, and OAuth governance for third-party AI SaaS integrations. Highlights unresolved structural gaps including runtime behavioral assurance exceeding static conformity models, human oversight bottlenecks at machine velocity, AI cyber-insurance exclusions, and jurisdictional regulatory fragmentation.
+
+## `petersonCursorBasedPaginationSystem2025`
+- **Citation info:** Peterson, M., Zollner, D., & Sehgal, A. (2025). *Cursor-Based Pagination of System of Cross-Domain Identity Management (SCIM) Resources* (RFC 9865).
+- **Type & length:** RFC, 14 pages
+- **Identity focus:** External Human
+- **Structure / TOC:** Abstract & TOC (pp. 1–2); 1. Introduction (pp. 2–3); 2. Query Parameters & Response Attributes (pp. 3–7); 3. HTTP POST Querying (pp. 7–8); 4. Service Provider Configuration (pp. 8–10); 5. Security Considerations (pp. 10–12); 6. IANA Considerations (p. 12); 7. References, Acknowledgements & Authors (pp. 12–14)
+- **Summary (3 sentences max):** Updates `RFC 7643` and `RFC 7644` by defining optional cursor-based pagination parameters (`cursor`, `count`, `nextCursor`, `previousCursor`) and `ServiceProviderConfig.pagination` discovery attributes for SCIM resource queries. Facilitates cross-domain SCIM interoperability for directories and SaaS APIs built on cursor pagination while mandating continuous per-page authorization checks, opaque tamper-evident cursors, and cursor invalidation upon permission changes. Scoped strictly to query pagination without altering core SCIM schemas or authentication mechanisms, flagging DoS risks from retained cursor state and expensive invalidation logic.
+
+## `salonikumariIdentityAccessManagement2023`
+- **Citation info:** Saloni Kumari. (2023). *Identity and Access Management: “Elevating Security and Efficiency: Unveiling the Crucial Aspects of Identity and Access Management”*.
+- **Type & length:** Academic, 4 pages (pp. 11–14; `PDF-PAGE-1`–`PDF-PAGE-4`)
+- **Identity focus:** Unclear
+- **Structure / TOC:** Abstract & 1. Introduction (p. 11); 2. Research Methodology: 2.1 CIA Principles, 2.2 IAAA Concepts, 2.3 Identity Federation, 2.4 SSO, 2.5 OAuth, 2.6 Authentication Methods (pp. 11–14); 3. Results & Discussion, 4. Conclusion & References (p. 14)
+- **Summary (3 sentences max):** Brief primer summarizing foundational IAM concepts—CIA principles, Identification/Authentication/Authorization/Accountability (IAAA), cross-organizational identity federation (`SAML`, `OAuth`, `OIDC`, `WS-Federation`), SSO, and Single/Two/Multi-Factor Authentication. Notes OAuth delegated access for third-party applications and federation trust relationships supporting inter-organizational access. Lacks empirical evaluation, implementation specifics, lifecycle-termination/deprovisioning controls, and coverage of non-human or machine identities.
+
+## `tranDesignImplementationCIAM2025`
+- **Citation info:** Tran, T. P. N. (2025). *Design and Implementation of a CIAM System: Leveraging Auth0 for Secure Authentication and Authorization*.
+- **Type & length:** Academic, 78 pages (pp. i–ix, 1–68; `PDF-PAGE-1`–`PDF-PAGE-78`)
+- **Identity focus:** External Human
+- **Structure / TOC:** Abstract & Contents (pp. i–ix); 1. Introduction (pp. 1–2); 2. Literature Review (pp. 3–22); 3. Research Methodology (pp. 23–26); 4. Case Study: Accountor Portal (pp. 27–50); 5. Deployment Strategy (pp. 51–60); 6. Outcome Discussion (pp. 61–64); 7. Conclusion & References (pp. 65–68)
+- **Summary (3 sentences max):** Master's thesis designing, implementing, and validating an extensible Customer Identity and Access Management (CIAM) architecture using Auth0 for the B2B/B2C Accountor Portal serving external customers, franchisee organizations/admins, and internal users. Integrates `OAuth 2.0`, `OIDC`, `SAML`, `JWT`, MFA, Auth0 Post-Login Actions, Terraform automation, and backend RBAC middleware across Next.js and microservices, while only briefly defining M2M authentication in the literature review. Explicitly notes limitations including architectural complexity from separating Auth0 identity management and backend resource authorization, rigidity of hard-coded RBAC middleware, and multi-tenant configuration risks.

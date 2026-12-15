@@ -14,3 +14,4 @@ build/
 *.toc
 *.synctex.gz
 main.pdf
+notes/

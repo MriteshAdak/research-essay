@@ -23,18 +23,6 @@ Outline the organization and progression of the essay.
 
 Explain the research approach, literature selection, analytical framework, and methodological limitations.
 
-### 2.1 Research Approach
-Describe the theoretical, literature-based approach used to investigate the research question.
-
-### 2.2 Literature Research and Source Selection
-Explain how relevant literature is identified, selected, and assessed.
-
-### 2.3 Analytical Framework
-Establish the criteria used to examine and evaluate external identity lifecycle-management methods.
-
-### 2.4 Methodological Limitations
-Acknowledge limitations of the research approach and available literature.
-
 ## 3. External Identities and Their Lifecycle
 
 Establish the context, characteristics, lifecycle stages, and security requirements of external human and machine identities.
