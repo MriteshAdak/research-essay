@@ -9,7 +9,7 @@ LaTeX Master's research essay at IU International University of Applied Sciences
 
 Focus exclusively on external human and external machine identities in third-party relationships and their access to corporate IT systems. Do not make internal identities a separate topic or parallel comparison; mention them only to explain an interaction, dependency, or distinction. Cover methods, technologies, standards, and governance across onboarding/provisioning, monitoring, lifecycle changes, and termination, comparing shared principles and differences between external human and machine identities.
 
-Target 5,000–6,000 words (~20% introduction, ~70% main body, ~10% conclusion). Follow the active six-chapter outline.
+Target 4,000–4,500 words (~20% introduction, ~70% main body, ~10% conclusion). Follow the active six-chapter outline.
 
 ## Workspace and global safeguards
 - Run commands from the project root. Prose: `chapters/01-introduction.tex` through `06-conclusion.tex`.

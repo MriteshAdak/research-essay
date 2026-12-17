@@ -11,12 +11,12 @@
   sortcites=true
 ]{biblatex}
 
-% IU project preference: one font-size step smaller and italic in-text citations.
+% IU project preference: explicit italic 9 pt in-text citations.
 % Parenthetical citations are styled as one unit. Narrative citations keep the
 % author name in the surrounding typography and style only year/locator text.
 \makeatletter
 \newrobustcmd{\iu@bibcitation}[1]{%
-  {\small\itshape\mkbibparens{#1}}%
+  {\fontsize{9}{11}\selectfont\itshape\mkbibparens{#1}}%
 }
 
 \let\iu@origbibopenparen\bibopenparen
@@ -25,12 +25,12 @@
 \boolfalse{iu@citationparen}
 \DeclareDelimFormat{nameyeardelim}{%
   \iftoggle{apa:intcite}
-    {\addcomma\space\booltrue{iu@citationparen}\begingroup\small\itshape}
+    {\addcomma\space\booltrue{iu@citationparen}\begingroup\fontsize{9}{11}\selectfont\itshape}
     {\addcomma\space}%
 }
 \DeclareDelimFormat{nonameyeardelim}{%
   \iftoggle{apa:intcite}
-    {\addspace\booltrue{iu@citationparen}\begingroup\small\itshape}
+    {\addspace\booltrue{iu@citationparen}\begingroup\fontsize{9}{11}\selectfont\itshape}
     {\addspace}%
 }
 \renewrobustcmd*{\bibcloseparen}{%
